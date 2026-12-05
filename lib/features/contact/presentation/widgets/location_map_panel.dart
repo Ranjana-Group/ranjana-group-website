@@ -64,14 +64,18 @@ class LocationMapPanel extends ConsumerWidget {
                     ),
                   ],
                 ),
-                if (location != null)
+                if (details.mapsPlaceUrl != null || location != null)
                   OutlinedButton.icon(
                     key: const Key('open-in-maps'),
+                    // The official Google Maps place when known, else a
+                    // search for the address. Opens in a new tab.
                     onPressed: () => openExternalUrl(
-                      ContactLinks.mapsSearch(location).toString(),
+                      details.mapsPlaceUrl != null
+                          ? ContactLinks.maps(details.mapsPlaceUrl!).toString()
+                          : ContactLinks.mapsSearch(location!).toString(),
                     ),
-                    icon: const Icon(Icons.open_in_new),
-                    label: const Text('Open in Google Maps'),
+                    icon: const Icon(Icons.directions_outlined),
+                    label: const Text('Get Directions'),
                   ),
               ],
             ),

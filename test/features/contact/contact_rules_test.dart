@@ -57,11 +57,10 @@ void main() {
     }
   });
 
-  test('legal documents are unpublished drafts', () {
+  test('legal documents are published', () {
     for (final doc in [LegalContent.privacy, LegalContent.terms]) {
-      expect(doc.lastUpdated, isNull, reason: doc.title);
+      expect(doc.lastUpdated, 'December 5, 2026', reason: doc.title);
       expect(doc.sections, isNotEmpty);
     }
-    expect(LegalContent.draftNotice, contains('REQUIRES LEGAL REVIEW'));
   });
 }

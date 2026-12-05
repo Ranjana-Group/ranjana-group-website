@@ -11,7 +11,7 @@ void main() {
   group('configuration has no invented business data', () {
     test('WhatsApp number comes from CompanyInfo (supplied number)', () {
       expect(WhatsAppConfig.number, CompanyInfo.whatsappNumber);
-      expect(WhatsAppConfig.number, '917897789731');
+      expect(WhatsAppConfig.number, '919373307882');
     });
 
     test('all four platforms are configured, with no URLs yet', () {
@@ -28,7 +28,10 @@ void main() {
     test('default message is the approved text', () {
       expect(
         WhatsAppConfig.defaultMessage,
-        'Hello Ranjana Group, I would like to enquire about your products.',
+        'Hello! 👋 Welcome to Ranjana Group of Industries Pvt. Ltd.\n\n'
+        "Thank you for reaching out to us. We're happy to assist you!\n\n"
+        'Please share your enquiry, and our team will get back to you '
+        'shortly.\n\nTeam Ranjana Group',
       );
     });
   });
@@ -89,7 +92,7 @@ void main() {
       final uri = WhatsAppConfig.chatUri(CompanyInfo.whatsappNumber);
       expect(uri, isNotNull);
       expect(uri!.host, 'wa.me');
-      expect(uri.path, '/917897789731');
+      expect(uri.path, '/919373307882');
     });
   });
 

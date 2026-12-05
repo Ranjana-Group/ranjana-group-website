@@ -39,7 +39,7 @@ abstract final class AppRoutes {
     title: 'Refined Products. Responsible Manufacturing.',
     description:
         'Ranjana Group — used oil re-refining and refined oil products '
-        'manufacturing for domestic and international B2B buyers.',
+        'manufacturing for B2B buyers across India.',
   );
 
   static const about = AppRoute(
@@ -131,7 +131,7 @@ abstract final class AppRoutes {
     title: 'Contact Us',
     description:
         'Contact Ranjana Group for bulk purchase enquiries, quotations and '
-        'export orders from India and international markets.',
+        'supply orders from across India.',
   );
 
   static const partner = AppRoute(

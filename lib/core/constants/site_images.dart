@@ -142,31 +142,14 @@ abstract final class SiteImages {
   );
 
   /// Homepage carousel banners (finished artwork with built-in text). Phones
-  /// load the 1280 px version; wider screens the full 2400 px artwork.
+  /// load the 1280 px version; wider screens the full 1600 px artwork.
   static const carouselBanner1 = SiteImage(
     'assets/images/carousel-1-mobile.webp',
     wideAsset: 'assets/images/carousel-1.webp',
     alt:
         "India's leading manufacturer of Re-Refined Base Oil (RRBO), "
-        'high-performance lubricants and grease: Ranjana Group drum, oil '
-        'samples and grease in a re-refining plant',
-    isSample: false,
-  );
-  static const carouselBanner2 = SiteImage(
-    'assets/images/carousel-2-mobile.webp',
-    wideAsset: 'assets/images/carousel-2.webp',
-    alt:
-        'Giving used oil a new purpose: Ranjana Group recycling and refining '
-        'process, sustainability approach and products',
-    isSample: false,
-  );
-
-  static const carouselBanner3 = SiteImage(
-    'assets/images/carousel-3-mobile.webp',
-    wideAsset: 'assets/images/carousel-3.webp',
-    alt:
-        'Quality assured at every stage: Ranjana Group in-house laboratory '
-        'and quality testing',
+        'high-performance lubricants and grease: oil samples and grease in '
+        'a re-refining plant',
     isSample: false,
   );
 

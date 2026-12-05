@@ -65,7 +65,7 @@ void main() {
       await _open(tester, '/products');
       expect(find.text('Showing 3 results'), findsOneWidget);
       expect(_cardCount(tester), 3);
-      for (final name in ['Re-Refine Base Oil', 'Lubricant Oil', 'Grease']) {
+      for (final name in ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease']) {
         expect(find.text(name), findsOneWidget);
       }
       expect(find.text(ProductCard.pendingTag), findsNothing);
@@ -252,7 +252,7 @@ void main() {
       await _open(tester, '/products/base-oil', size: _desktop);
       expect(
         _seo(tester).meta.documentTitle,
-        'Re-Refine Base Oil | Ranjana Group',
+        'Re-Refined Base Oil | Ranjana Group',
       );
       expect(_seo(tester).meta.noIndex, isFalse);
       // Details are supplied: no "grades pending" placeholder.
@@ -264,7 +264,7 @@ void main() {
         'Packaging options',
         'TDS & SDS documents',
         'Related products',
-        'Interested in Re-Refine Base Oil?',
+        'Interested in Re-Refined Base Oil?',
       ]) {
         await scrollPageTo(tester, find.text(heading));
         expect(find.text(heading), findsOneWidget, reason: heading);

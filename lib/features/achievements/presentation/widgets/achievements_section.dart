@@ -1,6 +1,7 @@
 import 'dart:math' as math;
 
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
@@ -334,37 +335,118 @@ class _GalleryTile extends StatelessWidget {
     showDialog<void>(
       context: context,
       barrierColor: Colors.black.withValues(alpha: 0.85),
-      builder: (context) => Dialog(
-        backgroundColor: Colors.transparent,
-        insetPadding: const EdgeInsets.all(AppSpacing.md),
-        child: Stack(
-          children: [
-            ClipRRect(
-              borderRadius: _radius,
-              child: InteractiveViewer(
-                child: Image.asset(
-                  photos[index],
-                  fit: BoxFit.contain,
-                  filterQuality: FilterQuality.high,
-                  semanticLabel:
-                      'Award ceremony photo ${index + 1} of ${photos.length}',
+      builder: (_) => _GalleryViewer(photos: photos, initial: index),
+    );
+  }
+}
+
+/// Full-size gallery dialog with Previous / Next buttons (wrapping around),
+/// a photo counter and keyboard arrows (← →, Esc closes).
+class _GalleryViewer extends StatefulWidget {
+  const _GalleryViewer({required this.photos, required this.initial});
+
+  final List<String> photos;
+  final int initial;
+
+  @override
+  State<_GalleryViewer> createState() => _GalleryViewerState();
+}
+
+class _GalleryViewerState extends State<_GalleryViewer> {
+  late int _i = widget.initial;
+
+  int get _n => widget.photos.length;
+  void _go(int d) => setState(() => _i = (_i + d + _n) % _n);
+
+  static final _buttonStyle = IconButton.styleFrom(
+    backgroundColor: Colors.black.withValues(alpha: 0.55),
+    foregroundColor: AppColors.white,
+  );
+
+  @override
+  Widget build(BuildContext context) {
+    return CallbackShortcuts(
+      bindings: {
+        const SingleActivator(LogicalKeyboardKey.arrowLeft): () => _go(-1),
+        const SingleActivator(LogicalKeyboardKey.arrowRight): () => _go(1),
+      },
+      child: Focus(
+        autofocus: true,
+        child: Dialog(
+          backgroundColor: Colors.transparent,
+          insetPadding: const EdgeInsets.all(AppSpacing.md),
+          child: Stack(
+            alignment: Alignment.center,
+            children: [
+              ClipRRect(
+                borderRadius: _GalleryTile._radius,
+                child: InteractiveViewer(
+                  key: ValueKey(_i),
+                  child: Image.asset(
+                    widget.photos[_i],
+                    key: const Key('gallery-viewer-image'),
+                    fit: BoxFit.contain,
+                    filterQuality: FilterQuality.high,
+                    semanticLabel: 'Award ceremony photo ${_i + 1} of $_n',
+                  ),
                 ),
               ),
-            ),
-            Positioned(
-              top: AppSpacing.xs,
-              right: AppSpacing.xs,
-              child: IconButton.filled(
-                tooltip: 'Close',
-                onPressed: () => Navigator.of(context).pop(),
-                style: IconButton.styleFrom(
-                  backgroundColor: Colors.black.withValues(alpha: 0.55),
-                  foregroundColor: AppColors.white,
+              if (_n > 1) ...[
+                Positioned(
+                  left: AppSpacing.xs,
+                  child: IconButton.filled(
+                    key: const Key('gallery-prev'),
+                    tooltip: 'Previous photo',
+                    onPressed: () => _go(-1),
+                    style: _buttonStyle,
+                    icon: const Icon(Icons.chevron_left),
+                  ),
                 ),
-                icon: const Icon(Icons.close),
+                Positioned(
+                  right: AppSpacing.xs,
+                  child: IconButton.filled(
+                    key: const Key('gallery-next'),
+                    tooltip: 'Next photo',
+                    onPressed: () => _go(1),
+                    style: _buttonStyle,
+                    icon: const Icon(Icons.chevron_right),
+                  ),
+                ),
+                Positioned(
+                  bottom: AppSpacing.xs,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.sm,
+                      vertical: AppSpacing.xxs,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.black.withValues(alpha: 0.55),
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(AppSpacing.radiusMd),
+                      ),
+                    ),
+                    child: Text(
+                      '${_i + 1} / $_n',
+                      key: const Key('gallery-counter'),
+                      style: Theme.of(
+                        context,
+                      ).textTheme.labelMedium?.copyWith(color: AppColors.white),
+                    ),
+                  ),
+                ),
+              ],
+              Positioned(
+                top: AppSpacing.xs,
+                right: AppSpacing.xs,
+                child: IconButton.filled(
+                  tooltip: 'Close',
+                  onPressed: () => Navigator.of(context).pop(),
+                  style: _buttonStyle,
+                  icon: const Icon(Icons.close),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

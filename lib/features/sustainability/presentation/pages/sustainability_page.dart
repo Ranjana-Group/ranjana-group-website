@@ -100,7 +100,7 @@ class SustainabilityPage extends StatelessWidget {
           title: 'Partner with a re-refiner',
           body:
               'Talk to us about refined oil products for your business in '
-              'India or international markets.',
+              'across India.',
           primaryLabel: 'Contact Us',
           primaryPath: AppRoutes.contactPath(),
           secondaryLabel: 'View Products',

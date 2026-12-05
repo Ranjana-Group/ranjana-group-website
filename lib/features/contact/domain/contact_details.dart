@@ -10,6 +10,7 @@ class ContactDetails {
     this.address,
     this.officeHours,
     this.mapsQuery,
+    this.mapsPlaceUrl,
     this.gstin,
   });
 
@@ -20,6 +21,7 @@ class ContactDetails {
     address: CompanyInfo.registeredAddress,
     officeHours: CompanyInfo.officeHours,
     mapsQuery: CompanyInfo.mapsQuery,
+    mapsPlaceUrl: CompanyInfo.mapsPlaceUrl,
     gstin: CompanyInfo.gstin,
   );
 
@@ -32,6 +34,10 @@ class ContactDetails {
 
   /// Google Maps search text for the location (usually the address).
   final String? mapsQuery;
+
+  /// Official Google Maps place URL ("Get Directions"); null = use a
+  /// search for [mapLocation] instead.
+  final String? mapsPlaceUrl;
 
   /// Location to show on a map: explicit query, else the address.
   String? get mapLocation => mapsQuery ?? address;

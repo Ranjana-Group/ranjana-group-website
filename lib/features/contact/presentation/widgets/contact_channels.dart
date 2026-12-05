@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
+import '../../../../core/constants/whatsapp_config.dart';
 import '../../../../core/utils/contact_links.dart';
 import '../../../../core/utils/link_launcher.dart';
+import '../../../../core/widgets/copy_button.dart';
 import '../../../../core/widgets/site_section.dart';
 import '../../domain/contact_details.dart';
 import '../providers/contact_details_provider.dart';
@@ -21,6 +22,9 @@ class ContactChannel {
     required this.value,
     this.link,
     this.linkLabel,
+    this.copyText,
+    this.copyLabel,
+    this.directionsUrl,
   });
 
   final IconData icon;
@@ -33,6 +37,15 @@ class ContactChannel {
   /// Accessible description of the link action.
   final String? linkLabel;
 
+  /// When set, a copy button copies exactly this text.
+  final String? copyText;
+
+  /// What is copied, e.g. "email" (tooltip "Copy email").
+  final String? copyLabel;
+
+  /// When set, a "Get Directions" button opens this Google Maps URL.
+  final String? directionsUrl;
+
   /// Builds the channel list from [details]; links exist only for values
   /// that are actually present.
   static List<ContactChannel> fromDetails(ContactDetails details) => [
@@ -44,6 +57,8 @@ class ContactChannel {
           ? null
           : ContactLinks.mailto(details.email!, subject: 'Product enquiry'),
       linkLabel: 'Send an email',
+      copyText: details.email,
+      copyLabel: 'email',
     ),
     ContactChannel(
       icon: Icons.phone_outlined,
@@ -53,6 +68,8 @@ class ContactChannel {
           ? null
           : ContactLinks.tel(details.phone!),
       linkLabel: 'Call',
+      copyText: details.phone,
+      copyLabel: 'phone number',
     ),
     ContactChannel(
       icon: Icons.chat_outlined,
@@ -60,25 +77,27 @@ class ContactChannel {
       value: details.whatsapp,
       link: details.whatsapp == null || CompanyInfo.isDemo(details.whatsapp)
           ? null
-          : ContactLinks.whatsapp(
-              details.whatsapp!,
-              text: 'Hello Ranjana Group, I would like a quotation.',
-            ),
+          : WhatsAppConfig.chatUri(details.whatsapp),
       linkLabel: 'Chat on WhatsApp',
     ),
     ContactChannel(
       icon: Icons.location_on_outlined,
-      label: 'Address',
+      label: 'Registered Office / Plant Address',
       value: details.address == null
           ? null
           : '${CompanyInfo.legalEntityName}\n${CompanyInfo.recognition}\n'
                 '${details.address}',
+      copyText: details.address?.replaceAll('\n', ' '),
+      copyLabel: 'address',
+      directionsUrl: details.mapsPlaceUrl,
     ),
     if (details.gstin != null)
       ContactChannel(
         icon: Icons.receipt_long_outlined,
         label: 'GSTIN',
         value: details.gstin,
+        copyText: details.gstin,
+        copyLabel: 'GSTIN',
       ),
     ContactChannel(
       icon: Icons.schedule_outlined,
@@ -169,33 +188,113 @@ class _ChannelRow extends StatelessWidget {
                     crossAxisAlignment: WrapCrossAlignment.center,
                     children: [valueText, const _DemoTag()],
                   )
-                else if (channel.label == 'GSTIN')
-                  _CopyableValue(value: channel.value!, child: valueText)
-                else if (channel.link == null)
-                  valueText
                 else
-                  Semantics(
-                    link: true,
-                    label: '${channel.linkLabel}: ${channel.value}',
-                    excludeSemantics: true,
-                    child: InkWell(
-                      onTap: () => openExternalUrl(channel.link.toString()),
-                      child: ConstrainedBox(
-                        constraints: const BoxConstraints(minHeight: 32),
-                        child: Align(
-                          alignment: Alignment.centerLeft,
-                          widthFactor: 1,
-                          child: valueText,
-                        ),
-                      ),
-                    ),
-                  ),
+                  _withCopy(tone, _linked(valueText)),
+                if (channel.directionsUrl != null &&
+                    !CompanyInfo.isDemo(channel.value)) ...[
+                  const SizedBox(height: AppSpacing.xs),
+                  DirectionsButton(url: channel.directionsUrl!),
+                ],
               ],
             ),
           ),
         ],
       ),
     );
+  }
+}
+
+extension on _ChannelRow {
+  /// The value, as a link when the channel has one.
+  Widget _linked(Text valueText) {
+    if (channel.link == null) return valueText;
+    return Semantics(
+      link: true,
+      label: '${channel.linkLabel}: ${channel.value}',
+      excludeSemantics: true,
+      child: InkWell(
+        onTap: () => openExternalUrl(channel.link.toString()),
+        child: ConstrainedBox(
+          constraints: const BoxConstraints(minHeight: 32),
+          child: Align(
+            alignment: Alignment.centerLeft,
+            widthFactor: 1,
+            child: valueText,
+          ),
+        ),
+      ),
+    );
+  }
+
+  /// [value] followed by a copy button when the channel can be copied.
+  Widget _withCopy(SectionTone tone, Widget value) {
+    final copy = channel.copyText;
+    if (copy == null) return value;
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Flexible(child: value),
+        const SizedBox(width: AppSpacing.xxs),
+        CopyButton(
+          key: Key('copy-${channel.copyLabel}'),
+          text: copy,
+          label: channel.copyLabel ?? channel.label,
+          color: tone.accent,
+          compact: compact,
+        ),
+      ],
+    );
+  }
+}
+
+/// "Get Directions": opens the official Google Maps place in a new tab.
+class DirectionsButton extends StatelessWidget {
+  const DirectionsButton({
+    super.key,
+    required this.url,
+    this.compact = false,
+    this.color,
+  });
+
+  final String url;
+
+  /// Smaller text button for the footer.
+  final bool compact;
+
+  /// Overrides the section's accent colour (e.g. on the navy footer).
+  final Color? color;
+
+  @override
+  Widget build(BuildContext context) {
+    final accent = color ?? SectionTone.of(context).accent;
+    const label = Text('Get Directions');
+    const icon = Icon(Icons.directions_outlined, size: 18);
+    void open() => openExternalUrl(ContactLinks.maps(url).toString());
+    return compact
+        ? TextButton.icon(
+            key: const Key('get-directions'),
+            onPressed: open,
+            style: TextButton.styleFrom(
+              foregroundColor: accent,
+              padding: const EdgeInsets.symmetric(horizontal: 4),
+              minimumSize: const Size(0, 32),
+              visualDensity: VisualDensity.compact,
+            ),
+            icon: icon,
+            label: label,
+          )
+        : OutlinedButton.icon(
+            key: const Key('get-directions'),
+            onPressed: open,
+            style: OutlinedButton.styleFrom(
+              foregroundColor: accent,
+              side: BorderSide(color: accent),
+              visualDensity: VisualDensity.compact,
+            ),
+            icon: icon,
+            label: label,
+          );
   }
 }
 
@@ -220,51 +319,6 @@ class _DemoTag extends StatelessWidget {
           letterSpacing: 0.8,
         ),
       ),
-    );
-  }
-}
-
-/// Value with a small copy button (e.g. GSTIN), confirming with a snack bar.
-class _CopyableValue extends StatelessWidget {
-  const _CopyableValue({required this.value, required this.child});
-
-  final String value;
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    final tone = SectionTone.of(context);
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      children: [
-        Flexible(
-          child: SelectableText.rich(
-            TextSpan(text: value),
-            style: (child as Text).style,
-          ),
-        ),
-        const SizedBox(width: AppSpacing.xxs),
-        IconButton(
-          key: Key('copy-$value'),
-          tooltip: 'Copy GSTIN',
-          visualDensity: VisualDensity.compact,
-          iconSize: 18,
-          color: tone.accent,
-          icon: const Icon(Icons.content_copy_rounded),
-          onPressed: () async {
-            await Clipboard.setData(ClipboardData(text: value));
-            if (!context.mounted) return;
-            ScaffoldMessenger.maybeOf(context)
-              ?..hideCurrentSnackBar()
-              ..showSnackBar(
-                const SnackBar(
-                  content: Text('GSTIN copied'),
-                  duration: Duration(seconds: 2),
-                ),
-              );
-          },
-        ),
-      ],
     );
   }
 }

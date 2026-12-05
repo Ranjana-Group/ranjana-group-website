@@ -46,7 +46,7 @@ abstract final class AboutContent {
     (label: 'Legal entity', value: CompanyInfo.legalEntityName),
     (label: 'Headquarters', value: 'Butibori, Nagpur, Maharashtra'),
     // Target markets are stated in the project brief.
-    (label: 'Markets', value: 'India & International'),
+    (label: 'Markets', value: 'Pan India'),
   ];
 
   // ---- Vision & mission ----------------------------------------------------
@@ -85,8 +85,8 @@ abstract final class AboutContent {
     ),
     (
       icon: Icons.public,
-      title: 'Domestic & export supply',
-      body: 'Serving business buyers in India and international markets.',
+      title: 'Pan-India supply',
+      body: 'Serving business buyers across India.',
     ),
   ];
 }

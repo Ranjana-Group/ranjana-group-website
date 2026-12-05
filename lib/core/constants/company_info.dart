@@ -31,11 +31,12 @@ abstract final class CompanyInfo {
 
   static const String? yearEstablished = '2020';
 
-  /// Postal address (plant at MIDC Butibori), one line per row for display.
+  /// Registered office / plant address (supplied Dec 2026), split into
+  /// lines for display. Use [addressOneLine] when copying or searching.
   static const String? registeredAddress =
-      'Plot No. B-95 & B-96, MIDC - Butibori,\n'
-      'Village - Tembhari, Taluka - Hingana,\n'
-      'Dist - Nagpur - 441122, Maharashtra';
+      'Plot B-95/96, MIDC Butibori,\n'
+      'Taluka Hingana, Nagpur,\n'
+      'Maharashtra - 441122';
   static const String? plantAddress = registeredAddress;
   static const String? gstin = '27AAKCR0736P1ZT';
 
@@ -44,22 +45,26 @@ abstract final class CompanyInfo {
 
   // ---- Contact details supplied by Ranjana Group (Nov 2026) ---------------
   /// Business phone (shown as a tap-to-call link).
-  static const String? businessPhone = '+91 87968 79876';
+  static const String? businessPhone = '+91 9373307882';
 
   /// WhatsApp number, E.164 digits only (no +), for `https://wa.me/` links.
-  static const String? whatsappNumber = '917897789731';
+  static const String? whatsappNumber = '919373307882';
 
   /// The same WhatsApp number formatted for display.
-  static const String? whatsappDisplay = '+91 78977 89731';
+  static const String? whatsappDisplay = '+91 9373307882';
 
   /// Enquiry email (shown as a mailto: link).
-  static const String? enquiryEmail = 'info@rgoipl.com';
+  static const String? enquiryEmail = 'info@ranjanaindustries.com';
   static const String? officeHours = null;
 
-  /// Google Maps search query or place URL for the plant/office.
+  /// Google Maps search query for the plant/office (fallback only).
   static const String? mapsQuery =
-      'Plot No. B-95 & B-96, MIDC Butibori, Tembhari, Hingana, Nagpur 441122, '
-      'Maharashtra';
+      'Plot B-95/96, MIDC Butibori, Taluka Hingana, Nagpur, Maharashtra 441122';
+
+  /// Official Google Maps place for Ranjana Group of Industries Pvt. Ltd.
+  /// (supplied Dec 2026); used by every "Get Directions" button.
+  static const String? mapsPlaceUrl =
+      'https://www.google.com/maps/place/Ranjana+Group+of+Industries+Private+Limited/data=!4m2!3m1!1s0x0:0xa931b99f3ae317b4?sa=X&ved=1t:2428&ictx=111';
 
   // Social media profile URLs: see social_links.dart (SocialMediaConfig).
 
@@ -71,6 +76,9 @@ abstract final class CompanyInfo {
   /// Whether [value] is a dummy placeholder value.
   static bool isDemo(String? value) =>
       value != null && demoValues.contains(value);
+
+  /// [registeredAddress] on one line, for copying.
+  static String? get addressOneLine => registeredAddress?.replaceAll('\n', ' ');
 
   /// Returns [value] or the standard placeholder text.
   static String display(String? value) => value ?? kBusinessDataPlaceholder;

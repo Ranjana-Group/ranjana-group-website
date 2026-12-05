@@ -8,8 +8,8 @@ import '../../../../core/widgets/site_section.dart';
 import '../content/leadership_content.dart';
 
 /// Homepage "Leadership & Management": heading, intro and one card per
-/// leader (initials badge or portrait, role, name, responsibilities,
-/// qualification and honours).
+/// leader (initials badge or portrait, role, name, responsibilities and
+/// honours).
 class LeadershipSection extends StatelessWidget {
   const LeadershipSection({super.key});
 
@@ -115,15 +115,10 @@ class _LeaderCard extends StatelessWidget {
             ),
             const SizedBox(height: AppSpacing.sm),
             Text(leader.bio, style: text.bodySmall?.copyWith(height: 1.55)),
-            if (leader.qualification != null || leader.honour != null) ...[
+            if (leader.honour != null) ...[
               const SizedBox(height: AppSpacing.md),
               const Divider(height: 1, color: AppColors.border),
               const SizedBox(height: AppSpacing.sm),
-            ],
-            if (leader.qualification != null)
-              _Fact(icon: Icons.school_outlined, text: leader.qualification!),
-            if (leader.honour != null) ...[
-              const SizedBox(height: AppSpacing.xs),
               _Fact(
                 icon: Icons.emoji_events_outlined,
                 text: leader.honour!,

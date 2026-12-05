@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:go_router/go_router.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
+import '../../../../core/constants/whatsapp_config.dart';
 import '../../../../core/responsive/responsive.dart';
 import '../../../../core/utils/contact_links.dart';
 import '../../../../core/utils/link_launcher.dart';
+import '../../../../core/widgets/copy_button.dart';
 import '../../../../core/widgets/social_media_links.dart';
+import '../../../contact/presentation/widgets/contact_channels.dart'
+    show DirectionsButton;
 import '../nav_items.dart';
 import 'brand_wordmark.dart';
 import 'floating_actions_layer.dart';
@@ -364,6 +367,8 @@ class _ContactColumn extends StatelessWidget {
             label: 'Email',
             value: email,
             url: ContactLinks.mailto(email).toString(),
+            copyText: email,
+            copyLabel: 'email',
           ),
         if (phone != null)
           _ContactRow(
@@ -371,48 +376,58 @@ class _ContactColumn extends StatelessWidget {
             label: 'Phone',
             value: phone,
             url: ContactLinks.tel(phone).toString(),
+            copyText: phone,
+            copyLabel: 'phone number',
           ),
         if (whatsapp != null)
           _ContactRow(
             icon: Icons.chat_outlined,
             label: 'WhatsApp',
             value: CompanyInfo.whatsappDisplay ?? whatsapp,
-            url: ContactLinks.whatsapp(whatsapp).toString(),
+            url: WhatsAppConfig.chatUri(whatsapp).toString(),
           ),
         if (address != null)
-          const _ContactRow(
+          _ContactRow(
             icon: Icons.location_on_outlined,
-            label: 'Address',
+            label: 'Registered Office / Plant Address',
             value: address,
+            copyText: CompanyInfo.addressOneLine,
+            copyLabel: 'address',
+            directionsUrl: CompanyInfo.mapsPlaceUrl,
           ),
         if (gstin != null)
           const _ContactRow(
             icon: Icons.receipt_long_outlined,
             label: 'GSTIN',
             value: gstin,
-            copyable: true,
+            copyText: gstin,
+            copyLabel: 'GSTIN',
           ),
       ],
     );
   }
 }
 
-/// Icon tile + small label + value. Links open externally; GSTIN can be
-/// copied.
+/// Icon tile + small label + value. Links open externally; values with
+/// [copyText] get a copy button; [directionsUrl] adds "Get Directions".
 class _ContactRow extends StatefulWidget {
   const _ContactRow({
     required this.icon,
     required this.label,
     required this.value,
     this.url,
-    this.copyable = false,
+    this.copyText,
+    this.copyLabel,
+    this.directionsUrl,
   });
 
   final IconData icon;
   final String label;
   final String value;
   final String? url;
-  final bool copyable;
+  final String? copyText;
+  final String? copyLabel;
+  final String? directionsUrl;
 
   @override
   State<_ContactRow> createState() => _ContactRowState();
@@ -451,32 +466,36 @@ class _ContactRowState extends State<_ContactRow> {
           ),
         ),
       );
-    } else if (widget.copyable) {
+    } else if (widget.copyText != null) {
+      value = SelectableText(widget.value, style: valueText.style);
+    }
+    if (widget.copyText != null) {
       value = Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Flexible(child: SelectableText(widget.value, style: valueText.style)),
+          Flexible(child: value),
           const SizedBox(width: 4),
-          IconButton(
-            tooltip: 'Copy ${widget.label}',
-            visualDensity: VisualDensity.compact,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints.tightFor(width: 28, height: 22),
-            iconSize: 16,
+          CopyButton(
+            key: Key('footer-copy-${widget.copyLabel}'),
+            text: widget.copyText!,
+            label: widget.copyLabel ?? widget.label,
             color: AppColors.accent,
-            icon: const Icon(Icons.content_copy_rounded),
-            onPressed: () async {
-              await Clipboard.setData(ClipboardData(text: widget.value));
-              if (!context.mounted) return;
-              ScaffoldMessenger.maybeOf(context)
-                ?..hideCurrentSnackBar()
-                ..showSnackBar(
-                  SnackBar(
-                    content: Text('${widget.label} copied'),
-                    duration: const Duration(seconds: 2),
-                  ),
-                );
-            },
+            compact: true,
+          ),
+        ],
+      );
+    }
+    if (widget.directionsUrl != null) {
+      value = Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          value,
+          const SizedBox(height: 2),
+          DirectionsButton(
+            url: widget.directionsUrl!,
+            compact: true,
+            color: AppColors.accent,
           ),
         ],
       );

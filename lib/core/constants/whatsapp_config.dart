@@ -22,9 +22,17 @@ enum WhatsAppButtonMode {
 abstract final class WhatsAppConfig {
   static const String? number = CompanyInfo.whatsappNumber;
 
-  /// Prefilled chat text.
+  /// Prefilled chat text (supplied by Ranjana Group, Dec 2026), used by
+  /// every WhatsApp button and link on the site.
   static const defaultMessage =
-      'Hello Ranjana Group, I would like to enquire about your products.';
+      'Hello! 👋 Welcome to Ranjana Group of Industries Pvt. Ltd.\n'
+      '\n'
+      "Thank you for reaching out to us. We're happy to assist you!\n"
+      '\n'
+      'Please share your enquiry, and our team will get back to you '
+      'shortly.\n'
+      '\n'
+      'Team Ranjana Group';
 
   static const tooltip = 'Chat with us on WhatsApp';
   static const placeholderTooltip =

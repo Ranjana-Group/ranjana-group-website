@@ -298,7 +298,7 @@ void main() {
       expect(opener.urls, hasLength(1));
       final uri = Uri.parse(opener.urls.single);
       expect(uri.scheme, 'mailto');
-      expect(uri.path, 'info@rgoipl.com');
+      expect(uri.path, 'info@ranjanaindustries.com');
       final body = uri.queryParameters['body']!;
       expect(body, contains('Required quantity: 500 MT'));
       expect(body, contains('Delivery location: Mumbai'));

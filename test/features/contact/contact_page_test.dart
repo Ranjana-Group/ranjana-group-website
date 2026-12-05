@@ -75,7 +75,7 @@ void main() {
       await _open(tester);
       expect(find.byKey(const Key('contact-Email')), findsWidgets);
       expect(
-        find.bySemanticsLabel('Send an email: info@rgoipl.com'),
+        find.bySemanticsLabel('Send an email: info@ranjanaindustries.com'),
         findsWidgets,
       );
       // Unsupplied details (office hours) are hidden, not placeholders.

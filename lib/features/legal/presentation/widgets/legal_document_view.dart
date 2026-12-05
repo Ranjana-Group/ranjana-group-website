@@ -1,16 +1,12 @@
 import 'package:flutter/material.dart';
 
-import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
-import '../../../../core/widgets/callout.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/site_section.dart';
 import '../../../shell/presentation/widgets/site_page.dart';
 import '../content/legal_content.dart';
 
-/// Renders a [LegalDocument] in a narrow reading column with a prominent
-/// draft notice. Section guidance is styled as editorial notes, not as
-/// policy text.
+/// Renders a [LegalDocument] in a narrow reading column.
 class LegalDocumentView extends StatelessWidget {
   const LegalDocumentView({super.key, required this.document});
 
@@ -19,6 +15,7 @@ class LegalDocumentView extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final text = Theme.of(context).textTheme;
+    final body = text.bodyMedium?.copyWith(height: 1.6);
     return SitePage(
       sections: [
         PageHeader(eyebrow: 'Legal', title: document.title),
@@ -35,19 +32,9 @@ class LegalDocumentView extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Callout(
-                    key: const Key('legal-draft-notice'),
-                    child: Text(
-                      LegalContent.draftNotice,
-                      style: text.bodyMedium?.copyWith(
-                        color: AppColors.noticeText,
-                        fontWeight: FontWeight.w600,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(height: AppSpacing.md),
                   Text(
-                    'Last updated: ${document.lastUpdated ?? 'Not yet published'}',
+                    'Last updated: ${document.lastUpdated}',
+                    key: const Key('legal-last-updated'),
                     style: text.bodySmall,
                   ),
                   const SizedBox(height: AppSpacing.xl),
@@ -61,14 +48,22 @@ class LegalDocumentView extends StatelessWidget {
                       ),
                     ),
                     const SizedBox(height: AppSpacing.xs),
-                    Text(
-                      'To be completed: ${document.sections[i].guidance}',
-                      style: text.bodyMedium?.copyWith(
-                        color: AppColors.textMuted,
-                        fontStyle: FontStyle.italic,
+                    for (final p in document.sections[i].body)
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: AppSpacing.xs),
+                        child: p.startsWith('• ')
+                            ? Row(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text('•  ', style: body),
+                                  Expanded(
+                                    child: Text(p.substring(2), style: body),
+                                  ),
+                                ],
+                              )
+                            : Text(p, style: body),
                       ),
-                    ),
-                    const SizedBox(height: AppSpacing.xl),
+                    const SizedBox(height: AppSpacing.lg),
                   ],
                 ],
               ),

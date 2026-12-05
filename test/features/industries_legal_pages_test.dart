@@ -41,15 +41,15 @@ void main() {
       ('/privacy-policy', LegalContent.privacy),
       ('/terms', LegalContent.terms),
     ]) {
-      testWidgets('$path is a clearly marked draft with all sections', (
+      testWidgets('$path shows the published text with all sections', (
         tester,
       ) async {
-        setViewport(tester, const Size(1280, 6000));
+        setViewport(tester, const Size(1280, 8000));
         await tester.pumpWidget(buildTestApp(location: path).app);
         await tester.pumpAndSettle();
 
-        expect(find.byKey(const Key('legal-draft-notice')), findsOneWidget);
-        expect(find.text('Last updated: Not yet published'), findsOneWidget);
+        expect(find.text('Last updated: December 5, 2026'), findsOneWidget);
+        expect(find.textContaining('To be completed:'), findsNothing);
         for (var i = 0; i < doc.sections.length; i++) {
           expect(
             find.text('${i + 1}. ${doc.sections[i].heading}'),
@@ -57,8 +57,8 @@ void main() {
           );
         }
         expect(
-          find.textContaining('To be completed:'),
-          findsNWidgets(doc.sections.length),
+          find.textContaining('Ranjana Group of Industries'),
+          findsWidgets,
         );
       });
     }

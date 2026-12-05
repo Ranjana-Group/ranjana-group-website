@@ -16,7 +16,7 @@ or browser storage.
 
 Each request type uses its own template; they are never mixed. If a
 template ID is ever emptied, that request type falls back to opening the
-visitor's email app (message ready to send to info@rgoipl.com).
+visitor's email app (message ready to send to info@ranjanaindustries.com).
 
 The HTML designs for both templates are in `docs/emailjs-templates/`
 (paste into the template's Content in code/HTML mode).

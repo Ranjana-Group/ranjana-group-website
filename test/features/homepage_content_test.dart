@@ -33,11 +33,9 @@ void main() {
   });
 
   group('Hero slides', () {
-    test('the three supplied banner images, image-only', () {
+    test('the single supplied banner image, image-only', () {
       expect(HeroSlides.slides.map((s) => s.image), [
         SiteImages.carouselBanner1,
-        SiteImages.carouselBanner2,
-        SiteImages.carouselBanner3,
       ]);
       for (final s in HeroSlides.slides) {
         expect(s.imageOnly, isTrue, reason: s.headline);

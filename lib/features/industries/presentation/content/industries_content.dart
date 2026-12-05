@@ -14,12 +14,12 @@ class IndustrySector {
 ///
 /// CONTENT RULES: Ranjana Group has not yet confirmed which industries it
 /// supplies, so sectors are placeholders — sectors are NOT guessed. Customer
-/// segments below come only from the brief (domestic and international B2B
+/// segments below come only from the brief (domestic B2B
 /// buyers; bulk purchase enquiries).
 abstract final class IndustriesContent {
   static const intro =
       'Refined oil products for business customers across industrial '
-      'sectors in India and international markets.';
+      'sectors across India.';
 
   // ---- Sectors ------------------------------------------------------------------
   static const sectorsTitle = 'Industrial sectors';
@@ -50,11 +50,6 @@ abstract final class IndustriesContent {
       icon: Icons.home_work_outlined,
       title: 'Domestic B2B buyers',
       body: 'Businesses across India purchasing refined oil products.',
-    ),
-    (
-      icon: Icons.public,
-      title: 'International buyers',
-      body: 'Importers and businesses in export markets.',
     ),
     (
       icon: Icons.local_shipping_outlined,

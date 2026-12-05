@@ -38,7 +38,7 @@ class ContactPage extends StatelessWidget {
           title: AppRoutes.contact.title,
           intro:
               'Request a quotation or send a bulk purchase enquiry. We '
-              'welcome buyers from India and international markets.',
+              'welcome buyers from across India.',
         ),
         SiteSection(
           reveal: false,

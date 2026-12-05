@@ -17,7 +17,6 @@ abstract final class LeadershipContent {
           'Leads the overall organisation, business strategy, corporate '
           'vision, key decisions and long-term growth of Ranjana Group of '
           'Industries.',
-      qualification: 'MBA',
     ),
     Leader(
       name: 'VijaySingh Chavhan',
@@ -26,7 +25,6 @@ abstract final class LeadershipContent {
           'Oversees technical operations, manufacturing activities, '
           'production processes and plant operations to support efficient '
           'and consistent production.',
-      qualification: 'B.Com',
     ),
     Leader(
       name: 'Vikramsingh Chavhan',
@@ -35,7 +33,6 @@ abstract final class LeadershipContent {
           'Manages procurement, purchasing, sales operations, supplier '
           'coordination and customer relationships to support business '
           'development.',
-      qualification: 'B.E.',
     ),
     Leader(
       name: 'Murlidhar Deshmukh',
@@ -43,7 +40,6 @@ abstract final class LeadershipContent {
       bio:
           'Oversees day-to-day plant activities, production coordination, '
           'workforce management and execution of operational activities.',
-      qualification: 'B.E.',
     ),
   ];
 }
@@ -53,7 +49,6 @@ class Leader {
     required this.name,
     required this.role,
     required this.bio,
-    this.qualification,
     this.honour,
     this.photo,
   });
@@ -61,7 +56,6 @@ class Leader {
   final String name;
   final String role;
   final String bio;
-  final String? qualification;
   final String? honour;
 
   /// Optional portrait asset; initials are shown until one is supplied.

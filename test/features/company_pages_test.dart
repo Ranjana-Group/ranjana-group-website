@@ -53,7 +53,7 @@ void main() {
       expect(facts['Established'], CompanyInfo.yearEstablished);
       expect(facts['Legal entity'], CompanyInfo.legalEntityName);
       expect(facts['Headquarters'], 'Butibori, Nagpur, Maharashtra');
-      expect(facts['Markets'], 'India & International'); // from the brief
+      expect(facts['Markets'], 'Pan India');
     });
 
     test('Manufacturing: only the supplied plant location; no capacities', () {
@@ -108,7 +108,7 @@ void main() {
     ) async {
       await _open(tester, '/about');
       await scrollPageTo(tester, find.text('Markets'));
-      expect(find.text('India & International'), findsOneWidget);
+      expect(find.text('Pan India'), findsOneWidget);
       expect(find.text(CompanyInfo.yearEstablished!), findsOneWidget);
       expect(find.text('—'), findsNothing);
     });

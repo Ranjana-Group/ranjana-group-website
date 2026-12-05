@@ -65,7 +65,7 @@ void main() {
       expect(page('/about').documentTitle, 'About Us | Ranjana Group');
       expect(
         page('/products/base-oil').documentTitle,
-        'Re-Refine Base Oil | Ranjana Group',
+        'Re-Refined Base Oil | Ranjana Group',
       );
     });
   });

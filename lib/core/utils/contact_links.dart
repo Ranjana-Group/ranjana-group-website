@@ -15,12 +15,18 @@ abstract final class ContactLinks {
     ].join('&').nullIfEmpty,
   );
 
-  /// WhatsApp click-to-chat (`https://wa.me/<digits>`), optional prefilled text.
-  static Uri whatsapp(String number, {String? text}) => Uri.https(
-    'wa.me',
-    '/${_phoneDigits(number, keepPlus: false)}',
-    text == null ? null : {'text': text},
+  /// WhatsApp click-to-chat (`https://wa.me/<digits>`), optional prefilled
+  /// text. The text is percent-encoded (spaces as %20, line breaks as %0A,
+  /// emoji as UTF-8) as WhatsApp documents, not form-encoded with '+'.
+  static Uri whatsapp(String number, {String? text}) => Uri(
+    scheme: 'https',
+    host: 'wa.me',
+    path: '/${_phoneDigits(number, keepPlus: false)}',
+    query: text == null ? null : 'text=${Uri.encodeComponent(text)}',
   );
+
+  /// Opens a Google Maps place or directions URL as given.
+  static Uri maps(String url) => Uri.parse(url);
 
   /// Google Maps search for an address or place name.
   static Uri mapsSearch(String query) => Uri.https(

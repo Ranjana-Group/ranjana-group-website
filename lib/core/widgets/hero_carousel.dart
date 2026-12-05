@@ -156,6 +156,7 @@ class HeroCarousel extends StatefulWidget {
     required this.slides,
     this.interval = AppMotion.heroInterval,
     this.showControls = true,
+    this.showPlayPause = false,
     this.transition = AppMotion.hero,
     this.semanticLabel = 'Highlights',
     this.topInset = 0,
@@ -218,6 +219,10 @@ class HeroCarousel extends StatefulWidget {
   /// Target height for a viewport of [screenHeight] at breakpoint [bp].
   /// Show the counter, progress bars, pause and arrow buttons.
   final bool showControls;
+
+  /// When [showControls] is false: still show a single transparent
+  /// play / pause button (bottom-left) so autoplay can be stopped.
+  final bool showPlayPause;
 
   static double targetHeight(Breakpoint bp, double screenHeight) =>
       (screenHeight * viewportFraction.resolve(bp)).clamp(0.0, maxHeight);
@@ -527,6 +532,46 @@ class HeroCarouselState extends State<HeroCarousel>
                             onNext: next,
                             onSelect: (i) => _goTo(i, manual: true),
                             onTogglePause: togglePause,
+                          ),
+                        ),
+                      ),
+                    ),
+                  // Transparent play / pause only (bottom-left; the
+                  // bottom-right corner is the WhatsApp button's).
+                  if (!widget.showControls &&
+                      widget.showPlayPause &&
+                      !_reduceMotion &&
+                      _count > 1)
+                    Positioned(
+                      left: 0,
+                      right: 0,
+                      bottom: AppSpacing.lg,
+                      child: ContentContainer(
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: IconButton(
+                            key: const Key('hero-play-pause'),
+                            tooltip: _pausedByUser
+                                ? 'Play slideshow'
+                                : 'Pause slideshow',
+                            onPressed: togglePause,
+                            style: IconButton.styleFrom(
+                              foregroundColor: AppColors.white,
+                              backgroundColor: Colors.black.withValues(
+                                alpha: 0.18,
+                              ),
+                              hoverColor: AppColors.white.withValues(
+                                alpha: 0.12,
+                              ),
+                              minimumSize: const Size(44, 44),
+                              iconSize: 22,
+                              side: BorderSide(
+                                color: AppColors.white.withValues(alpha: 0.6),
+                              ),
+                            ),
+                            icon: Icon(
+                              _pausedByUser ? Icons.play_arrow : Icons.pause,
+                            ),
                           ),
                         ),
                       ),

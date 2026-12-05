@@ -89,7 +89,7 @@ void main() {
       final title = tester.getRect(
         find.descendant(
           of: _homeCards.first,
-          matching: find.text('Re-Refine Base Oil'),
+          matching: find.text('Re-Refined Base Oil'),
         ),
       );
       final body = tester.getRect(

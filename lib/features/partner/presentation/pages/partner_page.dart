@@ -27,11 +27,6 @@ class PartnerPage extends StatelessWidget {
       body: 'Send used oil for responsible collection and re-refining.',
     ),
     (
-      icon: Icons.public_outlined,
-      title: 'Export Partners',
-      body: 'Work with us to serve B2B buyers in international markets.',
-    ),
-    (
       icon: Icons.factory_outlined,
       title: 'OEM & Bulk Buyers',
       body: 'Long-term supply arrangements for industrial requirements.',

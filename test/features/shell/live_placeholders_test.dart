@@ -71,9 +71,9 @@ void main() {
   });
 
   test('supplied contact details', () {
-    expect(CompanyInfo.enquiryEmail, 'info@rgoipl.com');
-    expect(CompanyInfo.businessPhone, '+91 87968 79876');
-    expect(CompanyInfo.whatsappNumber, '917897789731');
+    expect(CompanyInfo.enquiryEmail, 'info@ranjanaindustries.com');
+    expect(CompanyInfo.businessPhone, '+91 9373307882');
+    expect(CompanyInfo.whatsappNumber, '919373307882');
     expect(CompanyInfo.demoValues, isEmpty);
   });
 }
