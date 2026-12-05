@@ -1,5 +1,5 @@
 // Major Clients section: logos only (no names or descriptions on screen).
-// Logos supplied by Ranjana Group (Nov 2026). Written permission from each
+// Logos supplied by Ranjana Group of Industries Private Limited (Nov 2026). Written permission from each
 // company to use its logo should be on file before publishing.
 
 /// A client logo (image only; [name] is the screen-reader label).

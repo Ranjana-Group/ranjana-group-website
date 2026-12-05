@@ -15,30 +15,22 @@ import '../../../manufacturing/presentation/content/manufacturing_content.dart';
 abstract final class HomeContent {
   // ---- Introduction --------------------------------------------------------
   static const introEyebrow = 'Who We Are';
-  static const introTitle = 'Giving used oil a new purpose';
+  static const introTitle =
+      'Sustainable re-refining, engineered for industrial reliability';
 
   /// Paragraphs; text between *asterisks* is shown in bold.
   static const introParagraphs = [
-    '*Ranjana Group of Industries* is an Indian manufacturing company '
-        'established in 2020, focused on transforming used oil into valuable '
-        'industrial products. With a strong commitment to responsible '
-        'sourcing, efficient manufacturing and quality, we manufacture '
-        '*Re-Refined Base Oil (RRBO), Lubricants and Grease* for industrial '
-        'applications.',
-    'We source used oil from across India and process it through our '
-        'in-house manufacturing facilities using key processes such as '
-        'dehydration, filtration, distillation, re-refining and blending. Our '
-        'lubricants and grease are also manufactured in-house, enabling us to '
-        'maintain control over our production processes.',
-    'Driven by an experienced leadership team and supported by *26+ '
-        'dedicated employees*, we bring together technical knowledge, '
-        'operational expertise and a customer-focused approach to serve the '
-        'Indian industrial market.',
-    'At Ranjana Group of Industries, we believe in giving used oil a new '
-        'purpose by converting it into useful industrial resources. Our focus '
-        'is on building strong business relationships, delivering dependable '
-        'products and continuously strengthening our manufacturing '
-        'capabilities.',
+    'Founded in 2020, *Ranjana Group of Industries Private Limited* is an Indian '
+        'manufacturer driving circular resource efficiency in the industrial '
+        'sector. We convert domestically sourced used oil into *Re-Refined '
+        'Base Oil (RRBO)* and blend it in-house into *Lubricants and Grease* '
+        'built for heavy-duty performance.',
+    'By managing dehydration, filtration, distillation, re-refining, and '
+        'final blending within our own facilities, we maintain rigorous '
+        'quality assurance at every stage. Supported by *26+ dedicated '
+        'specialists* and seasoned leadership, we focus on long-term client '
+        'partnerships, consistent specifications, and continuous '
+        'manufacturing excellence.',
   ];
 
   // ---- Products ------------------------------------------------------------
@@ -48,7 +40,7 @@ abstract final class HomeContent {
       'Re-Refined Base Oil (RRBO), lubricants and grease, manufactured '
       'in-house for industrial applications.';
 
-  // ---- Manufacturing & Quality (supplied by Ranjana Group) ---------------
+  // ---- Manufacturing & Quality (supplied by Ranjana Group of Industries Private Limited) ---------------
   static const manufacturingQualityEyebrow = 'Manufacturing & Quality';
   static const processTitle = 'From used oil to refined product';
   static const processIntro =

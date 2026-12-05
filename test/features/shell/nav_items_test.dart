@@ -43,12 +43,15 @@ void main() {
     expect((first as NavLink).path, AppRoutes.home.path);
   });
 
-  test('every static page is reachable from the drawer or legal links', () {
+  test('every static page except hidden ones is in the drawer or legal', () {
     final reachable = {
       ...SiteNavigation.drawer.map((l) => l.path),
       ...SiteNavigation.legal.map((l) => l.path),
     };
-    for (final r in AppRoutes.all.where((r) => !r.isDynamic)) {
+    const hidden = {'/news', '/industries'};
+    for (final r in AppRoutes.all.where(
+      (r) => !r.isDynamic && !hidden.contains(r.path),
+    )) {
       expect(reachable, contains(r.path), reason: r.path);
     }
   });

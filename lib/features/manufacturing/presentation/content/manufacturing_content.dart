@@ -8,7 +8,7 @@ typedef FacilityArea = ({IconData icon, String label, String? detail});
 
 /// Manufacturing & Infrastructure page copy.
 ///
-/// Process steps and copy supplied by Ranjana Group (Nov 2026). Capacities
+/// Process steps and copy supplied by Ranjana Group of Industries Private Limited (Nov 2026). Capacities
 /// and other figures stay null (hidden) until supplied.
 abstract final class ManufacturingContent {
   // ---- Refinery overview ---------------------------------------------------

@@ -20,7 +20,7 @@ class HeroCarouselSection extends ConsumerWidget {
     Widget carousel(double inset) => HeroCarousel(
       key: const Key('hero-carousel'),
       slides: HeroSlides.slides,
-      semanticLabel: 'Ranjana Group highlights',
+      semanticLabel: 'Ranjana Group of Industries Private Limited highlights',
       topInset: inset,
       ambientMotion: ambient,
       // Banner images only: no counter, progress bars or arrows...

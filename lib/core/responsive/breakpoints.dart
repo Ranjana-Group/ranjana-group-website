@@ -1,4 +1,4 @@
-/// Width-based breakpoints for the Ranjana Group website.
+/// Width-based breakpoints for the Ranjana Group of Industries Private Limited website.
 ///
 /// Breakpoints are resolved from the **available layout width** (not device
 /// type), so browser zoom, split-screen and resized windows behave correctly.

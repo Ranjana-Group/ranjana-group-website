@@ -1,6 +1,6 @@
 import 'package:flutter/painting.dart';
 
-/// Ranjana Group design tokens — the ONLY place colours are defined.
+/// Ranjana Group of Industries Private Limited design tokens — the ONLY place colours are defined.
 ///
 /// Palette: Deep Navy, Industrial Blue, Vibrant Orange (+ Amber highlight),
 /// White and Light Grey. Orange is an ACCENT, not a dominant background.

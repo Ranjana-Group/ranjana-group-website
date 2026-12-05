@@ -4,7 +4,6 @@ import 'package:go_router/go_router.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
-import '../../../../core/constants/whatsapp_config.dart';
 import '../../../../core/responsive/responsive.dart';
 import '../../../../core/utils/contact_links.dart';
 import '../../../../core/utils/link_launcher.dart';
@@ -154,7 +153,7 @@ class SiteFooter extends StatelessWidget {
   }
 }
 
-/// "© 2026 Ranjana Group of Industries Pvt. Ltd. All rights reserved." —
+/// "© 2026 Ranjana Group of Industries Private Limited All rights reserved." —
 /// no doubled full stop when the name already ends with one.
 String _copyright() {
   const name = CompanyInfo.legalEntityName ?? CompanyInfo.brandName;
@@ -354,7 +353,6 @@ class _ContactColumn extends StatelessWidget {
   Widget build(BuildContext context) {
     const email = CompanyInfo.enquiryEmail;
     const phone = CompanyInfo.businessPhone;
-    const whatsapp = CompanyInfo.whatsappNumber;
     const address = CompanyInfo.registeredAddress;
     const gstin = CompanyInfo.gstin;
     return Column(
@@ -378,13 +376,6 @@ class _ContactColumn extends StatelessWidget {
             url: ContactLinks.tel(phone).toString(),
             copyText: phone,
             copyLabel: 'phone number',
-          ),
-        if (whatsapp != null)
-          _ContactRow(
-            icon: Icons.chat_outlined,
-            label: 'WhatsApp',
-            value: CompanyInfo.whatsappDisplay ?? whatsapp,
-            url: WhatsAppConfig.chatUri(whatsapp).toString(),
           ),
         if (address != null)
           _ContactRow(

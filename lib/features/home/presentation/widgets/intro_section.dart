@@ -61,7 +61,10 @@ class IntroSection extends StatelessWidget {
               ),
             ),
             const SizedBox(height: AppSpacing.xs),
-            ArrowLink(label: 'About Ranjana Group', path: AppRoutes.about.path),
+            ArrowLink(
+              label: 'About Ranjana Group of Industries Private Limited',
+              path: AppRoutes.about.path,
+            ),
           ],
         ),
         end: const WhoWeAreGallery(),

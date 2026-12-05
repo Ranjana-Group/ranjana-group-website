@@ -9,11 +9,11 @@ import '../../../../core/widgets/timeline.dart';
 ///
 /// CONTENT RULES: only the business description from the brief is stated
 /// as fact. Vision, mission, history and expertise specifics are company
-/// statements that must come from Ranjana Group — they are null here and
+/// statements that must come from Ranjana Group of Industries Private Limited — they are null here and
 /// render as placeholders.
 abstract final class AboutContent {
   static const intro =
-      'Ranjana Group is engaged in used oil refining and in the manufacturing '
+      'Ranjana Group of Industries Private Limited is engaged in used oil refining and in the manufacturing '
       'and selling of refined oil products.';
 
   // ---- Company overview ----------------------------------------------------
@@ -21,10 +21,10 @@ abstract final class AboutContent {
   static const aboutEyebrow = 'About Ranjana';
   static const aboutTitle = 'Building value through responsible recycling.';
   static const aboutParagraphs = [
-    'Ranjana Group of Industries was established in 2020 by Jaisingh K. '
+    'Ranjana Group of Industries Private Limited was established in 2020 by Jaisingh K. '
         'Chavhan, Vijaysingh K. Chavhan and Vikramsingh Chavhan.',
     'The company focuses on processing domestically sourced used oil and '
-        'manufacturing three product categories: Recycled Re-Refined Base Oil '
+        'manufacturing three product categories: Re-Refined Base Oil '
         '(RRBO), lubricants and grease. Its operations bring together oil '
         'recovery, processing and product manufacturing under one roof.',
   ];
@@ -59,7 +59,7 @@ abstract final class AboutContent {
   // ---- History -------------------------------------------------------------
   static const historyTitle = 'Our journey';
   static const historyIntro =
-      'Key milestones in the development of Ranjana Group.';
+      'Key milestones in the development of Ranjana Group of Industries Private Limited.';
 
   /// PLACEHOLDER — BUSINESS DATA REQUIRED: real milestones (year + event).
   static const history = <TimelineEntry>[

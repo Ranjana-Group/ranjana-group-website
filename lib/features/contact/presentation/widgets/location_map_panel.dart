@@ -33,7 +33,8 @@ class LocationMapPanel extends ConsumerWidget {
         crossAxisAlignment: CrossAxisAlignment.stretch,
         children: [
           const ImagePlaceholder(
-            semanticLabel: 'Map of the Ranjana Group location',
+            semanticLabel:
+                'Map of the Ranjana Group of Industries Private Limited location',
             icon: Icons.map_outlined,
             aspectRatio: 21 / 9,
             caption: 'Map pending',

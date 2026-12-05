@@ -243,7 +243,7 @@ void main() {
           // Edge to edge, never distorted.
           expect(banner.left, closeTo(0, 0.5));
           expect(banner.width, closeTo(size.width, 0.5));
-          expect(banner.width / banner.height, closeTo(1600 / 800, 0.01));
+          expect(banner.width / banner.height, closeTo(2400 / 1340, 0.01));
           // Crop: the bottom share is 30 % of the total (Alignment(0, 0.4)).
           final bottomCrop = math.max(0.0, banner.bottom - heroRect.bottom);
           final totalCrop = bottomCrop / 0.3;

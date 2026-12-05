@@ -35,13 +35,14 @@ class SustainabilityPage extends StatelessWidget {
             startFlex: 6,
             endFlex: 5,
             start: SectionHeading(
-              eyebrow: 'Re-refining',
+              eyebrow: 'Re-Refining',
               title: SustainabilityContent.introTitle,
               intro: SustainabilityContent.introBody,
             ),
             end: SiteImageView(
-              semanticLabel: 'Used oil re-refining at Ranjana Group',
-              image: SiteImages.usedOilDrums,
+              semanticLabel:
+                  'Used oil re-refining at Ranjana Group of Industries Private Limited',
+              image: SiteImages.reRefiningReactors,
               icon: Icons.recycling,
             ),
           ),

@@ -91,7 +91,8 @@ class _QualityPanel extends StatelessWidget {
           child: HoverZoom(
             imageOnly: true,
             child: SiteImageView(
-              semanticLabel: 'Ranjana Group in-house laboratory',
+              semanticLabel:
+                  'Ranjana Group of Industries Private Limited in-house laboratory',
               image: SiteImages.laboratoryHero,
               icon: Icons.biotech_outlined,
             ),

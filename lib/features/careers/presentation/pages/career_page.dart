@@ -69,7 +69,7 @@ class _CareerPageState extends State<CareerPage> {
           eyebrow: 'Careers at Ranjana',
           title: 'Build your career with us',
           intro:
-              'Explore opportunities at Ranjana Group and help us turn used '
+              'Explore opportunities at Ranjana Group of Industries Private Limited and help us turn used '
               'oil into dependable base oil, lubricants and grease through '
               'responsible recycling and manufacturing.',
           actions: [

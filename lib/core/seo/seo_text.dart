@@ -4,7 +4,7 @@ library;
 
 import '../constants/company_info.dart';
 
-/// "About Us | Ranjana Group", or "Ranjana Group — <title>" on the home page.
+/// "About Us | Ranjana Group of Industries Private Limited", or "Ranjana Group of Industries Private Limited — <title>" on the home page.
 String documentTitle(String title, {required bool isHome}) => isHome
     ? '${CompanyInfo.brandName} — $title'
     : '$title | ${CompanyInfo.brandName}';

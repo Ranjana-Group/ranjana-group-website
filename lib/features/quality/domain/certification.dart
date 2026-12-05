@@ -1,4 +1,4 @@
-/// A VERIFIED certification held by Ranjana Group.
+/// A VERIFIED certification held by Ranjana Group of Industries Private Limited.
 ///
 /// Only add entries backed by a genuine certificate document; every field
 /// should be copied from that document.

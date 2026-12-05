@@ -44,7 +44,8 @@ class QualityPage extends StatelessWidget {
               intro: QualityContent.qaBody,
             ),
             end: SiteImageView(
-              semanticLabel: 'Ranjana Group quality laboratory',
+              semanticLabel:
+                  'Ranjana Group of Industries Private Limited quality laboratory',
               image: SiteImages.laboratoryHero,
               icon: Icons.biotech_outlined,
             ),

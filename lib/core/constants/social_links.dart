@@ -1,4 +1,4 @@
-/// Official Ranjana Group social media profiles — the single place to edit.
+/// Official Ranjana Group of Industries Private Limited social media profiles — the single place to edit.
 ///
 /// PLACEHOLDER — BUSINESS DATA REQUIRED: no official profile URLs have been
 /// supplied, so every URL is `null`. Never fill these with guessed or

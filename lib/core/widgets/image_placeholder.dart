@@ -6,7 +6,7 @@ import '../../app/theme/app_spacing.dart';
 /// Branded stand-in for photography that has not been supplied yet.
 ///
 /// Deliberately NOT a stock photo: it must never be mistaken for a real
-/// image of Ranjana Group facilities. Carries alt text via [semanticLabel]
+/// image of Ranjana Group of Industries Private Limited facilities. Carries alt text via [semanticLabel]
 /// so it can be swapped for a real image without changing accessibility.
 class ImagePlaceholder extends StatelessWidget {
   const ImagePlaceholder({

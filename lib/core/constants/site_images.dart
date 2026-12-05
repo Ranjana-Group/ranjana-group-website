@@ -37,11 +37,11 @@ class SiteImage {
   }
 
   /// Alt text describing what the photo ACTUALLY shows (for stock photos,
-  /// never describe them as Ranjana Group facilities).
+  /// never describe them as Ranjana Group of Industries Private Limited facilities).
   final String alt;
 
   /// True for temporary stock photos. The UI tags these "SAMPLE IMAGE" so
-  /// they are never mistaken for Ranjana Group facilities or products.
+  /// they are never mistaken for Ranjana Group of Industries Private Limited facilities or products.
   final bool isSample;
 
   /// All files backing this image (standard + wide variants).
@@ -101,25 +101,29 @@ abstract final class SiteImages {
     isSample: false,
   );
 
-  // ---- Who We Are: real Ranjana Group site photos -------------------------
+  // ---- Who We Are: real Ranjana Group of Industries Private Limited site photos -------------------------
   static const whoWeAre1 = SiteImage(
     'assets/images/about/who_we_are_1.webp',
-    alt: 'Ranjana Group plant yard with storage tanks and production sheds',
+    alt:
+        'Ranjana Group of Industries Private Limited plant yard with storage tanks and production sheds',
     isSample: false,
   );
   static const whoWeAre2 = SiteImage(
     'assets/images/about/who_we_are_2.webp',
-    alt: 'Oil tanker trucks parked at the Ranjana Group facility',
+    alt:
+        'Ranjana Group of Industries Private Limited in-house laboratory with test equipment and grease samples',
     isSample: false,
   );
   static const whoWeAre3 = SiteImage(
     'assets/images/about/who_we_are_3.webp',
-    alt: 'Re-refining reactors and walkways inside the Ranjana Group plant',
+    alt:
+        'Distillation columns, pumps and process piping inside the Ranjana Group of Industries Private Limited plant',
     isSample: false,
   );
   static const whoWeAre4 = SiteImage(
     'assets/images/about/who_we_are_4.webp',
-    alt: 'Process piping and heat exchangers on the Ranjana Group plant floor',
+    alt:
+        'Process piping and heat exchangers on the Ranjana Group of Industries Private Limited plant floor',
     isSample: false,
   );
 
@@ -132,17 +136,17 @@ abstract final class SiteImages {
     isSample: false,
   );
 
-  /// Ranjana Group re-refining plant interior (carousel slide 4), 16:9.
+  /// Ranjana Group of Industries Private Limited re-refining plant interior (carousel slide 4), 16:9.
   static const plantHero = SiteImage(
     'assets/images/hero-plant.webp',
     alt:
         'Re-refining process equipment, piping and oil drums inside the '
-        'Ranjana Group plant',
+        'Ranjana Group of Industries Private Limited plant',
     isSample: false,
   );
 
   /// Homepage carousel banners (finished artwork with built-in text). Phones
-  /// load the 1280 px version; wider screens the full 1600 px artwork.
+  /// load the 1280 px version; wider screens the full 2400 px artwork.
   static const carouselBanner1 = SiteImage(
     'assets/images/carousel-1-mobile.webp',
     wideAsset: 'assets/images/carousel-1.webp',
@@ -153,31 +157,62 @@ abstract final class SiteImages {
     isSample: false,
   );
 
-  /// Ranjana Group storage tank farm (About page banner).
+  /// Ranjana Group of Industries Private Limited storage tank farm (About page banner).
   static const aboutBanner = SiteImage(
     'assets/images/about/about-banner.webp',
-    alt: 'Storage tanks and oil drums at the Ranjana Group plant',
+    alt:
+        'Storage tanks and oil drums at the Ranjana Group of Industries Private Limited plant',
     isSample: false,
   );
 
-  /// Ranjana Group in-house laboratory (Quality page banner).
+  /// Ranjana Group of Industries Private Limited in-house laboratory (Quality page banner).
   static const qualityBanner = SiteImage(
     'assets/images/about/quality-banner.webp',
-    alt: 'Technicians at work in the Ranjana Group in-house laboratory',
+    alt:
+        'Technicians at work in the Ranjana Group of Industries Private Limited in-house laboratory',
     isSample: false,
   );
 
-  /// Ranjana Group facility interior (Manufacturing page, infrastructure).
+  /// Ranjana Group of Industries Private Limited re-refining plant interior (Manufacturing page, Refinery).
+  static const refineryPlantInterior = SiteImage(
+    'assets/images/about/refinery-plant-interior.webp',
+    alt:
+        'Inside the Ranjana Group of Industries Private Limited re-refining plant: distillation columns, '
+        'pumps and process piping',
+    isSample: false,
+  );
+
+  /// Ranjana Group of Industries Private Limited tank farm and plant buildings (Manufacturing page,
+  /// Storage).
+  static const refineryTankFarm = SiteImage(
+    'assets/images/about/refinery-tank-farm.webp',
+    alt:
+        'Storage tanks and plant buildings at the Ranjana Group of Industries Private Limited refinery',
+    isSample: false,
+  );
+
+  /// Ranjana Group of Industries Private Limited re-refining reactors (Sustainability page, Re-Refining).
+  static const reRefiningReactors = SiteImage(
+    'assets/images/about/re-refining-reactors.webp',
+    alt:
+        'Re-refining reactors, process tanks and oil drums inside the '
+        'Ranjana Group of Industries Private Limited plant',
+    isSample: false,
+  );
+
+  /// Ranjana Group of Industries Private Limited facility interior (Manufacturing page, infrastructure).
   static const productionInfrastructure = SiteImage(
     'assets/images/about/production-infrastructure.webp',
-    alt: 'Inside the Ranjana Group facility: testing benches and equipment',
+    alt:
+        'Inside the Ranjana Group of Industries Private Limited facility: testing benches and equipment',
     isSample: false,
   );
 
-  /// Ranjana Group laboratory (Industries page, product applications).
+  /// Ranjana Group of Industries Private Limited laboratory (Industries page, product applications).
   static const productApplicationsLab = SiteImage(
     'assets/images/about/product-applications-lab.webp',
-    alt: 'Technicians testing products in the Ranjana Group laboratory',
+    alt:
+        'Technicians testing products in the Ranjana Group of Industries Private Limited laboratory',
     isSample: false,
   );
 

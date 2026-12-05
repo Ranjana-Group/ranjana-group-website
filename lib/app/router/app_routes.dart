@@ -38,7 +38,7 @@ abstract final class AppRoutes {
     label: 'Home',
     title: 'Refined Products. Responsible Manufacturing.',
     description:
-        'Ranjana Group — used oil re-refining and refined oil products '
+        'Ranjana Group of Industries Private Limited — used oil re-refining and refined oil products '
         'manufacturing for B2B buyers across India.',
   );
 
@@ -47,7 +47,7 @@ abstract final class AppRoutes {
     label: 'About Us',
     title: 'About Us',
     description:
-        'Learn about Ranjana Group: our company overview, vision, mission '
+        'Learn about Ranjana Group of Industries Private Limited: our company overview, vision, mission '
         'and manufacturing expertise in refined oil products.',
   );
 
@@ -56,7 +56,7 @@ abstract final class AppRoutes {
     label: 'Products',
     title: 'Products',
     description:
-        'Browse the Ranjana Group refined oil product catalogue with grades, '
+        'Browse the Ranjana Group of Industries Private Limited refined oil product catalogue with grades, '
         'technical specifications, applications and packaging options.',
   );
 
@@ -66,7 +66,7 @@ abstract final class AppRoutes {
     title: 'Product Details',
     description:
         'Product description, grades, technical specifications, applications '
-        'and TDS/SDS documents from Ranjana Group.',
+        'and TDS/SDS documents from Ranjana Group of Industries Private Limited.',
     indexable: false, // individual product URLs are listed from catalogue data
   );
 
@@ -75,7 +75,7 @@ abstract final class AppRoutes {
     label: 'Manufacturing',
     title: 'Manufacturing & Infrastructure',
     description:
-        'Ranjana Group refinery overview, processing capabilities, machinery, '
+        'Ranjana Group of Industries Private Limited refinery overview, processing capabilities, machinery, '
         'production infrastructure and storage facilities.',
   );
 
@@ -85,7 +85,7 @@ abstract final class AppRoutes {
     title: 'Quality & Certifications',
     description:
         'Quality assurance, laboratory testing and quality control practices '
-        'at Ranjana Group.',
+        'at Ranjana Group of Industries Private Limited.',
   );
 
   static const sustainability = AppRoute(
@@ -94,7 +94,7 @@ abstract final class AppRoutes {
     title: 'Sustainability',
     description:
         'Used oil re-refining, resource recovery, waste reduction and '
-        'environmental responsibility at Ranjana Group.',
+        'environmental responsibility at Ranjana Group of Industries Private Limited.',
   );
 
   static const industries = AppRoute(
@@ -103,7 +103,7 @@ abstract final class AppRoutes {
     title: 'Industries We Serve',
     description:
         'Industrial sectors, customer segments and product applications '
-        'served by Ranjana Group refined oil products.',
+        'served by Ranjana Group of Industries Private Limited refined oil products.',
   );
 
   static const news = AppRoute(
@@ -111,7 +111,7 @@ abstract final class AppRoutes {
     label: 'News',
     title: 'News & Insights',
     description:
-        'News, company updates and industry insights from Ranjana Group, '
+        'News, company updates and industry insights from Ranjana Group of Industries Private Limited, '
         'a used oil re-refining and refined oil products company.',
   );
 
@@ -121,7 +121,7 @@ abstract final class AppRoutes {
     title: 'Article',
     description:
         'Read news, company updates and industry insights published by '
-        'Ranjana Group.',
+        'Ranjana Group of Industries Private Limited.',
     indexable: false, // individual article URLs are listed from news data
   );
 
@@ -130,7 +130,7 @@ abstract final class AppRoutes {
     label: 'Contact',
     title: 'Contact Us',
     description:
-        'Contact Ranjana Group for bulk purchase enquiries, quotations and '
+        'Contact Ranjana Group of Industries Private Limited for bulk purchase enquiries, quotations and '
         'supply orders from across India.',
   );
 
@@ -139,7 +139,7 @@ abstract final class AppRoutes {
     label: 'Partner With Us',
     title: 'Partner With Us',
     description:
-        'Become a Ranjana Group distributor, dealer or supply partner for '
+        'Become a Ranjana Group of Industries Private Limited distributor, dealer or supply partner for '
         'base oils, lubricants and grease.',
   );
 
@@ -148,7 +148,7 @@ abstract final class AppRoutes {
     label: 'Career',
     title: 'Career',
     description:
-        'Explore career opportunities at Ranjana Group in manufacturing, '
+        'Explore career opportunities at Ranjana Group of Industries Private Limited in manufacturing, '
         'quality, sales and operations.',
   );
 
@@ -158,7 +158,7 @@ abstract final class AppRoutes {
     title: 'Job Opening',
     description:
         'Job details, responsibilities and requirements, and how to apply '
-        'online to Ranjana Group.',
+        'online to Ranjana Group of Industries Private Limited.',
     indexable: false, // openings change; they are listed on the Career page
   );
 
@@ -167,7 +167,7 @@ abstract final class AppRoutes {
     label: 'Privacy Policy',
     title: 'Privacy Policy',
     description:
-        'Privacy policy for the Ranjana Group website, covering how '
+        'Privacy policy for the Ranjana Group of Industries Private Limited website, covering how '
         'enquiry and contact information is handled.',
   );
 
@@ -175,7 +175,8 @@ abstract final class AppRoutes {
     path: '/terms',
     label: 'Terms & Conditions',
     title: 'Terms & Conditions',
-    description: 'Terms and conditions of use for the Ranjana Group website.',
+    description:
+        'Terms and conditions of use for the Ranjana Group of Industries Private Limited website.',
   );
 
   static const all = <AppRoute>[

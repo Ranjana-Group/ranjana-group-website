@@ -21,7 +21,8 @@ class WhoWeAreGallery extends ConsumerStatefulWidget {
   const WhoWeAreGallery({
     super.key,
     this.images = defaultImages,
-    this.semanticLabel = 'Photos of the Ranjana Group facility',
+    this.semanticLabel =
+        'Photos of the Ranjana Group of Industries Private Limited facility',
   });
 
   /// Order: top-left (large), bottom-left, top-right, bottom-right (large).

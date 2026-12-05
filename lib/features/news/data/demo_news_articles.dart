@@ -9,11 +9,11 @@ library;
 
 const _body = [
   'This is demonstration content used to preview the article layout. It '
-      'does not describe a real Ranjana Group event, product or '
+      'does not describe a real Ranjana Group of Industries Private Limited event, product or '
       'announcement.',
   'Real news and insights — such as company updates, product information '
       'and industry perspectives — will be published here once supplied by '
-      'Ranjana Group.',
+      'Ranjana Group of Industries Private Limited.',
   'Each article supports a title, publication date, category, featured '
       'image, summary and multiple paragraphs of body text.',
 ];

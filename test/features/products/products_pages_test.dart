@@ -58,159 +58,165 @@ Future<void> _open(
 }
 
 void main() {
-  group('products listing (Ranjana Group catalogue)', () {
-    testWidgets('shows the three categories with their supplied details', (
-      tester,
-    ) async {
-      await _open(tester, '/products');
-      expect(find.text('Showing 3 results'), findsOneWidget);
-      expect(_cardCount(tester), 3);
-      for (final name in ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease']) {
-        expect(find.text(name), findsOneWidget);
-      }
-      expect(find.text(ProductCard.pendingTag), findsNothing);
-      expect(
-        find.descendant(
-          of: find.byType(ProductCard),
-          matching: find.text(kBusinessDataPlaceholder),
-        ),
-        findsNothing,
-      );
-      // The catalogue itself is real (not demo); demo tags may appear
-      // elsewhere on the page (e.g. dummy contact details in the footer).
-      expect(
-        find.descendant(
-          of: find.byType(ProductCard),
-          matching: find.text('DEMO DATA'),
-        ),
-        findsNothing,
-      );
-    });
-
-    testWidgets('no redundant category filter (one entry per category)', (
-      tester,
-    ) async {
-      await _open(tester, '/products');
-      expect(find.text('CATEGORIES'), findsNothing);
-      await _open(tester, '/products', size: _tablet);
-      expect(find.byType(ChoiceChip), findsNothing);
-      await _open(tester, '/products', size: _mobile);
-      expect(find.byKey(const Key('category-sheet-button')), findsNothing);
-    });
-
-    testWidgets('category in URL still filters and offers a way back', (
-      tester,
-    ) async {
-      final t = buildTestApp(location: '/products?category=grease');
-      setViewport(tester, _tall);
-      await tester.pumpWidget(t.app);
-      await tester.pumpAndSettle();
-      expect(find.text('Showing 1 result'), findsOneWidget);
-      await tester.tap(find.text('All products'));
-      await tester.pumpAndSettle();
-      expect(currentUri(t.router).queryParameters, isEmpty);
-      expect(find.text('Showing 3 results'), findsOneWidget);
-    });
-
-    testWidgets('search filters live, then syncs to URL keeping focus', (
-      tester,
-    ) async {
-      setViewport(tester, _tall);
-      final t = buildTestApp(location: '/products');
-      await tester.pumpWidget(t.app);
-      await tester.pumpAndSettle();
-
-      final field = find.byKey(const Key('product-search'));
-      await tester.enterText(field, 'grease');
-      await tester.pump();
-      expect(find.text('Showing 1 result'), findsOneWidget);
-      expect(currentUri(t.router).queryParameters['q'], isNull);
-
-      await tester.pump(const Duration(milliseconds: 500));
-      await tester.pumpAndSettle();
-      expect(currentUri(t.router).queryParameters['q'], 'grease');
-      final editable = tester.widget<EditableText>(
-        find.descendant(of: field, matching: find.byType(EditableText)),
-      );
-      expect(editable.controller.text, 'grease');
-      expect(editable.focusNode.hasFocus, isTrue);
-    });
-
-    testWidgets('no matches shows empty state; clear filters resets', (
-      tester,
-    ) async {
-      setViewport(tester, _tall);
-      final t = buildTestApp(location: '/products?q=no-such-product');
-      await tester.pumpWidget(t.app);
-      await tester.pumpAndSettle();
-      expect(find.text('No products found'), findsOneWidget);
-      await tester.tap(find.text('Clear filters'));
-      await tester.pumpAndSettle();
-      expect(currentUri(t.router).toString(), '/products');
-      expect(find.text('Showing 3 results'), findsOneWidget);
-    });
-
-    testWidgets('card actions go to details and to a product-specific quote', (
-      tester,
-    ) async {
-      setViewport(tester, _tall);
-      var t = buildTestApp(location: '/products');
-      await tester.pumpWidget(t.app);
-      await tester.pumpAndSettle();
-      // The product image opens the details page.
-      await tester.tap(find.byType(ProductImage).first);
-      await tester.pumpAndSettle();
-      expect(currentPath(t.router), '/products/base-oil');
-
-      t = buildTestApp(location: '/products');
-      await tester.pumpWidget(t.app);
-      await tester.pumpAndSettle();
-      await tester.tap(find.text('Request an Enquiry').first);
-      await tester.pumpAndSettle();
-      // Opens the enquiry form with that product preselected.
-      expect(find.byKey(const Key('enquiry-dialog')), findsOneWidget);
-      expect(_dialogProduct(tester), ProductInterest.rrbo);
-    });
-
-    testWidgets('error state offers retry that recovers', (tester) async {
-      final source = FakeProductDataSource(
-        products: [productJson('ok-1')],
-        error: connectionError(),
-      );
-      await _open(
+  group(
+    'products listing (Ranjana Group of Industries Private Limited catalogue)',
+    () {
+      testWidgets('shows the three categories with their supplied details', (
         tester,
-        '/products',
-        size: _desktop,
-        overrides: [productDataSourceProvider.overrideWithValue(source)],
+      ) async {
+        await _open(tester, '/products');
+        expect(find.text('Showing 3 results'), findsOneWidget);
+        expect(_cardCount(tester), 3);
+        for (final name in ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease']) {
+          expect(find.text(name), findsOneWidget);
+        }
+        expect(find.text(ProductCard.pendingTag), findsNothing);
+        expect(
+          find.descendant(
+            of: find.byType(ProductCard),
+            matching: find.text(kBusinessDataPlaceholder),
+          ),
+          findsNothing,
+        );
+        // The catalogue itself is real (not demo); demo tags may appear
+        // elsewhere on the page (e.g. dummy contact details in the footer).
+        expect(
+          find.descendant(
+            of: find.byType(ProductCard),
+            matching: find.text('DEMO DATA'),
+          ),
+          findsNothing,
+        );
+      });
+
+      testWidgets('no redundant category filter (one entry per category)', (
+        tester,
+      ) async {
+        await _open(tester, '/products');
+        expect(find.text('CATEGORIES'), findsNothing);
+        await _open(tester, '/products', size: _tablet);
+        expect(find.byType(ChoiceChip), findsNothing);
+        await _open(tester, '/products', size: _mobile);
+        expect(find.byKey(const Key('category-sheet-button')), findsNothing);
+      });
+
+      testWidgets('category in URL still filters and offers a way back', (
+        tester,
+      ) async {
+        final t = buildTestApp(location: '/products?category=grease');
+        setViewport(tester, _tall);
+        await tester.pumpWidget(t.app);
+        await tester.pumpAndSettle();
+        expect(find.text('Showing 1 result'), findsOneWidget);
+        await tester.tap(find.text('All products'));
+        await tester.pumpAndSettle();
+        expect(currentUri(t.router).queryParameters, isEmpty);
+        expect(find.text('Showing 3 results'), findsOneWidget);
+      });
+
+      testWidgets('search filters live, then syncs to URL keeping focus', (
+        tester,
+      ) async {
+        setViewport(tester, _tall);
+        final t = buildTestApp(location: '/products');
+        await tester.pumpWidget(t.app);
+        await tester.pumpAndSettle();
+
+        final field = find.byKey(const Key('product-search'));
+        await tester.enterText(field, 'grease');
+        await tester.pump();
+        expect(find.text('Showing 1 result'), findsOneWidget);
+        expect(currentUri(t.router).queryParameters['q'], isNull);
+
+        await tester.pump(const Duration(milliseconds: 500));
+        await tester.pumpAndSettle();
+        expect(currentUri(t.router).queryParameters['q'], 'grease');
+        final editable = tester.widget<EditableText>(
+          find.descendant(of: field, matching: find.byType(EditableText)),
+        );
+        expect(editable.controller.text, 'grease');
+        expect(editable.focusNode.hasFocus, isTrue);
+      });
+
+      testWidgets('no matches shows empty state; clear filters resets', (
+        tester,
+      ) async {
+        setViewport(tester, _tall);
+        final t = buildTestApp(location: '/products?q=no-such-product');
+        await tester.pumpWidget(t.app);
+        await tester.pumpAndSettle();
+        expect(find.text('No products found'), findsOneWidget);
+        await tester.tap(find.text('Clear filters'));
+        await tester.pumpAndSettle();
+        expect(currentUri(t.router).toString(), '/products');
+        expect(find.text('Showing 3 results'), findsOneWidget);
+      });
+
+      testWidgets(
+        'card actions go to details and to a product-specific quote',
+        (tester) async {
+          setViewport(tester, _tall);
+          var t = buildTestApp(location: '/products');
+          await tester.pumpWidget(t.app);
+          await tester.pumpAndSettle();
+          // The product image opens the details page.
+          await tester.tap(find.byType(ProductImage).first);
+          await tester.pumpAndSettle();
+          expect(currentPath(t.router), '/products/base-oil');
+
+          t = buildTestApp(location: '/products');
+          await tester.pumpWidget(t.app);
+          await tester.pumpAndSettle();
+          await tester.tap(find.text('Request an Enquiry').first);
+          await tester.pumpAndSettle();
+          // Opens the enquiry form with that product preselected.
+          expect(find.byKey(const Key('enquiry-dialog')), findsOneWidget);
+          expect(_dialogProduct(tester), ProductInterest.rrbo);
+        },
       );
-      expect(find.text('Unable to load content'), findsOneWidget);
-      expect(find.textContaining('internet connection'), findsOneWidget);
 
-      source.error = null; // connection restored
-      await tester.tap(find.text('Try again'));
-      await tester.pumpAndSettle();
-      expect(find.text('Unable to load content'), findsNothing);
-      expect(find.text('Showing 1 result'), findsOneWidget);
-    });
+      testWidgets('error state offers retry that recovers', (tester) async {
+        final source = FakeProductDataSource(
+          products: [productJson('ok-1')],
+          error: connectionError(),
+        );
+        await _open(
+          tester,
+          '/products',
+          size: _desktop,
+          overrides: [productDataSourceProvider.overrideWithValue(source)],
+        );
+        expect(find.text('Unable to load content'), findsOneWidget);
+        expect(find.textContaining('internet connection'), findsOneWidget);
 
-    testWidgets('loading state is shown while data is pending', (tester) async {
-      setViewport(tester, _desktop);
-      final pending = PendingProductDataSource();
-      await tester.pumpWidget(
-        buildTestApp(
-          location: '/products',
-          overrides: [productDataSourceProvider.overrideWithValue(pending)],
-        ).app,
-      );
-      await tester.pump();
-      expect(find.byType(CircularProgressIndicator), findsOneWidget);
+        source.error = null; // connection restored
+        await tester.tap(find.text('Try again'));
+        await tester.pumpAndSettle();
+        expect(find.text('Unable to load content'), findsNothing);
+        expect(find.text('Showing 1 result'), findsOneWidget);
+      });
 
-      pending.complete([productJson('late')]);
-      await tester.pumpAndSettle();
-      expect(find.byType(CircularProgressIndicator), findsNothing);
-      expect(find.text('Showing 1 result'), findsOneWidget);
-    });
-  });
+      testWidgets('loading state is shown while data is pending', (
+        tester,
+      ) async {
+        setViewport(tester, _desktop);
+        final pending = PendingProductDataSource();
+        await tester.pumpWidget(
+          buildTestApp(
+            location: '/products',
+            overrides: [productDataSourceProvider.overrideWithValue(pending)],
+          ).app,
+        );
+        await tester.pump();
+        expect(find.byType(CircularProgressIndicator), findsOneWidget);
+
+        pending.complete([productJson('late')]);
+        await tester.pumpAndSettle();
+        expect(find.byType(CircularProgressIndicator), findsNothing);
+        expect(find.text('Showing 1 result'), findsOneWidget);
+      });
+    },
+  );
 
   group('category filter (when a category holds several products)', () {
     final overrides = [
@@ -252,7 +258,7 @@ void main() {
       await _open(tester, '/products/base-oil', size: _desktop);
       expect(
         _seo(tester).meta.documentTitle,
-        'Re-Refined Base Oil | Ranjana Group',
+        'Re-Refined Base Oil | Ranjana Group of Industries Private Limited',
       );
       expect(_seo(tester).meta.noIndex, isFalse);
       // Details are supplied: no "grades pending" placeholder.

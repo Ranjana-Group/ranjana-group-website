@@ -20,7 +20,7 @@
 /// template ("To Email"), not in this code. Full dashboard setup:
 /// docs/careers-emailjs-setup.md.
 abstract final class EmailJsConfig {
-  /// Ranjana Group EmailJS service (supplied Nov 2026); a build define of
+  /// Ranjana Group of Industries Private Limited EmailJS service (supplied Nov 2026); a build define of
   /// the same name overrides it.
   static const serviceId = String.fromEnvironment(
     'EMAILJS_SERVICE_ID',

@@ -125,56 +125,63 @@ void main() {
     });
   });
 
-  group('Ranjana Group catalogue content rules', () {
-    late List<Product> products;
-    late List<ProductCategory> categories;
+  group(
+    'Ranjana Group of Industries Private Limited catalogue content rules',
+    () {
+      late List<Product> products;
+      late List<ProductCategory> categories;
 
-    setUpAll(() async {
-      final repo = ProductRepositoryImpl(const CatalogueProductDataSource());
-      products = (await repo.getProducts()).getOrThrow();
-      categories = (await repo.getCategories()).getOrThrow();
-    });
+      setUpAll(() async {
+        final repo = ProductRepositoryImpl(const CatalogueProductDataSource());
+        products = (await repo.getProducts()).getOrThrow();
+        categories = (await repo.getCategories()).getOrThrow();
+      });
 
-    test('exactly the three supplied categories, in order', () {
-      const names = ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease'];
-      expect(products.map((p) => p.name), names);
-      expect(products.map((p) => p.slug), ['base-oil', 'lubricants', 'grease']);
-      expect(categories.map((c) => c.name), names);
-    });
+      test('exactly the three supplied categories, in order', () {
+        const names = ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease'];
+        expect(products.map((p) => p.name), names);
+        expect(products.map((p) => p.slug), [
+          'base-oil',
+          'lubricants',
+          'grease',
+        ]);
+        expect(categories.map((c) => c.name), names);
+      });
 
-    test('no demo entries remain', () {
-      expect(products.any((p) => p.isDemo), isFalse);
-      expect(products.any((p) => p.name.startsWith('Demo')), isFalse);
-    });
+      test('no demo entries remain', () {
+        expect(products.any((p) => p.isDemo), isFalse);
+        expect(products.any((p) => p.name.startsWith('Demo')), isFalse);
+      });
 
-    test('supplied description and applications; no invented specs', () {
-      for (final p in products) {
-        expect(p.isContentPending, isFalse, reason: p.slug);
-        expect(p.shortDescription, isNotEmpty, reason: p.slug);
-        expect(p.applications, isNotEmpty, reason: p.slug);
-        // Grades, specifications, packaging and documents are not supplied
-        // yet and are not invented.
-        expect(p.grades, isEmpty, reason: p.slug);
-        expect(p.specifications, isEmpty, reason: p.slug);
-        expect(p.packaging, isEmpty, reason: p.slug);
-        expect(p.documents.every((d) => !d.isAvailable), isTrue);
-      }
-    });
+      test('supplied description and applications; no invented specs', () {
+        for (final p in products) {
+          expect(p.isContentPending, isFalse, reason: p.slug);
+          expect(p.shortDescription, isNotEmpty, reason: p.slug);
+          expect(p.applications, isNotEmpty, reason: p.slug);
+          // Grades, specifications, packaging and documents are not supplied
+          // yet and are not invented.
+          expect(p.grades, isEmpty, reason: p.slug);
+          expect(p.specifications, isEmpty, reason: p.slug);
+          expect(p.packaging, isEmpty, reason: p.slug);
+          expect(p.documents.every((d) => !d.isAvailable), isTrue);
+        }
+      });
 
-    test('images are the registered real product photos (no SAMPLE tag)', () {
-      for (final p in products) {
-        final image = SiteImages.byAsset(p.imageUrl!);
-        expect(image, isNotNull, reason: p.slug);
-        expect(image!.isSample, isFalse, reason: p.slug);
-        expect(p.imageUrl, startsWith('assets/images/products/'));
-      }
-    });
+      test('images are the registered real product photos (no SAMPLE tag)', () {
+        for (final p in products) {
+          final image = SiteImages.byAsset(p.imageUrl!);
+          expect(image, isNotNull, reason: p.slug);
+          expect(image!.isSample, isFalse, reason: p.slug);
+          expect(p.imageUrl, startsWith('assets/images/products/'));
+        }
+      });
 
-    test('every product belongs to a known category', () {
-      final slugs = categories.map((c) => c.slug).toSet();
-      for (final p in products) {
-        expect(slugs, contains(p.categorySlug), reason: p.slug);
-      }
-    });
-  });
+      test('every product belongs to a known category', () {
+        final slugs = categories.map((c) => c.slug).toSet();
+        for (final p in products) {
+          expect(slugs, contains(p.categorySlug), reason: p.slug);
+        }
+      });
+    },
+  );
 }

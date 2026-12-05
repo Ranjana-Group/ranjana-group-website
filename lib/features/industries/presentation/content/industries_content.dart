@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../core/widgets/feature_card.dart';
 
 /// An industrial sector served. [name] / [description] null = not yet
-/// supplied by Ranjana Group (rendered as a placeholder tile).
+/// supplied by Ranjana Group of Industries Private Limited (rendered as a placeholder tile).
 class IndustrySector {
   const IndustrySector({this.name, this.description});
   final String? name;
@@ -12,7 +12,7 @@ class IndustrySector {
 
 /// Industries We Serve page copy.
 ///
-/// CONTENT RULES: Ranjana Group has not yet confirmed which industries it
+/// CONTENT RULES: Ranjana Group of Industries Private Limited has not yet confirmed which industries it
 /// supplies, so sectors are placeholders — sectors are NOT guessed. Customer
 /// segments below come only from the brief (domestic B2B
 /// buyers; bulk purchase enquiries).
@@ -24,7 +24,7 @@ abstract final class IndustriesContent {
   // ---- Sectors ------------------------------------------------------------------
   static const sectorsTitle = 'Industrial sectors';
   static const sectorsIntro =
-      'The industries supplied by Ranjana Group will be listed here once '
+      'The industries supplied by Ranjana Group of Industries Private Limited will be listed here once '
       'confirmed.';
 
   /// PLACEHOLDER — BUSINESS DATA REQUIRED: real sectors.

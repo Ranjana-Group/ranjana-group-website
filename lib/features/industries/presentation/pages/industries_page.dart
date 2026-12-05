@@ -79,7 +79,8 @@ class IndustriesPage extends StatelessWidget {
               ],
             ),
             end: const SiteImageView(
-              semanticLabel: 'Ranjana Group laboratory',
+              semanticLabel:
+                  'Ranjana Group of Industries Private Limited laboratory',
               image: SiteImages.productApplicationsLab,
               icon: Icons.settings_suggest_outlined,
             ),

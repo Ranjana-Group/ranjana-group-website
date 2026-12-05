@@ -47,8 +47,6 @@ abstract final class SiteNavigation {
       NavLink(AppRoutes.quality),
       NavLink(AppRoutes.sustainability),
     ]),
-    NavLink(AppRoutes.industries),
-    NavLink(AppRoutes.news),
     NavGroup('Join Us', [
       NavLink(AppRoutes.partner),
       NavLink(AppRoutes.career),
@@ -64,8 +62,6 @@ abstract final class SiteNavigation {
     NavLink(AppRoutes.manufacturing),
     NavLink(AppRoutes.quality),
     NavLink(AppRoutes.sustainability),
-    NavLink(AppRoutes.industries),
-    NavLink(AppRoutes.news),
     NavLink(AppRoutes.partner),
     NavLink(AppRoutes.career),
     NavLink(AppRoutes.contact),
@@ -81,8 +77,6 @@ abstract final class SiteNavigation {
 
   static const footerExplore = <NavLink>[
     NavLink(AppRoutes.products),
-    NavLink(AppRoutes.industries),
-    NavLink(AppRoutes.news),
     NavLink(AppRoutes.partner),
     NavLink(AppRoutes.contact),
   ];

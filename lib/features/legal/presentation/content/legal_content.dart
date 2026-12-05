@@ -7,25 +7,33 @@ class LegalDocument {
     required this.title,
     required this.sections,
     required this.lastUpdated,
+    required this.intro,
   });
 
   final String title;
   final String lastUpdated;
+
+  /// Short summary shown above the contents list.
+  final String intro;
   final List<({String heading, List<String> body})> sections;
 }
 
 abstract final class LegalContent {
   static const _site = 'ranjana-group.web.app';
 
-  /// Supplied by Ranjana Group (5 Dec 2026).
+  /// Supplied by Ranjana Group of Industries Private Limited (5 Dec 2026).
   static const privacy = LegalDocument(
     title: 'Privacy Policy',
+    intro:
+        'This policy explains how Ranjana Group of Industries Private Limited collects, uses '
+        'and protects the information you share when you visit our website '
+        'or send us an enquiry.',
     lastUpdated: 'December 5, 2026',
     sections: [
       (
         heading: 'Who we are',
         body: [
-          'This website ($_site) is operated by Ranjana Group of Industries '
+          'This website ($_site) is operated by Ranjana Group of Industries Private Limited '
               '("we," "our," or "us"), an Indian manufacturing company '
               'established in 2020 specializing in Re-Refined Base Oil (RRBO), '
               'industrial lubricants, and grease.',
@@ -123,16 +131,19 @@ abstract final class LegalContent {
     ],
   );
 
-  /// Supplied by Ranjana Group (5 Dec 2026).
+  /// Supplied by Ranjana Group of Industries Private Limited (5 Dec 2026).
   static const terms = LegalDocument(
     title: 'Terms & Conditions',
+    intro:
+        'These terms set out the rules for using our website and explain how '
+        'product information and enquiries are handled.',
     lastUpdated: 'December 5, 2026',
     sections: [
       (
         heading: 'About these terms',
         body: [
           'These Terms & Conditions govern your access to and use of $_site, '
-              'operated by Ranjana Group of Industries ("Company," "we," or '
+              'operated by Ranjana Group of Industries Private Limited ("Company," "we," or '
               '"us"). By accessing this website or submitting an enquiry, you '
               'agree to comply with these terms.',
         ],
@@ -166,7 +177,7 @@ abstract final class LegalContent {
               'or WhatsApp does not constitute a binding order or contract. '
               'All commercial sales, pricing, minimum order quantities, and '
               'delivery terms are governed exclusively by formal quotations, '
-              'purchase orders, or supply agreements issued by Ranjana Group '
+              'purchase orders, or supply agreements issued by Ranjana Group of Industries Private Limited '
               'of Industries.',
         ],
       ),
@@ -174,16 +185,16 @@ abstract final class LegalContent {
         heading: 'Intellectual property',
         body: [
           'All text, graphics, process diagrams, product photography, '
-              'trademarks, and the Ranjana Group of Industries brand name and '
+              'trademarks, and the Ranjana Group of Industries Private Limited brand name and '
               'logo displayed on this website are the intellectual property of '
-              'Ranjana Group of Industries (or used with permission) and are '
+              'Ranjana Group of Industries Private Limited (or used with permission) and are '
               'protected under applicable copyright and trademark laws.',
         ],
       ),
       (
         heading: 'Liability',
         body: [
-          'To the maximum extent permitted by applicable law, Ranjana Group of '
+          'To the maximum extent permitted by applicable law, Ranjana Group of Industries Private Limited of '
               'Industries provides this website on an "as-is" basis and shall '
               'not be liable for any indirect, incidental, or consequential '
               'damages arising from your reliance on general website '

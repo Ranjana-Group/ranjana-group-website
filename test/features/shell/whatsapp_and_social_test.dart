@@ -344,7 +344,9 @@ void main() {
       }
       expect(find.text(SocialMediaLinks.pendingNote), findsNothing);
       expect(
-        find.byTooltip('Ranjana Group on LinkedIn (opens in a new tab)'),
+        find.byTooltip(
+          'Ranjana Group of Industries Private Limited on LinkedIn (opens in a new tab)',
+        ),
         findsOneWidget,
       );
       await tester.tap(find.byKey(const Key('social-linkedIn')));

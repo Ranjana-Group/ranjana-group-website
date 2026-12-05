@@ -1,11 +1,11 @@
 {
-    "name": "Ranjana Group",
+    "name": "Ranjana Group of Industries Private Limited",
     "short_name": "Ranjana",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#10243A",
     "theme_color": "#10243A",
-    "description": "Ranjana Group corporate website.",
+    "description": "Ranjana Group of Industries Private Limited corporate website.",
     "orientation": "any",
     "prefer_related_applications": false,
     "icons": [

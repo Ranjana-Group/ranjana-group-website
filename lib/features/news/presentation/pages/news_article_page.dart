@@ -32,7 +32,7 @@ class NewsArticlePage extends ConsumerWidget {
         meta: PageMeta(
           title: 'Article Not Found',
           description:
-              'The requested article could not be found in Ranjana Group '
+              'The requested article could not be found in Ranjana Group of Industries Private Limited '
               'News & Insights.',
           path: AppRoutes.newsArticlePath(slug),
           noIndex: true,

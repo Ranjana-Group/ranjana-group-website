@@ -1,9 +1,9 @@
-/// Leadership & Management — supplied by Ranjana Group (Nov 2026). Verbatim.
+/// Leadership & Management — supplied by Ranjana Group of Industries Private Limited (Nov 2026). Verbatim.
 abstract final class LeadershipContent {
   static const eyebrow = 'Leadership & Management';
   static const title = 'Leadership Driving Excellence';
   static const intro =
-      'Ranjana Group of Industries is guided by an experienced leadership '
+      'Ranjana Group of Industries Private Limited is guided by an experienced leadership '
       'team responsible for business strategy, technical operations, '
       'procurement, sales and manufacturing activities. Each leader plays an '
       "important role in ensuring smooth operations and the company's "
@@ -15,7 +15,7 @@ abstract final class LeadershipContent {
       role: 'Managing Director',
       bio:
           'Leads the overall organisation, business strategy, corporate '
-          'vision, key decisions and long-term growth of Ranjana Group of '
+          'vision, key decisions and long-term growth of Ranjana Group of Industries Private Limited of '
           'Industries.',
     ),
     Leader(

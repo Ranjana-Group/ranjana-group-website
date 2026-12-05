@@ -42,7 +42,7 @@ class PartnerPage extends StatelessWidget {
           eyebrow: 'Partnerships',
           title: AppRoutes.partner.title,
           intro:
-              'Grow with Ranjana Group. We welcome partners who share our '
+              'Grow with Ranjana Group of Industries Private Limited. We welcome partners who share our '
               'commitment to quality and a more sustainable future.',
         ),
         SiteSection(

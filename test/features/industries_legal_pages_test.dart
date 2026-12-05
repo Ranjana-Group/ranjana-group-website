@@ -52,12 +52,12 @@ void main() {
         expect(find.textContaining('To be completed:'), findsNothing);
         for (var i = 0; i < doc.sections.length; i++) {
           expect(
-            find.text('${i + 1}. ${doc.sections[i].heading}'),
+            find.bySemanticsLabel('${i + 1}. ${doc.sections[i].heading}'),
             findsOneWidget,
           );
         }
         expect(
-          find.textContaining('Ranjana Group of Industries'),
+          find.textContaining('Ranjana Group of Industries Private Limited'),
           findsWidgets,
         );
       });

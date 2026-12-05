@@ -32,7 +32,10 @@ void main() {
         );
         expect(
           tester.getSemantics(headerLogo),
-          isSemantics(label: 'Ranjana Group — home', isLink: true),
+          isSemantics(
+            label: 'Ranjana Group of Industries Private Limited — home',
+            isLink: true,
+          ),
         );
 
         final navControl = size.width >= 1024

@@ -6,7 +6,7 @@ import '../../../../core/widgets/key_figures.dart';
 /// Sustainability page copy.
 ///
 /// CONTENT RULES: explanations are general statements about used oil
-/// re-refining. No Ranjana Group volumes, percentages, emissions data,
+/// re-refining. No Ranjana Group of Industries Private Limited volumes, percentages, emissions data,
 /// permits or awards are stated — all figures are null until verified.
 abstract final class SustainabilityContent {
   static const intro =
@@ -14,11 +14,11 @@ abstract final class SustainabilityContent {
       'as waste.';
 
   // ---- Introduction ------------------------------------------------------------
-  static const introTitle = 'Giving used oil a second life';
+  static const introTitle = 'Transforming Used Oil into Sustainable Value';
   static const introBody =
-      'Used oil is a resource. Re-refining processes it into refined oil '
-      'products again, reducing the need to treat it as waste. This is the '
-      'core of Ranjana Group’s business.';
+      'Through advanced re-refining technology, we transform used oil into '
+      'high-quality Re-Refined Base Oil (RRBO), reducing waste, conserving '
+      'resources and creating a more sustainable industrial future.';
 
   // ---- Pillars -------------------------------------------------------------------
   static const pillarsTitle = 'Our sustainability focus';

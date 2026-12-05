@@ -12,7 +12,7 @@ const _template = '''
   <base href="/">
   <meta charset="UTF-8">
   <meta name="description" content="Original description.">
-  <title>Ranjana Group</title>
+  <title>Ranjana Group of Industries Private Limited</title>
 </head>
 <body>
   <script src="flutter_bootstrap.js" async></script>
@@ -60,12 +60,15 @@ void main() {
     test('titles match the app (shared rule)', () {
       expect(
         page('/').documentTitle,
-        'Ranjana Group — ${AppRoutes.home.title}',
+        'Ranjana Group of Industries Private Limited — ${AppRoutes.home.title}',
       );
-      expect(page('/about').documentTitle, 'About Us | Ranjana Group');
+      expect(
+        page('/about').documentTitle,
+        'About Us | Ranjana Group of Industries Private Limited',
+      );
       expect(
         page('/products/base-oil').documentTitle,
-        'Re-Refined Base Oil | Ranjana Group',
+        'Re-Refined Base Oil | Ranjana Group of Industries Private Limited',
       );
     });
   });
@@ -73,7 +76,12 @@ void main() {
   group('rendered HTML', () {
     test('route-specific title, description, robots and h1', () {
       final html = renderPage(_template, page('/about'));
-      expect(html, contains('<title>About Us | Ranjana Group</title>'));
+      expect(
+        html,
+        contains(
+          '<title>About Us | Ranjana Group of Industries Private Limited</title>',
+        ),
+      );
       expect(
         html,
         contains(
@@ -124,7 +132,7 @@ void main() {
         html,
         contains(
           '{"@context":"https://schema.org","@type":"Organization",'
-          '"name":"Ranjana Group","url":"$_site/"}',
+          '"name":"Ranjana Group of Industries Private Limited","url":"$_site/"}',
         ),
       );
       expect(html, isNot(contains('telephone')));

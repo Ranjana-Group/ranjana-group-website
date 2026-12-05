@@ -68,7 +68,7 @@ class _ProductNotFound extends StatelessWidget {
         title: 'Product Not Found',
         description:
             'The requested product could not be found in the '
-            'Ranjana Group product catalogue.',
+            'Ranjana Group of Industries Private Limited product catalogue.',
         path: AppRoutes.productPath(slug),
         noIndex: true,
       ),
@@ -315,7 +315,7 @@ class _ProductHero extends ConsumerWidget {
                   Text('AVAILABLE GRADES', style: text.labelSmall),
                   const SizedBox(height: AppSpacing.xs),
                   Text(
-                    'Grades to be supplied by Ranjana Group.',
+                    'Grades to be supplied by Ranjana Group of Industries Private Limited.',
                     key: const Key('grades-pending'),
                     style: text.bodyMedium,
                   ),

@@ -109,10 +109,10 @@ class ApplicationForm extends ConsumerStatefulWidget {
   final JobOpening? job;
   final VoidCallback? onClose;
 
-  static const heading = 'Apply to Ranjana Group';
+  static const heading = 'Apply to Ranjana Group of Industries Private Limited';
   static const sentTitle = 'Application sent';
   static const consentText =
-      'I agree that Ranjana Group of Industries may use the information and '
+      'I agree that Ranjana Group of Industries Private Limited may use the information and '
       'CV I submit for recruitment purposes.';
 
   @override

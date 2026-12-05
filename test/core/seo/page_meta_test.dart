@@ -4,7 +4,10 @@ import 'package:ranjana_group/core/seo/page_meta.dart';
 void main() {
   test('inner page title has brand suffix', () {
     const m = PageMeta(title: 'About Us', description: 'd', path: '/about');
-    expect(m.documentTitle, 'About Us | Ranjana Group');
+    expect(
+      m.documentTitle,
+      'About Us | Ranjana Group of Industries Private Limited',
+    );
   });
 
   test('home title leads with brand', () {
@@ -16,7 +19,7 @@ void main() {
     );
     expect(
       m.documentTitle,
-      'Ranjana Group — Refined Products. Responsible Manufacturing.',
+      'Ranjana Group of Industries Private Limited — Refined Products. Responsible Manufacturing.',
     );
   });
 

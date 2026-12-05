@@ -15,7 +15,7 @@ import 'product_data_source.dart';
 /// * images are SAMPLE stock photos (see assets/images/sample/CREDITS.md).
 ///
 /// Do not add technical values, grades or claims unless supplied and
-/// verified by Ranjana Group.
+/// verified by Ranjana Group of Industries Private Limited.
 /// ===========================================================================
 class CatalogueProductDataSource implements ProductDataSource {
   const CatalogueProductDataSource();

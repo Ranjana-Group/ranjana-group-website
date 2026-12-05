@@ -117,7 +117,7 @@ class _SocialButton extends StatelessWidget {
       key: Key('social-${link.platform.name}'),
       tooltip: uri == null
           ? '$label — URL pending'
-          : 'Ranjana Group on $label (opens in a new tab)',
+          : 'Ranjana Group of Industries Private Limited on $label (opens in a new tab)',
       onPressed: uri == null ? null : () => open(uri.toString()),
       constraints: BoxConstraints.tightFor(width: size, height: size),
       padding: EdgeInsets.zero,

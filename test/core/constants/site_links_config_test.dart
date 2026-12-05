@@ -28,10 +28,9 @@ void main() {
     test('default message is the approved text', () {
       expect(
         WhatsAppConfig.defaultMessage,
-        'Hello! 👋 Welcome to Ranjana Group of Industries Pvt. Ltd.\n\n'
-        "Thank you for reaching out to us. We're happy to assist you!\n\n"
-        'Please share your enquiry, and our team will get back to you '
-        'shortly.\n\nTeam Ranjana Group',
+        'Hello Ranjana Group of Industries Private Limited, I visited your website and would '
+        'like to enquire about your products (RRBO / Lubricants / Grease). '
+        'Please share further details.',
       );
     });
   });

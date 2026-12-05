@@ -22,7 +22,7 @@ class PageMeta {
   final String path;
   final bool isHome;
 
-  /// Document title: "About Us | Ranjana Group", or "Ranjana Group — tagline"
+  /// Document title: "About Us | Ranjana Group of Industries Private Limited", or "Ranjana Group of Industries Private Limited — tagline"
   /// on the home page.
   String get documentTitle => seo.documentTitle(title, isHome: isHome);
 

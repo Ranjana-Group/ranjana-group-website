@@ -93,7 +93,7 @@ class EnquiryRequest {
     ];
     final note = message?.trim();
     return [
-      'Hello Ranjana Group,',
+      'Hello Ranjana Group of Industries Private Limited,',
       '',
       ...lines,
       if (note != null && note.isNotEmpty) ...[
@@ -102,7 +102,7 @@ class EnquiryRequest {
         note,
       ],
       '',
-      'Sent from the Ranjana Group website enquiry form.',
+      'Sent from the Ranjana Group of Industries Private Limited website enquiry form.',
     ].join('\n');
   }
 }

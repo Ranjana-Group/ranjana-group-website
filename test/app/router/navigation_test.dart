@@ -41,7 +41,7 @@ void main() {
         expect(_pageTitle(heading), findsOneWidget);
         expect(
           _seo(tester).meta.documentTitle,
-          '${route.title} | Ranjana Group',
+          '${route.title} | Ranjana Group of Industries Private Limited',
         );
         expect(_seo(tester).meta.description, route.description);
       });
@@ -61,7 +61,10 @@ void main() {
         ),
         findsOneWidget,
       );
-      expect(_seo(tester).meta.documentTitle, startsWith('Ranjana Group — '));
+      expect(
+        _seo(tester).meta.documentTitle,
+        startsWith('Ranjana Group of Industries Private Limited — '),
+      );
     });
 
     testWidgets('product detail URL resolves the slug', (tester) async {
@@ -71,7 +74,10 @@ void main() {
       );
       await tester.pumpAndSettle();
       expect(find.text('Lubricant Oil'), findsWidgets);
-      expect(_seo(tester).meta.documentTitle, 'Lubricant Oil | Ranjana Group');
+      expect(
+        _seo(tester).meta.documentTitle,
+        'Lubricant Oil | Ranjana Group of Industries Private Limited',
+      );
     });
 
     testWidgets('news article URL resolves the slug', (tester) async {
@@ -87,7 +93,7 @@ void main() {
       );
       expect(
         _seo(tester).meta.documentTitle,
-        'Demo Article: Sample Company Update | Ranjana Group',
+        'Demo Article: Sample Company Update | Ranjana Group of Industries Private Limited',
       );
     });
 
@@ -121,12 +127,12 @@ void main() {
 
       final headerLink = find.descendant(
         of: find.byType(SiteHeader),
-        matching: find.widgetWithText(TextButton, 'Industries'),
+        matching: find.widgetWithText(TextButton, 'Products'),
       );
       await tester.tap(headerLink);
       await tester.pumpAndSettle();
-      expect(currentPath(t.router), '/industries');
-      expect(_pageTitle('Industries We Serve'), findsOneWidget);
+      expect(currentPath(t.router), '/products');
+      expect(_pageTitle('Products'), findsOneWidget);
     });
 
     testWidgets('Company dropdown opens and navigates', (tester) async {
@@ -170,7 +176,12 @@ void main() {
       await tester.pumpAndSettle();
       final semantics = tester.ensureSemantics();
       await tester.pump();
-      expect(find.bySemanticsLabel('Ranjana Group — home'), findsWidgets);
+      expect(
+        find.bySemanticsLabel(
+          'Ranjana Group of Industries Private Limited — home',
+        ),
+        findsWidgets,
+      );
       semantics.dispose();
 
       await tester.tap(
@@ -344,9 +355,9 @@ void main() {
       }
 
       expectUnder('Products');
-      t.router.go('/news');
+      t.router.go('/contact');
       await tester.pumpAndSettle();
-      expectUnder('News');
+      expectUnder('Contact');
 
       // On the home page the Home link is active.
       t.router.go('/');

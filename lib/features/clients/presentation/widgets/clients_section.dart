@@ -9,7 +9,7 @@ import '../../../../core/widgets/site_section.dart';
 import '../content/clients_content.dart';
 
 /// Major Clients section: client logos only (no names, descriptions or
-/// cards), supplied by Ranjana Group.
+/// cards), supplied by Ranjana Group of Industries Private Limited.
 class ClientsSection extends StatelessWidget {
   const ClientsSection({super.key});
 

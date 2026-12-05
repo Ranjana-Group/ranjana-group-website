@@ -10,7 +10,7 @@ import '../domain/enquiry_request.dart';
 /// Submission:
 ///
 /// * When an EmailJS template is configured for the request type (see
-///   [enquiryTemplateIdsProvider]), the request is emailed to Ranjana Group
+///   [enquiryTemplateIdsProvider]), the request is emailed to Ranjana Group of Industries Private Limited
 ///   through EmailJS. "Sent" is only shown after EmailJS confirms it.
 /// * Otherwise the request is handed to the visitor's own email app as a
 ///   ready-to-send message addressed to [CompanyInfo.enquiryEmail]; the

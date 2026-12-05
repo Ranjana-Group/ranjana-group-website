@@ -4,7 +4,6 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
-import '../../../../core/constants/whatsapp_config.dart';
 import '../../../../core/utils/contact_links.dart';
 import '../../../../core/utils/link_launcher.dart';
 import '../../../../core/widgets/copy_button.dart';
@@ -70,15 +69,6 @@ class ContactChannel {
       linkLabel: 'Call',
       copyText: details.phone,
       copyLabel: 'phone number',
-    ),
-    ContactChannel(
-      icon: Icons.chat_outlined,
-      label: 'WhatsApp',
-      value: details.whatsapp,
-      link: details.whatsapp == null || CompanyInfo.isDemo(details.whatsapp)
-          ? null
-          : WhatsAppConfig.chatUri(details.whatsapp),
-      linkLabel: 'Chat on WhatsApp',
     ),
     ContactChannel(
       icon: Icons.location_on_outlined,

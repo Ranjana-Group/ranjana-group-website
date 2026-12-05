@@ -17,14 +17,14 @@ const String kDemoDataLabel = 'DEMO DATA';
 
 abstract final class CompanyInfo {
   // ---- Confirmed by brief --------------------------------------------------
-  static const String brandName = 'Ranjana Group';
+  static const String brandName = 'Ranjana Group of Industries Private Limited';
 
   /// Suggested tagline from the brief — pending final approval.
   static const String tagline = 'Refined Products. Responsible Manufacturing.';
 
-  // ---- Supplied by Ranjana Group (use verbatim) ----------------------------
+  // ---- Supplied by Ranjana Group of Industries Private Limited (use verbatim) ----------------------------
   static const String? legalEntityName =
-      'Ranjana Group of Industries Pvt. Ltd.';
+      'Ranjana Group of Industries Private Limited';
 
   /// Recognition line shown with the legal name.
   static const String recognition = '(A National Award Winner Industries)';
@@ -43,7 +43,7 @@ abstract final class CompanyInfo {
   // ---- PLACEHOLDER — BUSINESS DATA REQUIRED --------------------------------
   static const String? cin = null;
 
-  // ---- Contact details supplied by Ranjana Group (Nov 2026) ---------------
+  // ---- Contact details supplied by Ranjana Group of Industries Private Limited (Nov 2026) ---------------
   /// Business phone (shown as a tap-to-call link).
   static const String? businessPhone = '+91 9373307882';
 
@@ -61,7 +61,7 @@ abstract final class CompanyInfo {
   static const String? mapsQuery =
       'Plot B-95/96, MIDC Butibori, Taluka Hingana, Nagpur, Maharashtra 441122';
 
-  /// Official Google Maps place for Ranjana Group of Industries Pvt. Ltd.
+  /// Official Google Maps place for Ranjana Group of Industries Private Limited
   /// (supplied Dec 2026); used by every "Get Directions" button.
   static const String? mapsPlaceUrl =
       'https://www.google.com/maps/place/Ranjana+Group+of+Industries+Private+Limited/data=!4m2!3m1!1s0x0:0xa931b99f3ae317b4?sa=X&ved=1t:2428&ictx=111';

@@ -30,7 +30,7 @@ class ManufacturingPage extends StatelessWidget {
           title: AppRoutes.manufacturing.title,
           intro:
               'Refinery, processing, equipment, infrastructure and storage '
-              'behind Ranjana Group refined oil products.',
+              'behind Ranjana Group of Industries Private Limited refined oil products.',
         ),
         const SiteSection(
           semanticLabel: 'Refinery overview',
@@ -46,8 +46,9 @@ class ManufacturingPage extends StatelessWidget {
                   intro: ManufacturingContent.overviewBody,
                 ),
                 end: SiteImageView(
-                  semanticLabel: 'Ranjana Group refinery',
-                  image: SiteImages.whoWeAre1,
+                  semanticLabel:
+                      'Ranjana Group of Industries Private Limited refinery',
+                  image: SiteImages.refineryPlantInterior,
                   icon: Icons.factory_outlined,
                 ),
               ),
@@ -101,7 +102,8 @@ class ManufacturingPage extends StatelessWidget {
             endFlex: 6,
             endFirstWhenStacked: true,
             start: SiteImageView(
-              semanticLabel: 'Ranjana Group production facilities',
+              semanticLabel:
+                  'Ranjana Group of Industries Private Limited production facilities',
               image: SiteImages.productionInfrastructure,
               icon: Icons.precision_manufacturing_outlined,
             ),
@@ -133,8 +135,9 @@ class ManufacturingPage extends StatelessWidget {
                   intro: ManufacturingContent.storageBody,
                 ),
                 end: SiteImageView(
-                  semanticLabel: 'Ranjana Group storage tanks',
-                  image: SiteImages.aboutBanner,
+                  semanticLabel:
+                      'Ranjana Group of Industries Private Limited storage tanks',
+                  image: SiteImages.refineryTankFarm,
                   icon: Icons.warehouse_outlined,
                 ),
               ),

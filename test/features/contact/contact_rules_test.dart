@@ -37,7 +37,7 @@ void main() {
       };
       expect(channels['Phone'], 'tel:+910000000000');
       expect(channels['Email'], startsWith('mailto:test@example.invalid'));
-      expect(channels['WhatsApp'], startsWith('https://wa.me/910000000000'));
+      expect(channels.containsKey('WhatsApp'), isFalse);
       expect(channels['Address'], isNull); // addresses are never links
     });
 

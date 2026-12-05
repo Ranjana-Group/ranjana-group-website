@@ -89,7 +89,7 @@ void main() {
       await _expectSectionsInOrder(tester, [
         AboutContent.aboutTitle,
         AboutContent.expertiseTitle,
-        'Work with Ranjana Group',
+        'Work with Ranjana Group of Industries Private Limited',
       ]);
     });
 
@@ -97,7 +97,10 @@ void main() {
       tester,
     ) async {
       await _open(tester, '/about');
-      await scrollPageTo(tester, find.text('Work with Ranjana Group'));
+      await scrollPageTo(
+        tester,
+        find.text('Work with Ranjana Group of Industries Private Limited'),
+      );
       expect(find.text('Vision & mission'), findsNothing);
       expect(find.text(AboutContent.historyTitle), findsNothing);
       expect(find.text(kBusinessDataPlaceholder), findsNothing);
@@ -118,7 +121,10 @@ void main() {
       final t = buildTestApp(location: '/about');
       await tester.pumpWidget(t.app);
       await tester.pumpAndSettle();
-      await scrollPageTo(tester, find.text('Work with Ranjana Group'));
+      await scrollPageTo(
+        tester,
+        find.text('Work with Ranjana Group of Industries Private Limited'),
+      );
       await tester.tap(find.widgetWithText(FilledButton, 'Contact Us'));
       await tester.pumpAndSettle();
       expect(currentPath(t.router), '/contact');

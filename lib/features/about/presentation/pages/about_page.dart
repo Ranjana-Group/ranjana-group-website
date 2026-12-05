@@ -41,7 +41,7 @@ class AboutPage extends StatelessWidget {
           const _HistorySection(),
         const _ExpertiseSection(),
         CtaBand(
-          title: 'Work with Ranjana Group',
+          title: 'Work with Ranjana Group of Industries Private Limited',
           body:
               'Discuss your refined oil product requirements with our team '
               'for domestic or export supply.',
@@ -92,7 +92,8 @@ class _OverviewSection extends StatelessWidget {
               ],
             ),
             end: const WhoWeAreGallery(
-              semanticLabel: 'Photos of Ranjana Group operations and products',
+              semanticLabel:
+                  'Photos of Ranjana Group of Industries Private Limited operations and products',
               images: [
                 SiteImages.whoWeAre3, // top-left: processing facility
                 SiteImages.whoWeAre4, // bottom-left: processing machinery
@@ -163,7 +164,7 @@ class _StatementCard extends StatelessWidget {
       body:
           statement ??
           'The official ${title.toLowerCase().replaceFirst('our ', '')} '
-              'statement will be provided by Ranjana Group.',
+              'statement will be provided by Ranjana Group of Industries Private Limited.',
       footer: statement == null ? const PlaceholderNotice() : null,
     );
   }

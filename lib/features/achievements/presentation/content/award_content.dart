@@ -1,4 +1,4 @@
-/// National award, from the Ranjana Group award presentation (Nov 2026).
+/// National award, from the Ranjana Group of Industries Private Limited award presentation (Nov 2026).
 /// The description is the presentation's own wording, verbatim.
 abstract final class AwardContent {
   static const eyebrow = 'Awards & Recognition';
