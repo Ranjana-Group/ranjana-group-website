@@ -21,6 +21,7 @@ class PageHeader extends StatelessWidget {
     this.intro,
     this.image,
     this.actions = const [],
+    this.compact = false,
   });
 
   final String title;
@@ -33,6 +34,10 @@ class PageHeader extends StatelessWidget {
   /// Optional call-to-action buttons below the intro (they wrap on narrow
   /// screens).
   final List<Widget> actions;
+
+  /// Short banner (no minimum height, tight padding) for text-first pages
+  /// such as the legal documents.
+  final bool compact;
 
   /// Minimum banner height below the header, per breakpoint.
   static const minContentHeight = ResponsiveValue<double>(
@@ -47,7 +52,9 @@ class PageHeader extends StatelessWidget {
   Widget build(BuildContext context) {
     final bp = context.breakpoint;
     final text = Theme.of(context).textTheme;
-    final pad = AppSpacing.sectionVertical.resolve(bp) * 0.75;
+    final pad = compact
+        ? (bp.isMobile ? AppSpacing.lg : AppSpacing.xl)
+        : AppSpacing.sectionVertical.resolve(bp) * 0.75;
     final img = image;
 
     final content = ContentContainer(
@@ -141,7 +148,7 @@ class PageHeader extends StatelessWidget {
             ),
             ConstrainedBox(
               constraints: BoxConstraints(
-                minHeight: inset + minContentHeight.resolve(bp),
+                minHeight: inset + (compact ? 0 : minContentHeight.resolve(bp)),
                 minWidth: double.infinity,
               ),
               child: Padding(

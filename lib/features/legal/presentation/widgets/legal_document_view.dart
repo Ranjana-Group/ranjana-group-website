@@ -23,11 +23,11 @@ class LegalDocumentView extends StatelessWidget {
     final pad = bp.isMobile ? AppSpacing.lg : AppSpacing.xxl;
     return SitePage(
       sections: [
-        PageHeader(eyebrow: 'Legal', title: document.title),
+        PageHeader(eyebrow: 'Legal', title: document.title, compact: true),
         SiteSection(
           reveal: false,
           tone: SectionTone.grey,
-          verticalScale: 0.75,
+          verticalScale: 0.35,
           semanticLabel: document.title,
           child: Center(
             child: ConstrainedBox(
