@@ -160,8 +160,8 @@ abstract final class SiteImages {
   /// Homepage carousel banners (finished artwork with built-in text). Phones
   /// load the 1280 px version; wider screens the full 2400 px artwork.
   static const carouselBanner1 = SiteImage(
-    'assets/images/hero-banner-dec26-mobile.webp',
-    wideAsset: 'assets/images/hero-banner-dec26.webp',
+    'assets/images/hero-banner-dec26b-mobile.webp',
+    wideAsset: 'assets/images/hero-banner-dec26b.webp',
     alt:
         "India's leading manufacturer of Re-Refined Base Oil (RRBO), "
         'high-performance lubricants and grease: oil samples and grease in '
