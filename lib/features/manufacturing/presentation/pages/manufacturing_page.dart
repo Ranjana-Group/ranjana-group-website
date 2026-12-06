@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/router/app_routes.dart';
+import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/constants/company_info.dart';
 import '../../../../core/constants/site_images.dart';
+import '../../../../core/widgets/copy_button.dart';
 import '../../../../core/widgets/cta_band.dart';
 import '../../../../core/widgets/key_figures.dart';
 import '../../../../core/widgets/numbered_feature_cards.dart';
@@ -53,6 +56,8 @@ class ManufacturingPage extends StatelessWidget {
               ),
               SizedBox(height: AppSpacing.xxl),
               KeyFigures(figures: ManufacturingContent.overviewFigures),
+              SizedBox(height: AppSpacing.md),
+              _PlantAddress(),
             ],
           ),
         ),
@@ -154,6 +159,56 @@ class ManufacturingPage extends StatelessWidget {
           secondaryPath: AppRoutes.quality.path,
         ),
       ],
+    );
+  }
+}
+
+/// Full plant address with a copy button, under the overview figures.
+class _PlantAddress extends StatelessWidget {
+  const _PlantAddress();
+
+  @override
+  Widget build(BuildContext context) {
+    final address = CompanyInfo.addressOneLine;
+    if (address == null) return const SizedBox.shrink();
+    final text = Theme.of(context).textTheme;
+    return Container(
+      key: const Key('plant-address'),
+      padding: const EdgeInsets.symmetric(
+        horizontal: AppSpacing.md,
+        vertical: AppSpacing.sm,
+      ),
+      decoration: BoxDecoration(
+        color: AppColors.white,
+        borderRadius: const BorderRadius.all(
+          Radius.circular(AppSpacing.radiusMd),
+        ),
+        border: Border.all(color: AppColors.border),
+      ),
+      child: Row(
+        children: [
+          const Icon(Icons.location_on_outlined, color: AppColors.accentText),
+          const SizedBox(width: AppSpacing.sm),
+          Expanded(
+            child: Text.rich(
+              TextSpan(
+                children: [
+                  TextSpan(
+                    text: 'Plant address: ',
+                    style: text.bodyMedium?.copyWith(
+                      color: AppColors.primary,
+                      fontWeight: FontWeight.w700,
+                    ),
+                  ),
+                  TextSpan(text: address),
+                ],
+              ),
+              style: text.bodyMedium?.copyWith(color: AppColors.textSecondary),
+            ),
+          ),
+          CopyButton(text: address, label: 'address', color: AppColors.primary),
+        ],
+      ),
     );
   }
 }
