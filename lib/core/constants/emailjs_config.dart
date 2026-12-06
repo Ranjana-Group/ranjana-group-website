@@ -24,7 +24,7 @@ abstract final class EmailJsConfig {
   /// the same name overrides it.
   static const serviceId = String.fromEnvironment(
     'EMAILJS_SERVICE_ID',
-    defaultValue: 'service_imutji8',
+    defaultValue: 'service_f4c0bz7',
   );
 
   /// Careers application template (not supplied yet).
@@ -33,7 +33,7 @@ abstract final class EmailJsConfig {
   /// Public Key (browser-safe by design; supplied Nov 2026).
   static const publicKey = String.fromEnvironment(
     'EMAILJS_PUBLIC_KEY',
-    defaultValue: 'KiYLzHpKx76rKb9gs',
+    defaultValue: '5wurenmq8tsTgHVl2',
   );
 
   /// Enquiry form, "Request a Quote" template (supplied Nov 2026).
@@ -47,7 +47,7 @@ abstract final class EmailJsConfig {
   /// email app.
   static const generalEnquiryTemplateId = String.fromEnvironment(
     'EMAILJS_ENQUIRY_TEMPLATE_ID',
-    defaultValue: 'template_gmblfab',
+    defaultValue: 'template_97dlv44',
   );
 
   /// EmailJS REST endpoint (https://www.emailjs.com/docs/rest-api/send/).

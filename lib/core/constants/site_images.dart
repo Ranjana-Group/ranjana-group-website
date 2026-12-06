@@ -109,13 +109,13 @@ abstract final class SiteImages {
     isSample: false,
   );
   static const whoWeAre2 = SiteImage(
-    'assets/images/about/who_we_are_2.webp',
+    'assets/images/about/who_we_are_lab.webp',
     alt:
         'Ranjana Group of Industries Private Limited in-house laboratory with test equipment and grease samples',
     isSample: false,
   );
   static const whoWeAre3 = SiteImage(
-    'assets/images/about/who_we_are_3.webp',
+    'assets/images/about/who_we_are_plant.webp',
     alt:
         'Distillation columns, pumps and process piping inside the Ranjana Group of Industries Private Limited plant',
     isSample: false,
@@ -145,11 +145,13 @@ abstract final class SiteImages {
     isSample: false,
   );
 
+  // NOTE: images are cached by browsers for 30 days. When replacing an
+  // image, save it under a NEW file name so visitors get the new one.
   /// Homepage carousel banners (finished artwork with built-in text). Phones
   /// load the 1280 px version; wider screens the full 2400 px artwork.
   static const carouselBanner1 = SiteImage(
-    'assets/images/carousel-1-mobile.webp',
-    wideAsset: 'assets/images/carousel-1.webp',
+    'assets/images/hero-banner-dec26-mobile.webp',
+    wideAsset: 'assets/images/hero-banner-dec26.webp',
     alt:
         "India's leading manufacturer of Re-Refined Base Oil (RRBO), "
         'high-performance lubricants and grease: oil samples and grease in '

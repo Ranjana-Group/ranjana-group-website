@@ -9,10 +9,10 @@ or browser storage.
 
 | Setting | Value | Build define to override |
 |---|---|---|
-| Service ID | `service_imutji8` | `EMAILJS_SERVICE_ID` |
-| Public Key | `KiYLzHpKx76rKb9gs` | `EMAILJS_PUBLIC_KEY` |
+| Service ID | `service_f4c0bz7` | `EMAILJS_SERVICE_ID` |
+| Public Key | `5wurenmq8tsTgHVl2` | `EMAILJS_PUBLIC_KEY` |
 | Request a Quote template | `template_opolzjl` | `EMAILJS_QUOTE_TEMPLATE_ID` |
-| General Enquiry template | `template_gmblfab` | `EMAILJS_ENQUIRY_TEMPLATE_ID` |
+| General Enquiry template | `template_97dlv44` | `EMAILJS_ENQUIRY_TEMPLATE_ID` |
 
 Each request type uses its own template; they are never mixed. If a
 template ID is ever emptied, that request type falls back to opening the

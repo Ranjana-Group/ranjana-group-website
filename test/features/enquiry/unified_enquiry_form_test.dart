@@ -417,11 +417,11 @@ void main() {
 
   group('EmailJS', () {
     test('configured IDs are exactly the ones supplied', () {
-      expect(EmailJsConfig.serviceId, 'service_imutji8');
-      expect(EmailJsConfig.publicKey, 'KiYLzHpKx76rKb9gs');
+      expect(EmailJsConfig.serviceId, 'service_f4c0bz7');
+      expect(EmailJsConfig.publicKey, '5wurenmq8tsTgHVl2');
       expect(EmailJsConfig.quoteTemplateId, 'template_opolzjl');
       // Separate templates: General Enquiry never uses the quote one.
-      expect(EmailJsConfig.generalEnquiryTemplateId, 'template_gmblfab');
+      expect(EmailJsConfig.generalEnquiryTemplateId, 'template_97dlv44');
     });
 
     test('templates per request type', () {
@@ -429,7 +429,7 @@ void main() {
       addTearDown(c.dispose);
       final ids = c.read(enquiryTemplateIdsProvider);
       expect(ids[RequestType.quote], 'template_opolzjl');
-      expect(ids[RequestType.general], 'template_gmblfab');
+      expect(ids[RequestType.general], 'template_97dlv44');
     });
 
     test('quote template variables map every form field', () {
@@ -525,7 +525,7 @@ void main() {
       expect(opener.urls, isEmpty);
     });
 
-    testWidgets('general enquiry is sent with template_gmblfab (not quote)', (
+    testWidgets('general enquiry is sent with template_97dlv44 (not quote)', (
       tester,
     ) async {
       final opener = _Opener();
@@ -540,7 +540,7 @@ void main() {
       await _enter(tester, 'enquiry-message', 'Prices please');
       await _submit(tester);
       await tester.pumpAndSettle();
-      expect(sender.sent.single.templateId, 'template_gmblfab');
+      expect(sender.sent.single.templateId, 'template_97dlv44');
       expect(sender.sent.single.request.type, RequestType.general);
       expect(opener.urls, isEmpty);
       expect(find.text(UnifiedEnquiryForm.sentTitle), findsOneWidget);
@@ -672,9 +672,9 @@ void main() {
         final o = log.single;
         expect(o.uri.toString(), EmailJsConfig.endpoint);
         final data = o.data as Map<String, dynamic>;
-        expect(data['service_id'], 'service_imutji8');
+        expect(data['service_id'], 'service_f4c0bz7');
         expect(data['template_id'], 'template_opolzjl');
-        expect(data['user_id'], 'KiYLzHpKx76rKb9gs');
+        expect(data['user_id'], '5wurenmq8tsTgHVl2');
         expect(data['template_params'], enquiryTemplateParams(request));
       });
 
