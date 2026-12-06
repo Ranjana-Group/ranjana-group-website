@@ -177,8 +177,7 @@ abstract final class LegalContent {
               'or WhatsApp does not constitute a binding order or contract. '
               'All commercial sales, pricing, minimum order quantities, and '
               'delivery terms are governed exclusively by formal quotations, '
-              'purchase orders, or supply agreements issued by Ranjana Group of Industries Private Limited '
-              'of Industries.',
+              'purchase orders, or supply agreements issued by Ranjana Group of Industries Private Limited.',
         ],
       ),
       (
@@ -194,8 +193,7 @@ abstract final class LegalContent {
       (
         heading: 'Liability',
         body: [
-          'To the maximum extent permitted by applicable law, Ranjana Group of Industries Private Limited of '
-              'Industries provides this website on an "as-is" basis and shall '
+          'To the maximum extent permitted by applicable law, Ranjana Group of Industries Private Limited provides this website on an "as-is" basis and shall '
               'not be liable for any indirect, incidental, or consequential '
               'damages arising from your reliance on general website '
               'information or temporary site unavailability. Industrial buyers '

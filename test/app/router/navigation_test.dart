@@ -34,10 +34,12 @@ void main() {
         await tester.pumpWidget(t.app);
         await tester.pumpAndSettle();
 
-        // The Career page's H1 is its recruitment headline.
-        final heading = route == AppRoutes.career
-            ? 'Build your career with us'
-            : route.title;
+        // Career and Partner pages use their own headline as the H1.
+        final heading = switch (route) {
+          AppRoutes.career => 'Build your career with us',
+          AppRoutes.partner => 'Partner with a Trusted Re-Refiner',
+          _ => route.title,
+        };
         expect(_pageTitle(heading), findsOneWidget);
         expect(
           _seo(tester).meta.documentTitle,

@@ -16,32 +16,41 @@ abstract final class SustainabilityContent {
   // ---- Introduction ------------------------------------------------------------
   static const introTitle = 'Transforming Used Oil into Sustainable Value';
   static const introBody =
-      'Through advanced re-refining technology, we transform used oil into '
-      'high-quality Re-Refined Base Oil (RRBO), reducing waste, conserving '
-      'resources and creating a more sustainable industrial future.';
+      'We bridge environmental responsibility with industrial performance by '
+      'converting used oil into specification-grade Re-Refined Base Oils '
+      '(RRBO)—helping manufacturers lower their carbon footprint without '
+      'compromising on quality.';
 
   // ---- Pillars -------------------------------------------------------------------
   static const pillarsTitle = 'Our sustainability focus';
   static const pillars = <FeatureItem>[
     (
       icon: Icons.autorenew,
-      title: 'Used Oil Re-refining',
-      body: 'Processing used oil so it can be used again as a refined product.',
+      title: 'Used Oil Re-Refining',
+      body:
+          'Advancing circularity by transforming used oils into '
+          'specification-grade base stocks and lubricants.',
     ),
     (
       icon: Icons.recycling,
       title: 'Resource Recovery',
-      body: 'Recovering value from a material that would otherwise be lost.',
+      body:
+          'Extending the lifecycle of petroleum resources through high-yield '
+          'recovery and purification.',
     ),
     (
       icon: Icons.delete_outline,
       title: 'Waste Reduction',
-      body: 'Reducing the volume of used oil handled as waste.',
+      body:
+          'Turning industrial waste streams into productive, reusable raw '
+          'materials.',
     ),
     (
       icon: Icons.eco_outlined,
       title: 'Environmental Responsibility',
-      body: 'Handling used oil with care for people and the environment.',
+      body:
+          'Adhering to strict environmental standards across every stage of '
+          'collection, refining, and dispatch.',
     ),
   ];
 
@@ -59,9 +68,13 @@ abstract final class SustainabilityContent {
   ];
 
   // ---- Environmental responsibility / compliance ------------------------------
-  static const complianceTitle = 'Environmental responsibility';
+  static const complianceTitle = 'Environmental & Regulatory Compliance';
   static const complianceBody =
-      'Environmental authorisations, compliance and policies relevant to used '
-      'oil re-refining will be listed here once verified documents are '
-      'provided.';
+      'Our used oil collection, re-refining, and waste management operations '
+      'are conducted in strict adherence to Central Pollution Control Board '
+      '(CPCB) and Maharashtra Pollution Control Board (MPCB) guidelines, '
+      'including Extended Producer Responsibility (EPR) and Hazardous Waste '
+      'Management rules. Official authorizations, consent orders, and '
+      'compliance documentation are maintained on file and available upon '
+      'request for partner and audit verification.';
 }

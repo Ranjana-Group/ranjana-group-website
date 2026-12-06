@@ -419,17 +419,17 @@ void main() {
     test('configured IDs are exactly the ones supplied', () {
       expect(EmailJsConfig.serviceId, 'service_f4c0bz7');
       expect(EmailJsConfig.publicKey, '5wurenmq8tsTgHVl2');
-      expect(EmailJsConfig.quoteTemplateId, 'template_opolzjl');
+      expect(EmailJsConfig.quoteTemplateId, 'template_97dlv44');
       // Separate templates: General Enquiry never uses the quote one.
-      expect(EmailJsConfig.generalEnquiryTemplateId, 'template_97dlv44');
+      expect(EmailJsConfig.generalEnquiryTemplateId, 'template_je67xjr');
     });
 
     test('templates per request type', () {
       final c = ProviderContainer();
       addTearDown(c.dispose);
       final ids = c.read(enquiryTemplateIdsProvider);
-      expect(ids[RequestType.quote], 'template_opolzjl');
-      expect(ids[RequestType.general], 'template_97dlv44');
+      expect(ids[RequestType.quote], 'template_97dlv44');
+      expect(ids[RequestType.general], 'template_je67xjr');
     });
 
     test('quote template variables map every form field', () {
@@ -485,7 +485,7 @@ void main() {
       await _enter(tester, 'enquiry-delivery', 'Mumbai');
     }
 
-    testWidgets('quote is sent with template_opolzjl; success after confirm', (
+    testWidgets('quote is sent with template_97dlv44; success after confirm', (
       tester,
     ) async {
       final opener = _Opener();
@@ -518,14 +518,14 @@ void main() {
 
       sender.pending!.complete();
       await tester.pumpAndSettle();
-      expect(sender.sent.single.templateId, 'template_opolzjl');
+      expect(sender.sent.single.templateId, 'template_97dlv44');
       expect(sender.sent.single.request.quantity, '500');
       expect(sender.sent.single.request.deliveryLocation, 'Mumbai');
       expect(find.text(UnifiedEnquiryForm.sentTitle), findsOneWidget);
       expect(opener.urls, isEmpty);
     });
 
-    testWidgets('general enquiry is sent with template_97dlv44 (not quote)', (
+    testWidgets('general enquiry is sent with template_je67xjr (not quote)', (
       tester,
     ) async {
       final opener = _Opener();
@@ -540,7 +540,7 @@ void main() {
       await _enter(tester, 'enquiry-message', 'Prices please');
       await _submit(tester);
       await tester.pumpAndSettle();
-      expect(sender.sent.single.templateId, 'template_97dlv44');
+      expect(sender.sent.single.templateId, 'template_je67xjr');
       expect(sender.sent.single.request.type, RequestType.general);
       expect(opener.urls, isEmpty);
       expect(find.text(UnifiedEnquiryForm.sentTitle), findsOneWidget);
@@ -557,7 +557,7 @@ void main() {
         sender: sender,
         templates: const {
           RequestType.general: null,
-          RequestType.quote: 'template_opolzjl',
+          RequestType.quote: 'template_97dlv44',
         },
         product: ProductInterest.rrbo,
       );
@@ -579,7 +579,7 @@ void main() {
         sender: sender,
         templates: const {
           RequestType.general: 'template_general_test',
-          RequestType.quote: 'template_opolzjl',
+          RequestType.quote: 'template_97dlv44',
         },
         product: ProductInterest.rrbo,
       );
@@ -668,12 +668,12 @@ void main() {
         final log = <RequestOptions>[];
         await EmailJsEnquirySender(
           dioReturning(200, 'OK', log: log),
-        ).send(request, templateId: 'template_opolzjl');
+        ).send(request, templateId: 'template_97dlv44');
         final o = log.single;
         expect(o.uri.toString(), EmailJsConfig.endpoint);
         final data = o.data as Map<String, dynamic>;
         expect(data['service_id'], 'service_f4c0bz7');
-        expect(data['template_id'], 'template_opolzjl');
+        expect(data['template_id'], 'template_97dlv44');
         expect(data['user_id'], '5wurenmq8tsTgHVl2');
         expect(data['template_params'], enquiryTemplateParams(request));
       });
@@ -885,7 +885,7 @@ void main() {
       await _submit(tester);
       await tester.pumpAndSettle();
       expect(opener.urls, isEmpty);
-      expect(sender.sent.single.templateId, 'template_opolzjl');
+      expect(sender.sent.single.templateId, 'template_97dlv44');
       expect(find.text(UnifiedEnquiryForm.sentTitle), findsOneWidget);
       await tester.tap(find.widgetWithText(FilledButton, 'Close'));
       await tester.pumpAndSettle();

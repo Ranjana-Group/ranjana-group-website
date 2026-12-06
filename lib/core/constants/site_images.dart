@@ -177,7 +177,7 @@ abstract final class SiteImages {
 
   /// Ranjana Group of Industries Private Limited re-refining plant interior (Manufacturing page, Refinery).
   static const refineryPlantInterior = SiteImage(
-    'assets/images/about/refinery-plant-interior.webp',
+    'assets/images/about/refinery-overview-dec26.webp',
     alt:
         'Inside the Ranjana Group of Industries Private Limited re-refining plant: distillation columns, '
         'pumps and process piping',

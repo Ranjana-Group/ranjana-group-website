@@ -11,8 +11,8 @@ or browser storage.
 |---|---|---|
 | Service ID | `service_f4c0bz7` | `EMAILJS_SERVICE_ID` |
 | Public Key | `5wurenmq8tsTgHVl2` | `EMAILJS_PUBLIC_KEY` |
-| Request a Quote template | `template_opolzjl` | `EMAILJS_QUOTE_TEMPLATE_ID` |
-| General Enquiry template | `template_97dlv44` | `EMAILJS_ENQUIRY_TEMPLATE_ID` |
+| Request a Quote template | `template_97dlv44` | `EMAILJS_QUOTE_TEMPLATE_ID` |
+| General Enquiry template | `template_je67xjr` | `EMAILJS_ENQUIRY_TEMPLATE_ID` |
 
 Each request type uses its own template; they are never mixed. If a
 template ID is ever emptied, that request type falls back to opening the

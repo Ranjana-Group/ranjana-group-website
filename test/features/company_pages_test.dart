@@ -216,7 +216,7 @@ void main() {
         SustainabilityContent.introTitle,
         SustainabilityContent.pillarsTitle,
         SustainabilityContent.complianceTitle,
-        'Partner with a re-refiner',
+        'Partner with a Trusted Re-Refiner',
       ]);
     });
 
@@ -224,7 +224,10 @@ void main() {
       tester,
     ) async {
       await _open(tester, '/sustainability');
-      await scrollPageTo(tester, find.text('Partner with a re-refiner'));
+      await scrollPageTo(
+        tester,
+        find.text('Partner with a Trusted Re-Refiner'),
+      );
       expect(find.text(SustainabilityContent.impactTitle), findsNothing);
       expect(find.text('—'), findsNothing);
     });

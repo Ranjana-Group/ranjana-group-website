@@ -16,7 +16,7 @@ class LeadershipSection extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final bp = context.breakpoint;
-    final columns = bp.isMobile ? 1 : (bp.isTablet ? 2 : 4);
+    final columns = bp.isMobile ? 1 : 3;
     const gap = AppSpacing.md;
     return SiteSection(
       key: const Key('leadership-section'),

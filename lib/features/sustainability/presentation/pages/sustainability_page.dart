@@ -89,7 +89,7 @@ class SustainabilityPage extends StatelessWidget {
             ),
           ),
         const SiteSection(
-          semanticLabel: 'Environmental responsibility',
+          semanticLabel: 'Environmental and regulatory compliance',
           child: SectionHeading(
             eyebrow: 'Compliance',
             title: SustainabilityContent.complianceTitle,
@@ -98,10 +98,10 @@ class SustainabilityPage extends StatelessWidget {
           ),
         ),
         CtaBand(
-          title: 'Partner with a re-refiner',
+          title: 'Partner with a Trusted Re-Refiner',
           body:
-              'Talk to us about refined oil products for your business in '
-              'across India.',
+              'Connect with us for reliable pan-India supply of Re-Refined Base '
+              'Oils (RRBO), industrial and automotive lubricants, and greases.',
           primaryLabel: 'Contact Us',
           primaryPath: AppRoutes.contactPath(),
           secondaryLabel: 'View Products',

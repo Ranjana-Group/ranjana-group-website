@@ -39,7 +39,7 @@ abstract final class EmailJsConfig {
   /// Enquiry form, "Request a Quote" template (supplied Nov 2026).
   static const quoteTemplateId = String.fromEnvironment(
     'EMAILJS_QUOTE_TEMPLATE_ID',
-    defaultValue: 'template_opolzjl',
+    defaultValue: 'template_97dlv44',
   );
 
   /// Enquiry form, "General Enquiry" template (supplied Nov 2026). If it
@@ -47,7 +47,7 @@ abstract final class EmailJsConfig {
   /// email app.
   static const generalEnquiryTemplateId = String.fromEnvironment(
     'EMAILJS_ENQUIRY_TEMPLATE_ID',
-    defaultValue: 'template_97dlv44',
+    defaultValue: 'template_je67xjr',
   );
 
   /// EmailJS REST endpoint (https://www.emailjs.com/docs/rest-api/send/).

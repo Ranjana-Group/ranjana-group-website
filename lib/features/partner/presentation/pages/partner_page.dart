@@ -37,13 +37,13 @@ class PartnerPage extends StatelessWidget {
   Widget build(BuildContext context) {
     return SitePage(
       sections: [
-        PageHeader(
+        const PageHeader(
           image: SiteImages.storageTanks,
           eyebrow: 'Partnerships',
-          title: AppRoutes.partner.title,
+          title: 'Partner with a Trusted Re-Refiner',
           intro:
-              'Grow with Ranjana Group of Industries Private Limited. We welcome partners who share our '
-              'commitment to quality and a more sustainable future.',
+              'Connect with us for reliable pan-India supply of Re-Refined Base '
+              'Oils (RRBO), industrial and automotive lubricants, and greases.',
         ),
         SiteSection(
           semanticLabel: 'Partnership models',

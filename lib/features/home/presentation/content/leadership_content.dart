@@ -12,14 +12,15 @@ abstract final class LeadershipContent {
   static const leaders = <Leader>[
     Leader(
       name: 'Jaisingh Chavhan',
+      photo: 'assets/images/leaders/jaisingh-chavhan.webp',
       role: 'Managing Director',
       bio:
           'Leads the overall organisation, business strategy, corporate '
-          'vision, key decisions and long-term growth of Ranjana Group of Industries Private Limited of '
-          'Industries.',
+          'vision, key decisions and long-term growth of Ranjana Group of Industries Private Limited.',
     ),
     Leader(
       name: 'VijaySingh Chavhan',
+      photo: 'assets/images/leaders/vijaysingh-chavhan.webp',
       role: 'Director – Technical & Operations',
       bio:
           'Oversees technical operations, manufacturing activities, '
@@ -28,18 +29,12 @@ abstract final class LeadershipContent {
     ),
     Leader(
       name: 'Vikramsingh Chavhan',
+      photo: 'assets/images/leaders/vikramsingh-chavhan.webp',
       role: 'Director – Purchase & Sales',
       bio:
           'Manages procurement, purchasing, sales operations, supplier '
           'coordination and customer relationships to support business '
           'development.',
-    ),
-    Leader(
-      name: 'Murlidhar Deshmukh',
-      role: 'Plant Head',
-      bio:
-          'Oversees day-to-day plant activities, production coordination, '
-          'workforce management and execution of operational activities.',
     ),
   ];
 }
