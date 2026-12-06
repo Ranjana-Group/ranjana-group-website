@@ -30,10 +30,10 @@ class WhoWeAreGallery extends ConsumerStatefulWidget {
   final String semanticLabel;
 
   static const defaultImages = [
-    SiteImages.whoWeAre1,
-    SiteImages.whoWeAre2,
-    SiteImages.whoWeAre3,
-    SiteImages.whoWeAre4,
+    SiteImages.whoWeAre1, // top-left: storage tanks
+    SiteImages.whoWeAre3, // bottom-left: laboratory
+    SiteImages.whoWeAre2, // top-right: processing plant
+    SiteImages.whoWeAre4, // bottom-right: process piping
   ];
 
   @override

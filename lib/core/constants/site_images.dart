@@ -65,6 +65,13 @@ abstract final class SiteImages {
     '$_dir/storage-tanks.webp',
     alt: 'Large white industrial storage tanks',
   );
+  /// Partner With Us banner: same photo as [storageTanks], shown without
+  /// the SAMPLE IMAGE tag (requested Dec 2026).
+  static const partnerBanner = SiteImage(
+    '$_dir/storage-tanks.webp',
+    alt: 'Large white industrial storage tanks',
+    isSample: false,
+  );
   static const usedOilDrums = SiteImage(
     '$_dir/used-drums.webp',
     wideAsset: '$_dir/used-drums-wide.webp',
@@ -80,8 +87,11 @@ abstract final class SiteImages {
     alt: 'Automated production line machinery in a factory',
   );
   static const sustainability = SiteImage(
-    '$_dir/sustainability.webp',
-    alt: 'Hands holding a young plant in soil',
+    'assets/images/about/sustainability-banner-lab-dec26.webp',
+    alt:
+        'Ranjana Group of Industries Private Limited oil testing laboratory '
+        'with sample bottles and glassware',
+    isSample: false,
   );
 
   // ---- Product category images (sample stock photos) ----------------------
@@ -103,25 +113,25 @@ abstract final class SiteImages {
 
   // ---- Who We Are: real Ranjana Group of Industries Private Limited site photos -------------------------
   static const whoWeAre1 = SiteImage(
-    'assets/images/about/who_we_are_1.webp',
+    'assets/images/about/who-we-are-1-dec26.webp',
     alt:
         'Ranjana Group of Industries Private Limited plant yard with storage tanks and production sheds',
     isSample: false,
   );
   static const whoWeAre2 = SiteImage(
-    'assets/images/about/who_we_are_lab.webp',
+    'assets/images/about/who-we-are-2-dec26.webp',
     alt:
-        'Ranjana Group of Industries Private Limited in-house laboratory with test equipment and grease samples',
+        'Processing plant with pumps, process piping and a blue storage vessel',
     isSample: false,
   );
   static const whoWeAre3 = SiteImage(
-    'assets/images/about/who_we_are_plant.webp',
+    'assets/images/about/who-we-are-3-dec26.webp',
     alt:
-        'Distillation columns, pumps and process piping inside the Ranjana Group of Industries Private Limited plant',
+        'Ranjana Group of Industries Private Limited in-house laboratory with test equipment and oil samples',
     isSample: false,
   );
   static const whoWeAre4 = SiteImage(
-    'assets/images/about/who_we_are_4.webp',
+    'assets/images/about/who-we-are-4-dec26.webp',
     alt:
         'Process piping and heat exchangers on the Ranjana Group of Industries Private Limited plant floor',
     isSample: false,
@@ -214,23 +224,23 @@ abstract final class SiteImages {
   /// (Manufacturing page).
   static const productionInfrastructureGallery = <SiteImage>[
     SiteImage(
-      'assets/images/about/infra-lab-1-dec26.webp',
+      'assets/images/about/infra-refinery-dec26.webp',
+      alt: 'Refinery floor with filter presses, reactors and process piping',
+      isSample: false,
+    ),
+    SiteImage(
+      'assets/images/about/infra-storage-dec26.webp',
+      alt: 'Storage tank farm at the Butibori plant',
+      isSample: false,
+    ),
+    SiteImage(
+      'assets/images/about/infra-laboratory-dec26.webp',
       alt: 'Laboratory bench with oil samples and testing glassware',
       isSample: false,
     ),
     SiteImage(
-      'assets/images/about/infra-lab-2-dec26.webp',
-      alt: 'Chemists at work in the in-house testing laboratory',
-      isSample: false,
-    ),
-    SiteImage(
-      'assets/images/about/infra-lab-3-dec26.webp',
-      alt: 'Laboratory benches lined with oil testing instruments',
-      isSample: false,
-    ),
-    SiteImage(
-      'assets/images/about/infra-lab-4-dec26.webp',
-      alt: 'Technician running oil tests in the laboratory',
+      'assets/images/about/infra-dispatch-dec26.webp',
+      alt: 'Truck at the dispatch bay beside the storage tanks',
       isSample: false,
     ),
   ];
@@ -246,6 +256,7 @@ abstract final class SiteImages {
   static const all = [
     refinery,
     storageTanks,
+    partnerBanner,
     usedOilDrums,
     laboratory,
     productionLine,

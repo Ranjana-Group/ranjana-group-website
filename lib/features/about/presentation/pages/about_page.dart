@@ -95,12 +95,8 @@ class _OverviewSection extends StatelessWidget {
             end: const WhoWeAreGallery(
               semanticLabel:
                   'Photos of Ranjana Group of Industries Private Limited operations and products',
-              images: [
-                SiteImages.whoWeAre3, // top-left: processing facility
-                SiteImages.whoWeAre4, // bottom-left: processing machinery
-                SiteImages.baseOil, // top-right: re-refined base oil
-                SiteImages.grease, // bottom-right: grease
-              ],
+              // Same photos and order as the home page Who We Are gallery.
+              images: WhoWeAreGallery.defaultImages,
             ),
           ),
           const SizedBox(height: AppSpacing.xxl),

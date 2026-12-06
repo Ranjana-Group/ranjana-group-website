@@ -109,6 +109,7 @@ class ManufacturingPage extends StatelessWidget {
               semanticLabel:
                   'Ranjana Group of Industries Private Limited production facilities',
               images: SiteImages.productionInfrastructureGallery,
+              interval: Duration(minutes: 1),
             ),
             end: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

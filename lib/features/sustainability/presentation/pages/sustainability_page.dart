@@ -10,9 +10,7 @@ import '../../../../core/widgets/numbered_feature_cards.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/placeholder_notice.dart';
 import '../../../../core/widgets/section_heading.dart';
-import '../../../../core/widgets/site_image_view.dart';
 import '../../../../core/widgets/site_section.dart';
-import '../../../../core/widgets/split_layout.dart';
 import '../../../shell/presentation/widgets/site_page.dart';
 import '../content/sustainability_content.dart';
 
@@ -31,20 +29,10 @@ class SustainabilityPage extends StatelessWidget {
         ),
         const SiteSection(
           semanticLabel: 'Used oil re-refining',
-          child: SplitLayout(
-            startFlex: 6,
-            endFlex: 5,
-            start: SectionHeading(
-              eyebrow: 'Sustainability & Value-Focused',
-              title: SustainabilityContent.introTitle,
-              intro: SustainabilityContent.introBody,
-            ),
-            end: SiteImageView(
-              semanticLabel:
-                  'Used oil re-refining at Ranjana Group of Industries Private Limited',
-              image: SiteImages.reRefiningReactors,
-              icon: Icons.recycling,
-            ),
+          child: SectionHeading(
+            eyebrow: 'Sustainability & Value-Focused',
+            title: SustainabilityContent.introTitle,
+            intro: SustainabilityContent.introBody,
           ),
         ),
         const SiteSection(

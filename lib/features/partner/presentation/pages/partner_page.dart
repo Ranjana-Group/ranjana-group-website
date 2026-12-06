@@ -44,7 +44,7 @@ class PartnerPage extends StatelessWidget {
     return SitePage(
       sections: [
         const PageHeader(
-          image: SiteImages.storageTanks,
+          image: SiteImages.partnerBanner,
           eyebrow: 'Partnerships',
           title: 'Partner With Us',
           intro:

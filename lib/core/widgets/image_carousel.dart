@@ -29,6 +29,9 @@ class ImageCarousel extends StatefulWidget {
 
 class _ImageCarouselState extends State<ImageCarousel> {
   int _index = 0;
+
+  /// Forward moves slide left-to-right; Previous slides the other way.
+  bool _forward = true;
   Timer? _timer;
 
   @override
@@ -41,12 +44,25 @@ class _ImageCarouselState extends State<ImageCarousel> {
     _timer?.cancel();
     final reduced = MediaQuery.maybeDisableAnimationsOf(context) ?? false;
     if (widget.images.length < 2 || reduced) return;
-    _timer = Timer.periodic(widget.interval, (_) => _go(_index + 1));
+    _timer = Timer.periodic(
+      widget.interval,
+      (_) => _go(_index + 1, forward: true),
+    );
   }
 
-  void _go(int i) {
+  void _go(int i, {required bool forward}) {
     if (!mounted) return;
-    setState(() => _index = i % widget.images.length);
+    final n = widget.images.length;
+    setState(() {
+      _forward = forward;
+      _index = (i % n + n) % n;
+    });
+  }
+
+  /// Manual navigation also restarts the auto-play timer.
+  void _step(int delta) {
+    _go(_index + delta, forward: delta > 0);
+    _restart();
   }
 
   @override
@@ -77,9 +93,11 @@ class _ImageCarouselState extends State<ImageCarousel> {
                   ),
                   transitionBuilder: (child, animation) {
                     final incoming = child.key == ValueKey(_index);
-                    final offset = incoming
-                        ? Tween(begin: const Offset(-1, 0), end: Offset.zero)
-                        : Tween(begin: const Offset(1, 0), end: Offset.zero);
+                    final from = _forward ? -1.0 : 1.0;
+                    final offset = Tween(
+                      begin: Offset(incoming ? from : -from, 0),
+                      end: Offset.zero,
+                    );
                     return SlideTransition(
                       position: offset.animate(animation),
                       child: child,
@@ -94,6 +112,22 @@ class _ImageCarouselState extends State<ImageCarousel> {
                 ),
               ),
             ),
+            if (images.length > 1) ...[
+              _Arrow(
+                key: const Key('carousel-previous'),
+                alignment: Alignment.centerLeft,
+                icon: Icons.chevron_left,
+                tooltip: 'Previous photo',
+                onPressed: () => _step(-1),
+              ),
+              _Arrow(
+                key: const Key('carousel-next'),
+                alignment: Alignment.centerRight,
+                icon: Icons.chevron_right,
+                tooltip: 'Next photo',
+                onPressed: () => _step(1),
+              ),
+            ],
             if (images.length > 1)
               Positioned(
                 left: 0,
@@ -109,10 +143,7 @@ class _ImageCarouselState extends State<ImageCarousel> {
                         label: 'Show photo ${i + 1} of ${images.length}',
                         child: GestureDetector(
                           key: Key('carousel-dot-$i'),
-                          onTap: () {
-                            _go(i);
-                            _restart();
-                          },
+                          onTap: () => _step(i - _index),
                           child: MouseRegion(
                             cursor: SystemMouseCursors.click,
                             child: AnimatedContainer(
@@ -134,6 +165,41 @@ class _ImageCarouselState extends State<ImageCarousel> {
                 ),
               ),
           ],
+        ),
+      ),
+    );
+  }
+}
+
+class _Arrow extends StatelessWidget {
+  const _Arrow({
+    super.key,
+    required this.alignment,
+    required this.icon,
+    required this.tooltip,
+    required this.onPressed,
+  });
+
+  final Alignment alignment;
+  final IconData icon;
+  final String tooltip;
+  final VoidCallback onPressed;
+
+  @override
+  Widget build(BuildContext context) {
+    return Align(
+      alignment: alignment,
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 10),
+        child: IconButton.filled(
+          tooltip: tooltip,
+          onPressed: onPressed,
+          icon: Icon(icon),
+          style: IconButton.styleFrom(
+            backgroundColor: AppColors.primary.withValues(alpha: 0.7),
+            foregroundColor: AppColors.white,
+            hoverColor: AppColors.accent,
+          ),
         ),
       ),
     );
