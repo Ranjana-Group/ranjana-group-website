@@ -138,7 +138,7 @@ void main() {
       });
 
       test('exactly the three supplied categories, in order', () {
-        const names = ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease'];
+        const names = ['Re-Refined Base Oil (RRBO)', 'Lubricant Oil', 'Grease'];
         expect(products.map((p) => p.name), names);
         expect(products.map((p) => p.slug), [
           'base-oil',

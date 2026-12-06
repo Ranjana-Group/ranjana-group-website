@@ -37,7 +37,6 @@ void main() {
         // Career and Partner pages use their own headline as the H1.
         final heading = switch (route) {
           AppRoutes.career => 'Build your career with us',
-          AppRoutes.partner => 'Partner with a Trusted Re-Refiner',
           _ => route.title,
         };
         expect(_pageTitle(heading), findsOneWidget);
@@ -118,7 +117,13 @@ void main() {
       await tester.pumpAndSettle();
       expect(find.byTooltip('Open menu'), findsNothing);
       expect(find.widgetWithText(TextButton, 'Company'), findsOneWidget);
-      expect(find.widgetWithText(FilledButton, 'Get a Quote'), findsOneWidget);
+      expect(
+        find.descendant(
+          of: find.byType(SiteHeader),
+          matching: find.widgetWithText(FilledButton, 'Enquiry Now'),
+        ),
+        findsOneWidget,
+      );
     });
 
     testWidgets('nav link navigates and becomes active', (tester) async {
@@ -162,7 +167,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(SiteHeader),
-          matching: find.widgetWithText(FilledButton, 'Get a Quote'),
+          matching: find.widgetWithText(FilledButton, 'Enquiry Now'),
         ),
       );
       await tester.pumpAndSettle();
@@ -254,7 +259,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(Drawer),
-          matching: find.text('Get a Quote'),
+          matching: find.text('Enquiry Now'),
         ),
       );
       await tester.pumpAndSettle();
@@ -270,7 +275,7 @@ void main() {
       expect(
         find.descendant(
           of: find.byType(SiteHeader),
-          matching: find.text('Get a Quote'),
+          matching: find.text('Enquiry Now'),
         ),
         findsOneWidget,
       );
@@ -286,7 +291,7 @@ void main() {
       final cta = tester.getRect(
         find.descendant(
           of: find.byType(SiteHeader),
-          matching: find.widgetWithText(FilledButton, 'Get a Quote'),
+          matching: find.widgetWithText(FilledButton, 'Enquiry Now'),
         ),
       );
       final logo = tester.getRect(

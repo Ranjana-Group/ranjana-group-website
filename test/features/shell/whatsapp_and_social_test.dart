@@ -104,7 +104,7 @@ void main() {
           overrides: _config(preview: false),
         );
         expect(_button, findsNothing, reason: location);
-        // The Enquiry / Get a Quote button still shows on its own.
+        // The Enquiry Now button still shows on its own.
         expect(find.byKey(const Key('enquiry-button')), findsOneWidget);
       }
     });
@@ -262,7 +262,7 @@ void main() {
         FloatingActionsLayout.of(Breakpoint.laptop).reservedBottom(1),
         reserved,
       );
-      // The Enquiry / Get a Quote button is always shown and WhatsApp shares
+      // The Enquiry Now button is always shown and WhatsApp shares
       // its row, so the reserved space is the same with or without WhatsApp.
       expect(shown - hidden, closeTo(0, 0.01));
     });

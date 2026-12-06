@@ -23,53 +23,67 @@ abstract final class QualityContent {
       'and grease for industrial applications.';
 
   // ---- Laboratory testing ------------------------------------------------------
-  static const labTitle = 'Laboratory testing';
+  static const labTitle = 'Laboratory Testing';
   static const labIntro =
-      'Dedicated laboratory facilities for product testing at each stage of '
-      'production.';
+      'Dedicated in-house analytical facilities verifying quality and '
+      'compliance at every stage of production.';
   static const labStages = <FeatureItem>[
     (
       icon: Icons.input,
-      title: 'Incoming material',
-      body: 'Assessment of used oil before it enters processing.',
+      title: 'Incoming Feedstock Analysis',
+      body:
+          'Screening and grading used oil shipments for contaminants, '
+          'moisture, and viscosity prior to processing.',
     ),
     (
       icon: Icons.sync,
-      title: 'In-process checks',
-      body: 'Monitoring during processing to keep output on specification.',
+      title: 'In-Process Quality Checks',
+      body:
+          'Continuous parameter monitoring during distillation and blending '
+          'to ensure batch consistency.',
     ),
     (
       icon: Icons.verified_outlined,
-      title: 'Finished product',
-      body: 'Testing of refined products against their specifications.',
+      title: 'Finished Product Validation',
+      body:
+          'Comprehensive testing of RRBO (L, M, H), lubricants, and greases '
+          'against strict industry specifications.',
     ),
   ];
 
   // ---- Quality control ----------------------------------------------------------
-  static const qcTitle = 'Quality control';
+  static const qcTitle = 'Quality Control';
   static const qcIntro =
-      'Monitoring product quality during manufacturing, before a batch is '
-      'released.';
+      'Strict stage-gate verification governing every production batch '
+      'prior to dispatch.';
   static const qcSteps = <ProcessStep>[
     (
       icon: Icons.colorize_outlined,
       title: 'Sampling',
-      body: 'Representative samples are drawn from each batch.',
+      body:
+          'Representative samples are systematically drawn from every '
+          'production batch.',
     ),
     (
       icon: Icons.biotech_outlined,
       title: 'Testing',
-      body: 'Samples are tested for the product’s key properties.',
+      body:
+          'Samples undergo laboratory analysis for viscosity, purity, and key '
+          'performance parameters.',
     ),
     (
       icon: Icons.rule_outlined,
       title: 'Review',
-      body: 'Results are compared with the product specification.',
+      body:
+          'Test results are audited against target grade specifications and '
+          'compliance benchmarks.',
     ),
     (
       icon: Icons.local_shipping_outlined,
       title: 'Release',
-      body: 'Only conforming batches are released for dispatch.',
+      body:
+          'Only fully conforming batches receive Certificate of Analysis (COA) '
+          'clearance for dispatch.',
     ),
   ];
 

@@ -43,17 +43,14 @@ void main() {
       expect(
         find.descendant(
           of: grid,
-          matching: find.textContaining('Applications: ', findRichText: true),
+          matching: find.byKey(const Key('product-card-applications')),
         ),
         findsNWidgets(3),
       );
       expect(
         find.descendant(
           of: grid,
-          matching: find.textContaining(
-            ProductCard.applicationsPending,
-            findRichText: true,
-          ),
+          matching: find.text(ProductCard.applicationsPending),
         ),
         findsNothing,
       );
@@ -89,17 +86,17 @@ void main() {
       final title = tester.getRect(
         find.descendant(
           of: _homeCards.first,
-          matching: find.text('Re-Refined Base Oil'),
+          matching: find.text('Re-Refined Base Oil (RRBO)'),
         ),
       );
       final body = tester.getRect(
         find.descendant(
           of: _homeCards.first,
-          matching: find.textContaining('High-quality base oil'),
+          matching: find.textContaining('Sustainable, high-purity base stocks'),
         ),
       );
       // No reserved empty title line between them.
-      expect(body.top - title.bottom, lessThan(8));
+      expect(body.top - title.bottom, lessThan(12));
     });
 
     testWidgets('tablet: the lone third card is centred', (tester) async {

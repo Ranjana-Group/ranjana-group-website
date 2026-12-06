@@ -1,7 +1,6 @@
 import 'dart:async';
 
 import 'package:dio/dio.dart';
-
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
@@ -16,6 +15,7 @@ import 'package:ranjana_group/features/enquiry/domain/enquiry_request.dart';
 import 'package:ranjana_group/features/enquiry/presentation/enquiry_form_controller.dart';
 import 'package:ranjana_group/features/enquiry/presentation/widgets/unified_enquiry_form.dart';
 import 'package:ranjana_group/features/products/presentation/widgets/product_card.dart';
+import 'package:ranjana_group/features/shell/presentation/widgets/site_header.dart';
 
 import '../../helpers/app_harness.dart';
 import '../../helpers/responsive_harness.dart';
@@ -786,7 +786,12 @@ void main() {
       tester,
     ) async {
       final router = await open(tester, '/about');
-      await tester.tap(find.widgetWithText(FilledButton, 'Get a Quote'));
+      await tester.tap(
+        find.descendant(
+          of: find.byType(SiteHeader),
+          matching: find.widgetWithText(FilledButton, 'Enquiry Now'),
+        ),
+      );
       await tester.pumpAndSettle();
       expect(find.byKey(const Key('enquiry-dialog')), findsOneWidget);
       expect(_type(tester), RequestType.quote);
@@ -802,7 +807,7 @@ void main() {
       await tester.tap(
         find.descendant(
           of: find.byType(Drawer),
-          matching: find.widgetWithText(FilledButton, 'Get a Quote'),
+          matching: find.widgetWithText(FilledButton, 'Enquiry Now'),
         ),
       );
       await tester.pumpAndSettle();
@@ -814,7 +819,7 @@ void main() {
     testWidgets('product card enquiry preselects that product', (tester) async {
       await open(tester, '/products', size: const Size(1280, 1400));
       final button = find
-          .widgetWithText(OutlinedButton, ProductCard.enquiryLabel)
+          .widgetWithText(FilledButton, ProductCard.enquiryLabel)
           .last;
       await tester.ensureVisible(button);
       await tester.pumpAndSettle();

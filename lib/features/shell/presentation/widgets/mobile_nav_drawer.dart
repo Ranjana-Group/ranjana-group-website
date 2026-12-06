@@ -90,7 +90,7 @@ class MobileNavDrawer extends StatelessWidget {
                 Navigator.of(context).pop(); // close drawer
                 showEnquiryDialog(page, type: RequestType.quote);
               },
-              child: const Text('Get a Quote'),
+              child: const Text('Enquiry Now'),
             ),
             const SizedBox(height: AppSpacing.lg),
             Wrap(

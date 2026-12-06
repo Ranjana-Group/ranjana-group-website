@@ -5,8 +5,8 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/site_images.dart';
 import '../../../../core/responsive/responsive.dart';
 import '../../../../core/widgets/cta_band.dart';
-import '../../../../core/widgets/feature_card.dart';
 import '../../../../core/widgets/key_figures.dart';
+import '../../../../core/widgets/numbered_feature_cards.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/placeholder_notice.dart';
 import '../../../../core/widgets/section_heading.dart';
@@ -35,7 +35,7 @@ class SustainabilityPage extends StatelessWidget {
             startFlex: 6,
             endFlex: 5,
             start: SectionHeading(
-              eyebrow: 'Re-Refining',
+              eyebrow: 'Sustainability & Value-Focused',
               title: SustainabilityContent.introTitle,
               intro: SustainabilityContent.introBody,
             ),
@@ -47,24 +47,22 @@ class SustainabilityPage extends StatelessWidget {
             ),
           ),
         ),
-        SiteSection(
+        const SiteSection(
           tone: SectionTone.grey,
           semanticLabel: 'Sustainability focus',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionHeading(
+              SectionHeading(
                 eyebrow: 'Focus Areas',
                 title: SustainabilityContent.pillarsTitle,
               ),
-              const SizedBox(height: AppSpacing.xl),
-              ResponsiveGrid(
-                columns: const ResponsiveValue(mobile: 1, tablet: 2, laptop: 4),
-                minItemWidth: 200,
-                children: [
-                  for (final p in SustainabilityContent.pillars)
-                    FeatureCard(icon: p.icon, title: p.title, body: p.body),
-                ],
+              SizedBox(height: AppSpacing.xl),
+              NumberedFeatureCards(
+                items: SustainabilityContent.pillars,
+                label: 'FOCUS',
+                columns: ResponsiveValue(mobile: 1, tablet: 2, laptop: 4),
+                keyPrefix: 'focus-card',
               ),
             ],
           ),

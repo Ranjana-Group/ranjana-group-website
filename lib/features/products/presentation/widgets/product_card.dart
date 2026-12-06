@@ -18,12 +18,13 @@ import '../providers/product_providers.dart';
 import 'product_image.dart';
 
 /// Catalogue card used on the homepage, the Products page and in related
-/// products: image, category, name, short description, applications,
-/// "Request an Enquiry".
+/// products: accent bar, photo with category badge, name, description,
+/// "Applications" checklist, "Request an Enquiry" and a details button.
 ///
-/// Consistent dimensions: description and applications use fixed line
-/// counts, so cards in a row match in height. Hover / keyboard focus lifts
-/// the card slightly with a deeper shadow (instant when reduced motion is requested).
+/// Consistent dimensions: name, description and applications reserve fixed
+/// line counts, so cards in a row match in height. Hover / keyboard focus
+/// lifts the card, deepens the shadow and lights the accent bar (instant
+/// when reduced motion is requested).
 class ProductCard extends ConsumerStatefulWidget {
   const ProductCard({super.key, required this.product});
 
@@ -52,6 +53,18 @@ class _ProductCardState extends ConsumerState<ProductCard> {
   Widget build(BuildContext context) {
     final product = widget.product;
     final text = Theme.of(context).textTheme;
+    final titleStyle = text.titleLarge?.copyWith(
+      color: AppColors.primary,
+      fontWeight: FontWeight.w700,
+    );
+    final bodyStyle = text.bodyMedium?.copyWith(
+      color: AppColors.textSecondary,
+      height: 1.5,
+    );
+    final appStyle = text.bodySmall?.copyWith(
+      color: AppColors.textPrimary,
+      height: 1.6,
+    );
     final category = CatalogueRules.distinctCategoryLabel(
       product,
       ref.watch(categoryNameProvider(product.categorySlug)),
@@ -94,53 +107,55 @@ class _ProductCardState extends ConsumerState<ProductCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
+              // Accent bar that lights up on hover / focus.
+              AnimatedContainer(
+                duration: duration,
+                height: 3,
+                color: _raised ? AppColors.accent : AppColors.primary,
+              ),
               InkWell(
                 onTap: () => context.go(detailsPath),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.stretch,
                   children: [
-                    // Subtle photo zoom while the card is hovered/focused.
-                    HoverZoom(
-                      active: _raised,
-                      imageOnly: true,
-                      child: ProductImage(product: product),
+                    Stack(
+                      children: [
+                        // Subtle photo zoom while the card is hovered/focused.
+                        HoverZoom(
+                          active: _raised,
+                          imageOnly: true,
+                          child: ProductImage(product: product),
+                        ),
+                        if (category != null ||
+                            product.isDemo ||
+                            product.isContentPending)
+                          Positioned(
+                            left: AppSpacing.sm,
+                            top: AppSpacing.sm,
+                            right: AppSpacing.sm,
+                            child: Wrap(
+                              spacing: AppSpacing.xs,
+                              runSpacing: AppSpacing.xxs,
+                              children: [
+                                if (category != null) _Badge(category),
+                                if (product.isDemo) const _Tag(kDemoDataLabel),
+                                if (product.isContentPending)
+                                  const _Tag(ProductCard.pendingTag),
+                              ],
+                            ),
+                          ),
+                      ],
                     ),
                     Padding(
                       padding: EdgeInsets.fromLTRB(pad, pad, pad, 0),
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          // Category label only when it adds information;
-                          // status tags always stay visible.
-                          if (category != null ||
-                              product.isDemo ||
-                              product.isContentPending) ...[
-                            Wrap(
-                              spacing: AppSpacing.xs,
-                              runSpacing: AppSpacing.xxs,
-                              crossAxisAlignment: WrapCrossAlignment.center,
-                              children: [
-                                if (category != null)
-                                  Text(
-                                    category.toUpperCase(),
-                                    style: text.labelSmall,
-                                  ),
-                                if (product.isDemo) const _Tag(kDemoDataLabel),
-                                if (product.isContentPending)
-                                  const _Tag(ProductCard.pendingTag),
-                              ],
-                            ),
-                            const SizedBox(height: AppSpacing.xs),
-                          ],
-                          // Title + description share one reserved block, so
-                          // spare space falls below the text (not under a
-                          // one-line title) and cards in a row line up.
+                          // Name + description share one reserved block, so
+                          // cards in a row line up.
                           _Lines(
-                            segments: [
-                              (text.titleLarge, 2),
-                              (text.bodyMedium, 2),
-                            ],
-                            gap: AppSpacing.xxs,
+                            segments: [(titleStyle, 2), (bodyStyle, 3)],
+                            gap: AppSpacing.xs,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -149,43 +164,58 @@ class _ProductCardState extends ConsumerState<ProductCard> {
                                   header: true,
                                   child: Text(
                                     product.name,
-                                    style: text.titleLarge,
+                                    style: titleStyle,
                                     maxLines: 2,
                                     overflow: TextOverflow.ellipsis,
                                   ),
                                 ),
-                                const SizedBox(height: AppSpacing.xxs),
+                                const SizedBox(height: AppSpacing.xs),
                                 Text(
                                   product.shortDescription,
-                                  style: text.bodyMedium,
-                                  maxLines: 2,
+                                  style: bodyStyle,
+                                  maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                 ),
                               ],
                             ),
                           ),
+                          const SizedBox(height: AppSpacing.md),
+                          const Divider(height: 1, color: AppColors.border),
                           const SizedBox(height: AppSpacing.sm),
+                          ExcludeSemantics(
+                            child: Text(
+                              'APPLICATIONS',
+                              style: text.labelSmall?.copyWith(
+                                color: AppColors.accentText,
+                                fontWeight: FontWeight.w700,
+                                letterSpacing: 1,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(height: AppSpacing.xxs),
                           _Lines(
-                            segments: [(text.bodySmall, 1)],
-                            child: Text.rich(
-                              TextSpan(
+                            segments: [(appStyle, 3)],
+                            child: Semantics(
+                              label:
+                                  'Applications: '
+                                  '${ProductCard.applicationsText(product)}',
+                              excludeSemantics: true,
+                              child: Column(
+                                key: const Key('product-card-applications'),
+                                crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
-                                  TextSpan(
-                                    text: 'Applications: ',
-                                    style: text.bodySmall?.copyWith(
-                                      color: AppColors.primary,
-                                      fontWeight: FontWeight.w600,
-                                    ),
-                                  ),
-                                  TextSpan(
-                                    text: ProductCard.applicationsText(product),
-                                    style: text.bodySmall,
-                                  ),
+                                  if (product.applications.isEmpty)
+                                    Text(
+                                      ProductCard.applicationsPending,
+                                      style: appStyle,
+                                    )
+                                  else
+                                    for (final a in product.applications.take(
+                                      3,
+                                    ))
+                                      _Application(a, style: appStyle),
                                 ],
                               ),
-                              key: const Key('product-card-applications'),
-                              maxLines: 1,
-                              overflow: TextOverflow.ellipsis,
                             ),
                           ),
                         ],
@@ -195,27 +225,35 @@ class _ProductCardState extends ConsumerState<ProductCard> {
                 ),
               ),
               Padding(
-                padding: EdgeInsets.fromLTRB(
-                  pad - AppSpacing.xxs,
-                  AppSpacing.sm,
-                  pad,
-                  pad - AppSpacing.xxs,
-                ),
-                child: Wrap(
-                  spacing: AppSpacing.xs,
-                  runSpacing: AppSpacing.xs,
-                  alignment: WrapAlignment.spaceBetween,
-                  crossAxisAlignment: WrapCrossAlignment.center,
+                padding: EdgeInsets.fromLTRB(pad, AppSpacing.md, pad, pad),
+                child: Row(
                   children: [
-                    OutlinedButton(
-                      onPressed: () =>
-                          showEnquiryDialog(context, productSlug: product.slug),
-                      style: AppButtons.small,
-                      child: Text(
-                        ProductCard.enquiryLabel,
-                        semanticsLabel:
-                            'Request an enquiry for ${product.name}',
+                    Expanded(
+                      child: FilledButton(
+                        onPressed: () => showEnquiryDialog(
+                          context,
+                          productSlug: product.slug,
+                        ),
+                        style: AppButtons.small,
+                        child: Text(
+                          ProductCard.enquiryLabel,
+                          semanticsLabel:
+                              'Request an enquiry for ${product.name}',
+                          maxLines: 1,
+                          overflow: TextOverflow.ellipsis,
+                        ),
                       ),
+                    ),
+                    const SizedBox(width: AppSpacing.xs),
+                    IconButton.outlined(
+                      key: const Key('product-card-details'),
+                      tooltip: 'View ${product.name} details',
+                      onPressed: () => context.go(detailsPath),
+                      style: IconButton.styleFrom(
+                        foregroundColor: AppColors.primary,
+                        side: const BorderSide(color: AppColors.border),
+                      ),
+                      icon: const Icon(Icons.arrow_forward_rounded),
                     ),
                   ],
                 ),
@@ -224,6 +262,64 @@ class _ProductCardState extends ConsumerState<ProductCard> {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// Category label over the product photo.
+class _Badge extends StatelessWidget {
+  const _Badge(this.label);
+
+  final String label;
+
+  @override
+  Widget build(BuildContext context) {
+    return Container(
+      padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
+      decoration: BoxDecoration(
+        color: AppColors.primary.withValues(alpha: 0.85),
+        borderRadius: const BorderRadius.all(
+          Radius.circular(AppSpacing.radiusXs),
+        ),
+      ),
+      child: Text(
+        label.toUpperCase(),
+        style: Theme.of(context).textTheme.labelSmall?.copyWith(
+          color: AppColors.white,
+          fontWeight: FontWeight.w700,
+          letterSpacing: 0.8,
+        ),
+      ),
+    );
+  }
+}
+
+/// One application with a check mark.
+class _Application extends StatelessWidget {
+  const _Application(this.label, {required this.style});
+
+  final String label;
+  final TextStyle? style;
+
+  @override
+  Widget build(BuildContext context) {
+    return Row(
+      children: [
+        const Icon(
+          Icons.check_circle_rounded,
+          size: 14,
+          color: AppColors.accent,
+        ),
+        const SizedBox(width: 6),
+        Expanded(
+          child: Text(
+            label,
+            style: style,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
+          ),
+        ),
+      ],
     );
   }
 }

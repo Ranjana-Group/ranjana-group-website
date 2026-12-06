@@ -12,13 +12,15 @@ typedef FacilityArea = ({IconData icon, String label, String? detail});
 /// and other figures stay null (hidden) until supplied.
 abstract final class ManufacturingContent {
   // ---- Refinery overview ---------------------------------------------------
-  static const overviewTitle = 'Refinery overview';
+  static const overviewTitle = 'Refinery Overview';
   static const overviewBody =
-      'We source used oil from across India and process it through our '
-      'in-house manufacturing facilities at MIDC Butibori, Nagpur. Our '
-      'operations bring together oil recovery, processing and product '
-      'manufacturing under one roof, producing Re-Refined Base Oil (RRBO), '
-      'lubricants and grease for industrial applications.';
+      'At our MIDC Butibori, Nagpur facility, we transform used oil sourced '
+      'pan-India into high-performance petroleum products. By housing '
+      'recovery, advanced distillation, and blending operations under one '
+      'roof, we maintain strict quality control across our entire '
+      'lineup—including L, M, and H grades of Re-Refined Base Oil (RRBO), '
+      'industrial and automotive lubricants, greases, and specialty '
+      'formulations.';
   static const overviewFigures = <KeyFigure>[
     (label: 'Plant location', value: 'MIDC Butibori, Nagpur'),
     (label: 'Processing capacity', value: null),
@@ -60,25 +62,31 @@ abstract final class ManufacturingContent {
   ];
 
   // ---- Machinery -----------------------------------------------------------
-  static const machineryTitle = 'Machinery & equipment';
+  static const machineryTitle = 'Machinery & Equipment';
   static const machineryIntro =
       'Equipment used across processing, testing and handling at our '
       'facility.';
   static const machineryGroups = <FeatureItem>[
     (
       icon: Icons.precision_manufacturing_outlined,
-      title: 'Processing equipment',
-      body: 'Equipment used to re-refine used oil into refined products.',
+      title: 'Processing Equipment',
+      body:
+          'Advanced distillation and refining systems for converting used oil '
+          'into pure RRBO and base stocks.',
     ),
     (
       icon: Icons.biotech_outlined,
-      title: 'Testing equipment',
-      body: 'Instruments used to test incoming material and finished products.',
+      title: 'Testing & Quality Control',
+      body:
+          'Precision laboratory instruments verifying raw feedstock quality and '
+          'finished product specifications.',
     ),
     (
       icon: Icons.inventory_2_outlined,
-      title: 'Handling & packaging',
-      body: 'Equipment for material handling, filling and dispatch.',
+      title: 'Handling & Packaging',
+      body:
+          'Automated material handling, bulk filling, and dispatch systems for '
+          'safe, timely delivery.',
     ),
   ];
 

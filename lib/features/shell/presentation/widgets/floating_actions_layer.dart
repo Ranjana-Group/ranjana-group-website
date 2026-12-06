@@ -166,14 +166,14 @@ class FloatingActionsLayer extends ConsumerWidget {
   }
 }
 
-/// "Enquiry / Get a Quote" pill shown beside the WhatsApp button.
+/// "Enquiry Now" pill shown beside the WhatsApp button.
 class _EnquiryButton extends StatelessWidget {
   const _EnquiryButton({required this.height, required this.onPressed});
 
   final double height;
   final VoidCallback onPressed;
 
-  static const label = 'Enquiry / Get a Quote';
+  static const label = 'Enquiry Now';
 
   @override
   Widget build(BuildContext context) {

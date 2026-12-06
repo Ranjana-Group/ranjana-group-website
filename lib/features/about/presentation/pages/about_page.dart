@@ -9,6 +9,7 @@ import '../../../../core/widgets/arrow_link.dart';
 import '../../../../core/widgets/cta_band.dart';
 import '../../../../core/widgets/feature_card.dart';
 import '../../../../core/widgets/key_figures.dart';
+import '../../../../core/widgets/numbered_feature_cards.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/placeholder_notice.dart';
 import '../../../../core/widgets/section_heading.dart';
@@ -209,12 +210,10 @@ class _ExpertiseSection extends StatelessWidget {
             intro: AboutContent.expertiseIntro,
           ),
           const SizedBox(height: AppSpacing.xl),
-          ResponsiveGrid(
-            columns: GridPresets.features,
-            children: [
-              for (final e in AboutContent.expertise)
-                FeatureCard(icon: e.icon, title: e.title, body: e.body),
-            ],
+          const NumberedFeatureCards(
+            items: AboutContent.expertise,
+            label: 'EXPERTISE',
+            keyPrefix: 'expertise-card',
           ),
           const SizedBox(height: AppSpacing.lg),
           ArrowLink(

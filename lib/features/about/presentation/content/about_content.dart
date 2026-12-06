@@ -69,24 +69,32 @@ abstract final class AboutContent {
   ];
 
   // ---- Manufacturing expertise -----------------------------------------------
-  static const expertiseTitle = 'Manufacturing expertise';
+  static const expertiseTitle = 'Manufacturing Expertise';
   static const expertiseIntro =
       'The core activities behind our refined oil products.';
   static const expertise = <FeatureItem>[
     (
-      icon: Icons.autorenew,
-      title: 'Used oil re-refining',
-      body: 'Processing used oil so it can return to productive use.',
-    ),
-    (
       icon: Icons.oil_barrel_outlined,
-      title: 'Refined product manufacturing',
-      body: 'Manufacturing refined oil products for industrial customers.',
+      title: 'Product Manufacturing from RRBO (L, M, H)',
+      body:
+          'Manufacturing industrial, automotive, and specialty lubricants and '
+          'greases engineered from Light, Medium, and Heavy RRBO grades.',
     ),
     (
-      icon: Icons.public,
-      title: 'Pan-India supply',
-      body: 'Serving business buyers across India.',
+      icon: Icons.autorenew,
+      title: 'Used Oil Re-Refining',
+      body:
+          'Advanced distillation and purification of used oil into '
+          'high-purity Re-Refined Base Oils (RRBO).',
+    ),
+    (
+      icon: Icons.local_shipping_outlined,
+      title: 'Pan-India Supply',
+      body:
+          'RRBO to producers, lubricant blenders, and grease manufacturers '
+          'across India.\n\n'
+          'Lubricants, greases and specialty products to Industry & '
+          'Automotive Sector.',
     ),
   ];
 }

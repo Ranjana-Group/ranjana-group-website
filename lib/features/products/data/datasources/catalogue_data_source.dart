@@ -27,7 +27,7 @@ class CatalogueProductDataSource implements ProductDataSource {
   Future<List<Map<String, dynamic>>> fetchProducts() async => _products;
 
   static const _categories = <Map<String, dynamic>>[
-    {'slug': 'base-oil', 'name': 'Re-Refined Base Oil'},
+    {'slug': 'base-oil', 'name': 'Re-Refined Base Oil (RRBO)'},
     {'slug': 'lubricants', 'name': 'Lubricant Oil'},
     {'slug': 'grease', 'name': 'Grease'},
   ];
@@ -62,30 +62,38 @@ class CatalogueProductDataSource implements ProductDataSource {
   static final _products = <Map<String, dynamic>>[
     _category(
       slug: 'base-oil',
-      name: 'Re-Refined Base Oil',
+      name: 'Re-Refined Base Oil (RRBO)',
       image: 'assets/images/products/base-oil.webp',
       description:
-          'High-quality base oil produced by re-refining used oil, for '
-          'blending lubricants and industrial applications.',
-      applications: ['Lubricant blending', 'Industrial oils', 'Process oils'],
+          'Sustainable, high-purity base stocks in L, M, and H grades meeting '
+          'strict specification standards for B2B formulators.',
+      applications: [
+        'Lubricant blenders',
+        'Grease manufacturers',
+        'Specialty fluids',
+      ],
     ),
     _category(
       slug: 'lubricants',
       name: 'Lubricant Oil',
       image: 'assets/images/products/lubricant-oil.webp',
       description:
-          'Lubricant oil made from re-refined base oil for reliable '
-          'performance and longer equipment life.',
-      applications: ['Automotive', 'Industrial machinery', 'Hydraulics'],
+          'Dependable automotive, industrial, and specialty lubricants '
+          'engineered to maximize machinery lifespan and efficiency.',
+      applications: [
+        'Automotive',
+        'Manufacturing plants',
+        'Industrial equipment',
+      ],
     ),
     _category(
       slug: 'grease',
       name: 'Grease',
       image: 'assets/images/products/grease.webp',
       description:
-          'Industrial grease for dependable lubrication of bearings, gears '
-          'and heavy machinery.',
-      applications: ['Bearings', 'Gears', 'Heavy machinery'],
+          'High-consistency lubricating greases formulated to prevent friction, '
+          'corrosion, and wear in demanding mechanical systems.',
+      applications: ['Bearings', 'Gears', 'Heavy-duty industrial machinery'],
     ),
   ];
 }

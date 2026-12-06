@@ -13,7 +13,7 @@ import '../../domain/enquiry_request.dart';
 import '../../domain/enquiry_validators.dart';
 import '../enquiry_form_controller.dart';
 
-/// The single "Enquiry / Get a Quote" form, used inline (Contact page,
+/// The single "Enquiry Now" form, used inline (Contact page,
 /// homepage) and in the dialog opened next to the WhatsApp button.
 ///
 /// A request-type selector switches between a General Enquiry (common
@@ -39,7 +39,7 @@ class UnifiedEnquiryForm extends ConsumerStatefulWidget {
   /// When shown in a dialog: closes it (shown as "Close" after submitting).
   final VoidCallback? onClose;
 
-  static const heading = 'Enquiry / Get a Quote';
+  static const heading = 'Enquiry Now';
   static const supportingText =
       'Tell us about your requirements. Our team will get back to you '
       'shortly.';

@@ -3,10 +3,9 @@ import 'package:flutter/material.dart';
 import '../../../../app/router/app_routes.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/site_images.dart';
-import '../../../../core/responsive/responsive.dart';
 import '../../../../core/widgets/cta_band.dart';
-import '../../../../core/widgets/feature_card.dart';
 import '../../../../core/widgets/key_figures.dart';
+import '../../../../core/widgets/numbered_feature_cards.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_heading.dart';
 import '../../../../core/widgets/site_image_view.dart';
@@ -73,23 +72,21 @@ class ManufacturingPage extends StatelessWidget {
             ],
           ),
         ),
-        SiteSection(
+        const SiteSection(
           semanticLabel: 'Machinery',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionHeading(
+              SectionHeading(
                 eyebrow: 'Equipment',
                 title: ManufacturingContent.machineryTitle,
                 intro: ManufacturingContent.machineryIntro,
               ),
-              const SizedBox(height: AppSpacing.xl),
-              ResponsiveGrid(
-                columns: GridPresets.features,
-                children: [
-                  for (final m in ManufacturingContent.machineryGroups)
-                    FeatureCard(icon: m.icon, title: m.title, body: m.body),
-                ],
+              SizedBox(height: AppSpacing.xl),
+              NumberedFeatureCards(
+                items: ManufacturingContent.machineryGroups,
+                label: 'EQUIPMENT',
+                keyPrefix: 'machinery-card',
               ),
             ],
           ),

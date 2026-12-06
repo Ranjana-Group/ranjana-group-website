@@ -67,7 +67,11 @@ void main() {
         await _open(tester, '/products');
         expect(find.text('Showing 3 results'), findsOneWidget);
         expect(_cardCount(tester), 3);
-        for (final name in ['Re-Refined Base Oil', 'Lubricant Oil', 'Grease']) {
+        for (final name in [
+          'Re-Refined Base Oil (RRBO)',
+          'Lubricant Oil',
+          'Grease',
+        ]) {
           expect(find.text(name), findsOneWidget);
         }
         expect(find.text(ProductCard.pendingTag), findsNothing);
@@ -123,18 +127,18 @@ void main() {
         await tester.pumpAndSettle();
 
         final field = find.byKey(const Key('product-search'));
-        await tester.enterText(field, 'grease');
+        await tester.enterText(field, 'bearings');
         await tester.pump();
         expect(find.text('Showing 1 result'), findsOneWidget);
         expect(currentUri(t.router).queryParameters['q'], isNull);
 
         await tester.pump(const Duration(milliseconds: 500));
         await tester.pumpAndSettle();
-        expect(currentUri(t.router).queryParameters['q'], 'grease');
+        expect(currentUri(t.router).queryParameters['q'], 'bearings');
         final editable = tester.widget<EditableText>(
           find.descendant(of: field, matching: find.byType(EditableText)),
         );
-        expect(editable.controller.text, 'grease');
+        expect(editable.controller.text, 'bearings');
         expect(editable.focusNode.hasFocus, isTrue);
       });
 
@@ -258,7 +262,7 @@ void main() {
       await _open(tester, '/products/base-oil', size: _desktop);
       expect(
         _seo(tester).meta.documentTitle,
-        'Re-Refined Base Oil | Ranjana Group of Industries Private Limited',
+        'Re-Refined Base Oil (RRBO) | Ranjana Group of Industries Private Limited',
       );
       expect(_seo(tester).meta.noIndex, isFalse);
       // Details are supplied: no "grades pending" placeholder.
@@ -270,7 +274,7 @@ void main() {
         'Packaging options',
         'TDS & SDS documents',
         'Related products',
-        'Interested in Re-Refined Base Oil?',
+        'Interested in Re-Refined Base Oil (RRBO)?',
       ]) {
         await scrollPageTo(tester, find.text(heading));
         expect(find.text(heading), findsOneWidget, reason: heading);

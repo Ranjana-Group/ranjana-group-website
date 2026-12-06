@@ -9,6 +9,7 @@ import '../../../../core/responsive/responsive.dart';
 import '../../../../core/utils/link_launcher.dart';
 import '../../../../core/widgets/cta_band.dart';
 import '../../../../core/widgets/feature_card.dart';
+import '../../../../core/widgets/numbered_feature_cards.dart';
 import '../../../../core/widgets/page_header.dart';
 import '../../../../core/widgets/section_heading.dart';
 import '../../../../core/widgets/site_image_view.dart';
@@ -51,24 +52,21 @@ class QualityPage extends StatelessWidget {
             ),
           ),
         ),
-        SiteSection(
+        const SiteSection(
           tone: SectionTone.grey,
           semanticLabel: 'Laboratory testing',
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              const SectionHeading(
+              SectionHeading(
                 eyebrow: 'Laboratory',
                 title: QualityContent.labTitle,
                 intro: QualityContent.labIntro,
               ),
-              const SizedBox(height: AppSpacing.xl),
-              ResponsiveGrid(
-                columns: GridPresets.features,
-                children: [
-                  for (final s in QualityContent.labStages)
-                    FeatureCard(icon: s.icon, title: s.title, body: s.body),
-                ],
+              SizedBox(height: AppSpacing.xl),
+              NumberedFeatureCards(
+                items: QualityContent.labStages,
+                keyPrefix: 'lab-card',
               ),
             ],
           ),

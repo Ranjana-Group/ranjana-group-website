@@ -19,17 +19,23 @@ class PartnerPage extends StatelessWidget {
     (
       icon: Icons.storefront_outlined,
       title: 'Distributors & Dealers',
-      body: 'Supply our base oils, lubricants and grease in your region.',
+      body:
+          'Expand your regional portfolio with our Re-Refined Base Oils '
+          '(RRBO), industrial and automotive lubricants, and greases.',
     ),
     (
       icon: Icons.local_shipping_outlined,
       title: 'Used Oil Suppliers',
-      body: 'Send used oil for responsible collection and re-refining.',
+      body:
+          'Partner with us for compliant, environmentally responsible used '
+          'oil collection and certified re-refining.',
     ),
     (
       icon: Icons.factory_outlined,
       title: 'OEM & Bulk Buyers',
-      body: 'Long-term supply arrangements for industrial requirements.',
+      body:
+          'Secure consistent, high-volume supply contracts tailored to your '
+          'industrial, automotive, and specialty fluid specifications.',
     ),
   ];
 
@@ -40,10 +46,12 @@ class PartnerPage extends StatelessWidget {
         const PageHeader(
           image: SiteImages.storageTanks,
           eyebrow: 'Partnerships',
-          title: 'Partner with a Trusted Re-Refiner',
+          title: 'Partner With Us',
           intro:
-              'Connect with us for reliable pan-India supply of Re-Refined Base '
-              'Oils (RRBO), industrial and automotive lubricants, and greases.',
+              'Build a reliable, sustainable supply chain with Ranjana Group of '
+              'Industries Private Limited. We collaborate with partners who '
+              'share our commitment to quality, circularity, and industrial '
+              'excellence.',
         ),
         SiteSection(
           semanticLabel: 'Partnership models',

@@ -68,7 +68,7 @@ void main() {
       );
       expect(
         page('/products/base-oil').documentTitle,
-        'Re-Refined Base Oil | Ranjana Group of Industries Private Limited',
+        'Re-Refined Base Oil (RRBO) | Ranjana Group of Industries Private Limited',
       );
     });
   });

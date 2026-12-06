@@ -6,7 +6,7 @@ import '../../../../core/responsive/responsive.dart';
 import '../../domain/enquiry_request.dart';
 import 'unified_enquiry_form.dart';
 
-/// Opens the unified "Enquiry / Get a Quote" form in a dialog (full screen
+/// Opens the unified "Enquiry Now" form in a dialog (full screen
 /// on phones). Closes with the close button, Escape, or a tap outside.
 ///
 /// [type] and [productSlug] preselect the request type and product (e.g. a

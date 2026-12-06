@@ -154,7 +154,7 @@ void main() {
       tester,
     ) async {
       final h = await _pumpHome(tester, _desktop);
-      final card = find.text('Re-Refined Base Oil');
+      final card = find.text('Re-Refined Base Oil (RRBO)');
       await scrollPageTo(tester, card);
       await tester.tap(card);
       await tester.pumpAndSettle();
@@ -185,7 +185,7 @@ void main() {
     ) async {
       await _pumpHome(tester, _desktop);
       await scrollPageTo(tester, find.byKey(const Key('home-enquiry-section')));
-      expect(find.text('Enquiry / Get a Quote'), findsWidgets);
+      expect(find.text('Enquiry Now'), findsWidgets);
       expect(find.byKey(const Key('enquiry-quantity')), findsOneWidget);
     });
   });

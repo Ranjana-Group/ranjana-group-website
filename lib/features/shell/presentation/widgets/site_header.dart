@@ -351,7 +351,7 @@ class _QuoteButton extends StatelessWidget {
     return FilledButton(
       onPressed: () => showEnquiryDialog(context, type: RequestType.quote),
       style: AppButtons.compact,
-      child: const Text('Get a Quote'),
+      child: const Text('Enquiry Now'),
     );
   }
 }

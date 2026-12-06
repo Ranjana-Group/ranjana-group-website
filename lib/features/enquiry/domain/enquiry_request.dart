@@ -1,4 +1,4 @@
-/// Unified "Enquiry / Get a Quote" request.
+/// Unified "Enquiry Now" request.
 library;
 
 /// What the visitor wants.
