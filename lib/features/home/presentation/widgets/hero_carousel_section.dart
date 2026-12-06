@@ -7,8 +7,8 @@ import '../../../shell/presentation/widgets/site_shell.dart';
 import '../content/hero_slides.dart';
 
 /// Homepage hero: full-screen cinematic carousel fed by [HeroSlides].
-/// Runs underneath the floating header, so its content is inset by the
-/// header's measured height.
+/// Sits below the solid header and is sized to fit the screen under it
+/// (or, if a page lets it run underneath the header, is inset instead).
 class HeroCarouselSection extends ConsumerWidget {
   const HeroCarouselSection({super.key});
 
@@ -17,11 +17,12 @@ class HeroCarouselSection extends ConsumerWidget {
     final header = HeaderScope.maybeOf(context);
     final ambient = ref.watch(ambientMotionProvider);
 
-    Widget carousel(double inset) => HeroCarousel(
+    Widget carousel(double inset, {double above = 0}) => HeroCarousel(
       key: const Key('hero-carousel'),
       slides: HeroSlides.slides,
       semanticLabel: 'Ranjana Group of Industries Private Limited highlights',
       topInset: inset,
+      headerAbove: above,
       ambientMotion: ambient,
       // Banner images only: no counter, progress bars or arrows...
       showControls: false,
@@ -29,10 +30,12 @@ class HeroCarouselSection extends ConsumerWidget {
       showPlayPause: true,
     );
 
-    if (header == null || !header.extendBehindHeader) return carousel(0);
+    if (header == null) return carousel(0);
     return ValueListenableBuilder<double>(
       valueListenable: header.height,
-      builder: (_, h, _) => carousel(h),
+      builder: (_, h, _) => header.extendBehindHeader
+          ? carousel(h)
+          : carousel(0, above: h),
     );
   }
 }

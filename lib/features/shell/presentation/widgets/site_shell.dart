@@ -18,11 +18,11 @@ export '../../../../core/widgets/header_scope.dart';
 /// and the page starts below it.
 bool hasCinematicTop(String location) => _cinematicTops.contains(location);
 
-/// Home (hero) and every page that opens with a [PageHeader] banner.
+/// Every page that opens with a [PageHeader] banner. Home is not listed:
+/// it has a solid navy header with the banner carousel below it.
 /// Product details, news articles and the 404 page open with content and
 /// keep the glass header with a spacer.
 final _cinematicTops = {
-  AppRoutes.home.path,
   AppRoutes.about.path,
   AppRoutes.products.path,
   AppRoutes.manufacturing.path,

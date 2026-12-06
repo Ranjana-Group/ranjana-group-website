@@ -160,11 +160,16 @@ class HeroCarousel extends StatefulWidget {
     this.transition = AppMotion.hero,
     this.semanticLabel = 'Highlights',
     this.topInset = 0,
+    this.headerAbove = 0,
     this.ambientMotion = false,
   });
 
   /// Space reserved at the top for a header floating over the hero.
   final double topInset;
+
+  /// Height of a solid header placed above the hero (not over it): the
+  /// banner is sized to fit the screen below it.
+  final double headerAbove;
 
   /// Continuous motion: slow photo zoom and the filling progress bar
   /// (never with reduced motion).
@@ -434,12 +439,16 @@ class HeroCarouselState extends State<HeroCarousel>
         : 9 / 16;
     // Banner-image carousel: exactly the artwork's shape below the header
     // on every screen. Otherwise laptop and up get a 16:9 picture area.
-    final minH = allImageOnly
+    final minH = allImageOnly && widget.headerAbove > 0
+        // Below a solid header: the whole banner, full width, never
+        // cropped (the page scrolls if it is taller than the screen).
+        ? screenW * artRatio
+        : allImageOnly
         // Full width; fits the viewport below the header with at most a
         // small crop (see bannerHeight).
         ? HeroCarousel.bannerHeight(
             screenWidth: screenW,
-            screenHeight: screenH,
+            screenHeight: screenH - widget.headerAbove,
             topInset: widget.topInset,
             artRatio: artRatio,
           )

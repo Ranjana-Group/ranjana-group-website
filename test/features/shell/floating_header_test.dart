@@ -28,7 +28,7 @@ bool _isGlass(WidgetTester t) => find
 
 void main() {
   test('cinematic-top rule', () {
-    expect(hasCinematicTop('/'), isTrue);
+    expect(hasCinematicTop('/'), isFalse);
     for (final p in ['/about', '/products', '/contact', '/terms']) {
       expect(hasCinematicTop(p), isTrue, reason: p);
     }
@@ -40,19 +40,17 @@ void main() {
   for (final size in [const Size(1280, 900), const Size(375, 812)]) {
     final w = size.width.toInt();
 
-    testWidgets('home: header floats transparent over the hero, then turns '
-        'to glass when scrolled ($w px)', (tester) async {
+    testWidgets('home: solid header, hero starts right below it ($w px)', (
+      tester,
+    ) async {
       await _pump(tester, '/', size);
-      expect(_header(tester).transparent, isTrue);
-      expect(_isGlass(tester), isFalse);
-      // Hero starts at the very top, under the header.
-      expect(tester.getTopLeft(find.byKey(const Key('hero-carousel'))).dy, 0);
-      expect(find.byKey(const Key('header-spacer')), findsNothing);
-
-      pageScrollPosition(tester).jumpTo(200);
-      await tester.pumpAndSettle();
       expect(_header(tester).transparent, isFalse);
       expect(_isGlass(tester), isTrue);
+      final header = tester.getRect(find.byType(SiteHeader));
+      expect(
+        tester.getTopLeft(find.byKey(const Key('hero-carousel'))).dy,
+        header.bottom,
+      );
     });
 
     testWidgets('inner page: glass header and a spacer of its height ($w px)', (
