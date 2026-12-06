@@ -210,6 +210,31 @@ abstract final class SiteImages {
     isSample: false,
   );
 
+  /// Laboratory photos for the Production infrastructure carousel
+  /// (Manufacturing page).
+  static const productionInfrastructureGallery = <SiteImage>[
+    SiteImage(
+      'assets/images/about/infra-lab-1-dec26.webp',
+      alt: 'Laboratory bench with oil samples and testing glassware',
+      isSample: false,
+    ),
+    SiteImage(
+      'assets/images/about/infra-lab-2-dec26.webp',
+      alt: 'Chemists at work in the in-house testing laboratory',
+      isSample: false,
+    ),
+    SiteImage(
+      'assets/images/about/infra-lab-3-dec26.webp',
+      alt: 'Laboratory benches lined with oil testing instruments',
+      isSample: false,
+    ),
+    SiteImage(
+      'assets/images/about/infra-lab-4-dec26.webp',
+      alt: 'Technician running oil tests in the laboratory',
+      isSample: false,
+    ),
+  ];
+
   /// Ranjana Group of Industries Private Limited laboratory (Industries page, product applications).
   static const productApplicationsLab = SiteImage(
     'assets/images/about/product-applications-lab.webp',

@@ -7,6 +7,7 @@ import '../../../../core/constants/company_info.dart';
 import '../../../../core/constants/site_images.dart';
 import '../../../../core/widgets/copy_button.dart';
 import '../../../../core/widgets/cta_band.dart';
+import '../../../../core/widgets/image_carousel.dart';
 import '../../../../core/widgets/key_figures.dart';
 import '../../../../core/widgets/numbered_feature_cards.dart';
 import '../../../../core/widgets/page_header.dart';
@@ -103,11 +104,11 @@ class ManufacturingPage extends StatelessWidget {
             startFlex: 5,
             endFlex: 6,
             endFirstWhenStacked: true,
-            start: SiteImageView(
+            start: ImageCarousel(
+              key: Key('infrastructure-carousel'),
               semanticLabel:
                   'Ranjana Group of Industries Private Limited production facilities',
-              image: SiteImages.productionInfrastructure,
-              icon: Icons.precision_manufacturing_outlined,
+              images: SiteImages.productionInfrastructureGallery,
             ),
             end: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
