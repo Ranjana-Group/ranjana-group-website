@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../navigation/history_scroll.dart';
 import 'menu_home_end_keys.dart';
 
 /// Browser-style keyboard scrolling for the site's pages.
@@ -174,10 +175,49 @@ class PageScrollController extends StatefulWidget {
 class _PageScrollControllerState extends State<PageScrollController> {
   final _controller = ScrollController();
 
+  /// URL of this page (null outside a router, e.g. in widget tests).
+  String? _location;
+
   @override
   void initState() {
     super.initState();
     PageKeyboardScroll.register(_controller);
+    _controller.addListener(_remember);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    if (_location != null) return;
+    final location = Router.maybeOf(
+      context,
+    )?.routeInformationProvider?.value.uri.toString();
+    if (location == null) return;
+    _location = location;
+    // Back / Forward: return to where the user was on this page.
+    final restore = HistoryScroll.takeRestoreOffset(location);
+    if (restore != null && restore > 0) _restore(restore, attempts: 8);
+  }
+
+  void _remember() {
+    final location = _location;
+    if (location != null && _controller.hasClients) {
+      HistoryScroll.save(location, _controller.offset);
+    }
+  }
+
+  /// Jumps to [offset] once laid out. The page list is built lazily, so
+  /// its full height may only be known after a few frames: retry until
+  /// the offset is reachable (or give up after [attempts]).
+  void _restore(double offset, {required int attempts}) {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (!mounted || !_controller.hasClients) return;
+      final position = _controller.position;
+      position.jumpTo(offset.clamp(0, position.maxScrollExtent));
+      if (position.pixels < offset - 1 && attempts > 1) {
+        _restore(offset, attempts: attempts - 1);
+      }
+    });
   }
 
   @override
