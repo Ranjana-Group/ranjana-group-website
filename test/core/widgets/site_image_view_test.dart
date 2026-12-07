@@ -44,13 +44,13 @@ void main() {
   });
 
   group('SiteImageView', () {
-    testWidgets('sample photo shows the SAMPLE IMAGE tag', (tester) async {
+    testWidgets('sample photo shows the photo, no visible tag', (tester) async {
       await tester.pumpWidget(
         _host(
           const SiteImageView(semanticLabel: 'x', image: SiteImages.laboratory),
         ),
       );
-      expect(find.text(SiteImageView.sampleTag), findsOneWidget);
+      expect(find.text('SAMPLE IMAGE'), findsNothing);
       expect(find.byType(Image), findsOneWidget);
     });
 
@@ -67,7 +67,7 @@ void main() {
           ),
         ),
       );
-      expect(find.text(SiteImageView.sampleTag), findsNothing);
+      expect(find.text('SAMPLE IMAGE'), findsNothing);
     });
 
     testWidgets('no image falls back to the branded placeholder', (

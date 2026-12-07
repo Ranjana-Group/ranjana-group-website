@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_colors.dart';
-import '../../app/theme/app_spacing.dart';
 import '../constants/site_images.dart';
 import 'hover_zoom.dart';
 import 'image_placeholder.dart';
@@ -9,7 +8,7 @@ import 'image_placeholder.dart';
 /// Displays a [SiteImage] at a fixed aspect ratio (or filling its parent)
 /// with alt text.
 ///
-/// * Sample (stock) photos carry a visible "SAMPLE IMAGE" tag.
+/// * Sample (stock) photos are announced as such to screen readers.
 /// * With no image, or if loading fails, the branded [ImagePlaceholder]
 ///   is shown instead, so layouts never break.
 class SiteImageView extends StatelessWidget {
@@ -19,7 +18,6 @@ class SiteImageView extends StatelessWidget {
     this.image,
     this.icon = Icons.factory_outlined,
     this.aspectRatio = 4 / 3,
-    this.sampleTagAlignment = Alignment.bottomLeft,
     this.imageAlignment = Alignment.center,
     this.fit = BoxFit.cover,
   });
@@ -36,7 +34,6 @@ class SiteImageView extends StatelessWidget {
     required this.semanticLabel,
     this.image,
     this.icon = Icons.factory_outlined,
-    this.sampleTagAlignment = Alignment.topRight,
     this.imageAlignment = Alignment.center,
     this.fit = BoxFit.cover,
   }) : aspectRatio = null;
@@ -51,11 +48,6 @@ class SiteImageView extends StatelessWidget {
 
   /// Null = fill the parent's constraints.
   final double? aspectRatio;
-
-  /// Where the SAMPLE IMAGE tag sits (keep clear of overlaid controls).
-  final AlignmentGeometry sampleTagAlignment;
-
-  static const sampleTag = 'SAMPLE IMAGE';
 
   @override
   Widget build(BuildContext context) {
@@ -94,8 +86,7 @@ class SiteImageView extends StatelessWidget {
                   final src = img.assetFor(
                     c.maxWidth * MediaQuery.devicePixelRatioOf(context),
                   );
-                  // Only the photo zooms (HoverZoom.imageOnly); the tag
-                  // below stays fixed.
+                  // Only the photo zooms (HoverZoom.imageOnly).
                   return HoverZoomScope.apply(
                     context,
                     isNetwork
@@ -135,27 +126,4 @@ class _Sized extends StatelessWidget {
   Widget build(BuildContext context) => aspectRatio == null
       ? SizedBox.expand(child: child)
       : AspectRatio(aspectRatio: aspectRatio!, child: child);
-}
-
-class _SampleTag extends StatelessWidget {
-  const _SampleTag();
-
-  @override
-  Widget build(BuildContext context) {
-    return Container(
-      padding: const EdgeInsets.symmetric(
-        horizontal: AppSpacing.xs,
-        vertical: AppSpacing.xxs,
-      ),
-      color: AppColors.primary.withValues(alpha: 0.85),
-      child: Text(
-        SiteImageView.sampleTag,
-        style: Theme.of(context).textTheme.labelSmall?.copyWith(
-          color: AppColors.white,
-          fontSize: 11,
-          letterSpacing: 1.2,
-        ),
-      ),
-    );
-  }
 }

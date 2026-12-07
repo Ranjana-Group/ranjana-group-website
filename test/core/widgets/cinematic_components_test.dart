@@ -99,9 +99,7 @@ void main() {
       expect(scale(tester), AppMotion.hoverZoomScale);
     });
 
-    testWidgets('imageOnly: the photo zooms, the SAMPLE tag stays fixed', (
-      tester,
-    ) async {
+    testWidgets('imageOnly: the photo zooms', (tester) async {
       Future<void> pump(bool active) => tester.pumpWidget(
         _host(
           SizedBox(
@@ -118,7 +116,6 @@ void main() {
         ),
       );
       await pump(false);
-      final tagBefore = tester.getRect(find.text(SiteImageView.sampleTag));
       await pump(true);
       await tester.pumpAndSettle();
       final photoScale = tester
@@ -130,7 +127,6 @@ void main() {
           )
           .scale;
       expect(photoScale, AppMotion.hoverZoomScale);
-      expect(tester.getRect(find.text(SiteImageView.sampleTag)), tagBefore);
     });
 
     testWidgets('no zoom with reduced motion', (tester) async {

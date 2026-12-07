@@ -22,27 +22,6 @@ abstract final class AppTheme {
     context,
   ).textTheme.bodyMedium?.copyWith(color: AppColors.textPrimary);
 
-  /// Wraps a [DropdownMenu] so its trailing arrow button fits inside a
-  /// standard [AppSpacing.inputHeight] field (the whole field is the tap
-  /// target, so the arrow does not need its own 48 px touch area).
-  static Widget compactDropdown(BuildContext context, Widget child) {
-    final theme = Theme.of(context);
-    return Theme(
-      data: theme.copyWith(
-        iconButtonTheme: IconButtonThemeData(
-          style: IconButton.styleFrom(
-            minimumSize: const Size(32, 32),
-            iconSize: 20,
-            padding: EdgeInsets.zero,
-            tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-            shape: _shape,
-          ),
-        ),
-      ),
-      child: child,
-    );
-  }
-
   static ThemeData forBreakpoint(Breakpoint bp) =>
       _cache.putIfAbsent(bp, () => _build(bp));
 

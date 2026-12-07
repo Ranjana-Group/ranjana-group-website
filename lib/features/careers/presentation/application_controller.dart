@@ -98,11 +98,6 @@ class ApplicationController extends Notifier<ApplicationState> {
     }
   }
 
-  /// Back to the editable form (entered values are kept by the form).
-  void dismissError() {
-    if (state is ApplicationFailed) state = const ApplicationIdle();
-  }
-
   void reset() => state = const ApplicationIdle();
 }
 

@@ -124,7 +124,6 @@ class PageHeader extends StatelessWidget {
                       child: SiteImageView.fill(
                         image: img,
                         semanticLabel: img.alt,
-                        sampleTagAlignment: Alignment.bottomRight,
                       ),
                     ),
             ),

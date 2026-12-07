@@ -674,7 +674,6 @@ class _Background extends StatelessWidget {
       semanticLabel: shown.alt,
       image: shown,
       // Just below a floating header, clear of the controls.
-      sampleTagAlignment: _tagAt,
       imageAlignment: slide.imageFocus,
     );
     if (fullWidth) {
