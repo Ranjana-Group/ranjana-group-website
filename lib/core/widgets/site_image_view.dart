@@ -117,8 +117,6 @@ class SiteImageView extends StatelessWidget {
                 },
               ),
             ),
-            if (img.isSample)
-              Align(alignment: sampleTagAlignment, child: const _SampleTag()),
           ],
         ),
       ),
