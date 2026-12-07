@@ -1,4 +1,3 @@
-
 {
   "hosting": {
     "public": "deploy",
@@ -54,20 +53,11 @@
         ]
       },
       {
-        "source": "/assets/**/*.@(png|jpg|jpeg|webp|ttf|otf)",
+        "source": "/@(index.html|flutter_bootstrap.js|flutter_service_worker.js|flutter.js|main.dart.js|main.dart.mjs|main.dart.wasm|version.json|manifest.json)",
         "headers": [
           {
             "key": "Cache-Control",
-            "value": "public, max-age=2592000"
-          }
-        ]
-      },
-      {
-        "source": "/icons/**",
-        "headers": [
-          {
-            "key": "Cache-Control",
-            "value": "public, max-age=86400"
+            "value": "no-cache"
           }
         ]
       }

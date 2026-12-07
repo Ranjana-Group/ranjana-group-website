@@ -15,6 +15,10 @@ concurrency:
   group: firebase-deployment-${{ github.ref }}
   cancel-in-progress: false
 
+env:
+  # Production origin: canonical URLs, sitemap and robots.txt.
+  SITE_URL: https://ranjanaindustries.com
+
 jobs:
   build-and-deploy:
     runs-on: ubuntu-latest
@@ -27,13 +31,48 @@ jobs:
         uses: subosito/flutter-action@v2
         with:
           channel: stable
+          # Same Flutter as local development and tests (a floating
+          # "stable" can ship an untested engine).
+          flutter-version: 3.41.5
           cache: true
 
       - name: Install dependencies
         run: flutter pub get
 
+      # No code generation step: the project has no build_runner / codegen.
+
+      - name: Analyze
+        run: flutter analyze
+
+      - name: Test
+        run: flutter test
+
+      # Same flags as hosting/firebase/build.ps1, except --wasm: production
+      # stays on the JavaScript build until the WebAssembly build has been
+      # validated in browsers (hosting/firebase/build.ps1 builds it locally).
+      # --no-web-resources-cdn: engine served from this site (no gstatic);
+      # --csp: no eval, matches the Content-Security-Policy header.
       - name: Build Flutter Web
-        run: flutter build web --release
+        run: >-
+          flutter build web --release --no-web-resources-cdn --csp
+          --dart-define=SITE_URL=${{ env.SITE_URL }}
+
+      # Crawlable HTML per route, robots.txt and sitemap.xml (written into
+      # the build output, so it runs after the build).
+      - name: Generate SEO files
+        run: dart run tool/seo/generate_static_pages.dart build/web --site-url=${{ env.SITE_URL }}
+
+      # Fail the deployment if the SEO files are missing or malformed.
+      - name: Verify SEO files
+        run: |
+          set -e
+          test -s build/web/robots.txt
+          test -s build/web/sitemap.xml
+          grep -q "<urlset" build/web/sitemap.xml
+          grep -q "<loc>${{ env.SITE_URL }}/</loc>" build/web/sitemap.xml
+          grep -q "Sitemap: ${{ env.SITE_URL }}/sitemap.xml" build/web/robots.txt
+          python3 -c 'import xml.dom.minidom; xml.dom.minidom.parse("build/web/sitemap.xml")'
+          echo "robots.txt and sitemap.xml OK"
 
       - name: Authenticate to Google Cloud
         uses: google-github-actions/auth@v2
