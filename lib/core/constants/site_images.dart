@@ -113,7 +113,7 @@ abstract final class SiteImages {
 
   // ---- Who We Are: real Ranjana Group of Industries Private Limited site photos -------------------------
   static const whoWeAre1 = SiteImage(
-    'assets/images/about/who-we-are-1-dec26.webp',
+    'assets/images/about/who-we-are-1-dec26b.webp',
     alt:
         'Ranjana Group of Industries Private Limited plant yard with storage tanks and production sheds',
     isSample: false,
@@ -197,9 +197,9 @@ abstract final class SiteImages {
   /// Ranjana Group of Industries Private Limited tank farm and plant buildings (Manufacturing page,
   /// Storage).
   static const refineryTankFarm = SiteImage(
-    'assets/images/about/refinery-tank-farm.webp',
+    'assets/images/about/storage-facilities-dec26.webp',
     alt:
-        'Storage tanks and plant buildings at the Ranjana Group of Industries Private Limited refinery',
+        'Storage tank farm with tall vertical tanks at the Ranjana Group of Industries Private Limited plant',
     isSample: false,
   );
 
@@ -229,7 +229,7 @@ abstract final class SiteImages {
       isSample: false,
     ),
     SiteImage(
-      'assets/images/about/infra-storage-dec26.webp',
+      'assets/images/about/infra-storage-dec26b.webp',
       alt: 'Storage tank farm at the Butibori plant',
       isSample: false,
     ),
@@ -239,7 +239,7 @@ abstract final class SiteImages {
       isSample: false,
     ),
     SiteImage(
-      'assets/images/about/infra-dispatch-dec26.webp',
+      'assets/images/about/infra-dispatch-dec26b.webp',
       alt: 'Truck at the dispatch bay beside the storage tanks',
       isSample: false,
     ),

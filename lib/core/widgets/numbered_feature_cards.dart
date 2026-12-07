@@ -5,7 +5,7 @@ import '../../app/theme/app_spacing.dart';
 import '../responsive/responsive.dart';
 import 'feature_card.dart';
 
-/// Equal-size feature cards with an accent bar, icon tile, numbered label
+/// Equal-size feature cards with an icon tile, numbered label
 /// ("STAGE 01", "FOCUS 02" …), bold title and body.
 ///
 /// Laid out in rows of [columns] (by breakpoint); every card in a row has
@@ -91,7 +91,6 @@ class _Card extends StatelessWidget {
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Container(height: 4, color: AppColors.accent),
           Padding(
             padding: EdgeInsets.all(
               AppSpacing.cardPadding.resolve(context.breakpoint),

@@ -171,7 +171,7 @@ class _Contents extends StatelessWidget {
       decoration: const BoxDecoration(
         color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusMd)),
-        border: Border(left: BorderSide(color: AppColors.accent, width: 3)),
+        border: Border.fromBorderSide(BorderSide(color: AppColors.border)),
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ranjana_group/core/constants/company_info.dart';
+import 'package:ranjana_group/core/constants/site_images.dart';
 import 'package:ranjana_group/features/about/presentation/content/about_content.dart';
 import 'package:ranjana_group/features/manufacturing/presentation/content/manufacturing_content.dart';
 import 'package:ranjana_group/features/quality/domain/certification.dart';
@@ -132,6 +133,59 @@ void main() {
   });
 
   group('Manufacturing page', () {
+    group('infrastructure carousel and list stay in sync', () {
+      bool selected(WidgetTester tester, int i) => tester
+          .widget<Semantics>(
+            find
+                .ancestor(
+                  of: find.byKey(Key('facility-area-$i')),
+                  matching: find.byType(Semantics),
+                )
+                .first,
+          )
+          .properties
+          .selected!;
+
+      List<bool> states(WidgetTester tester) => [
+        for (var i = 0; i < 4; i++) selected(tester, i),
+      ];
+
+      testWidgets('next arrow highlights the matching area', (tester) async {
+        await _open(tester, '/manufacturing');
+        await scrollPageTo(
+          tester,
+          find.byKey(const Key('infrastructure-list')),
+        );
+        expect(states(tester), [true, false, false, false]);
+        await tester.tap(find.byTooltip('Next photo'));
+        await tester.pumpAndSettle();
+        expect(states(tester), [false, true, false, false]);
+        await tester.tap(find.byTooltip('Previous photo'));
+        await tester.pumpAndSettle();
+        await tester.tap(find.byTooltip('Previous photo'));
+        await tester.pumpAndSettle();
+        expect(states(tester), [false, false, false, true]);
+      });
+
+      testWidgets('tapping an area shows its photo', (tester) async {
+        await _open(tester, '/manufacturing');
+        await scrollPageTo(
+          tester,
+          find.byKey(const Key('infrastructure-list')),
+        );
+        await tester.tap(find.text('Laboratory'));
+        await tester.pumpAndSettle();
+        expect(states(tester), [false, false, true, false]);
+        final photo = find.descendant(
+          of: find.byKey(const Key('infrastructure-carousel')),
+          matching: find.bySemanticsLabel(
+            SiteImages.productionInfrastructureGallery[2].alt,
+          ),
+        );
+        expect(photo, findsOneWidget);
+      });
+    });
+
     testWidgets('renders all sections in order', (tester) async {
       await _open(tester, '/manufacturing');
       await _expectSectionsInOrder(tester, [

@@ -97,34 +97,7 @@ class ManufacturingPage extends StatelessWidget {
             ],
           ),
         ),
-        const SiteSection(
-          tone: SectionTone.navy,
-          semanticLabel: 'Production infrastructure',
-          child: SplitLayout(
-            startFlex: 5,
-            endFlex: 6,
-            endFirstWhenStacked: true,
-            start: ImageCarousel(
-              key: Key('infrastructure-carousel'),
-              semanticLabel:
-                  'Ranjana Group of Industries Private Limited production facilities',
-              images: SiteImages.productionInfrastructureGallery,
-              interval: Duration(minutes: 1),
-            ),
-            end: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                SectionHeading(
-                  eyebrow: 'Infrastructure',
-                  title: ManufacturingContent.infraTitle,
-                  intro: ManufacturingContent.infraIntro,
-                ),
-                SizedBox(height: AppSpacing.lg),
-                FacilityList(areas: ManufacturingContent.facilityAreas),
-              ],
-            ),
-          ),
-        ),
+        const _InfrastructureSection(),
         const SiteSection(
           semanticLabel: 'Storage facilities',
           child: Column(
@@ -210,6 +183,61 @@ class _PlantAddress extends StatelessWidget {
           ),
           CopyButton(text: address, label: 'address', color: AppColors.primary),
         ],
+      ),
+    );
+  }
+}
+
+/// Production infrastructure: photo carousel linked both ways to the list
+/// of facility areas (slide i <-> area i). Changing the photo in any way
+/// highlights its area; tapping an area shows its photo.
+class _InfrastructureSection extends StatefulWidget {
+  const _InfrastructureSection();
+
+  @override
+  State<_InfrastructureSection> createState() => _InfrastructureSectionState();
+}
+
+class _InfrastructureSectionState extends State<_InfrastructureSection> {
+  int _active = 0;
+
+  void _select(int i) => setState(() => _active = i);
+
+  @override
+  Widget build(BuildContext context) {
+    return SiteSection(
+      tone: SectionTone.navy,
+      semanticLabel: 'Production infrastructure',
+      child: SplitLayout(
+        startFlex: 5,
+        endFlex: 6,
+        endFirstWhenStacked: true,
+        start: ImageCarousel(
+          key: const Key('infrastructure-carousel'),
+          semanticLabel:
+              'Ranjana Group of Industries Private Limited production facilities',
+          images: SiteImages.productionInfrastructureGallery,
+          interval: const Duration(minutes: 1),
+          index: _active,
+          onIndexChanged: _select,
+        ),
+        end: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            const SectionHeading(
+              eyebrow: 'Infrastructure',
+              title: ManufacturingContent.infraTitle,
+              intro: ManufacturingContent.infraIntro,
+            ),
+            const SizedBox(height: AppSpacing.lg),
+            FacilityList(
+              key: const Key('infrastructure-list'),
+              areas: ManufacturingContent.facilityAreas,
+              activeIndex: _active,
+              onSelect: _select,
+            ),
+          ],
+        ),
       ),
     );
   }

@@ -18,12 +18,12 @@ import '../providers/product_providers.dart';
 import 'product_image.dart';
 
 /// Catalogue card used on the homepage, the Products page and in related
-/// products: accent bar, photo with category badge, name, description,
+/// products: photo with category badge, name, description,
 /// "Applications" checklist, "Request an Enquiry" and a details button.
 ///
 /// Consistent dimensions: name, description and applications reserve fixed
 /// line counts, so cards in a row match in height. Hover / keyboard focus
-/// lifts the card, deepens the shadow and lights the accent bar (instant
+/// lifts the card and deepens the shadow (instant
 /// when reduced motion is requested).
 class ProductCard extends ConsumerStatefulWidget {
   const ProductCard({super.key, required this.product});
@@ -107,12 +107,6 @@ class _ProductCardState extends ConsumerState<ProductCard> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.stretch,
             children: [
-              // Accent bar that lights up on hover / focus.
-              AnimatedContainer(
-                duration: duration,
-                height: 3,
-                color: _raised ? AppColors.accent : AppColors.primary,
-              ),
               InkWell(
                 onTap: () => context.go(detailsPath),
                 child: Column(
