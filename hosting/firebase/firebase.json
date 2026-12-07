@@ -1,6 +1,6 @@
 {
   "hosting": {
-    "public": "public",
+    "public": "deploy",
     "ignore": ["**/.*", "**/*.map", "**/*.symbols"],
     "cleanUrls": true,
     "trailingSlash": false,
