@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
+import '../../../../core/widgets/arrow_key_group.dart';
 import '../../../../core/widgets/site_section.dart';
 import '../content/manufacturing_content.dart';
 
@@ -45,7 +45,9 @@ class FacilityList extends StatelessWidget {
           _row(context, i, tone, text, divider, linked),
       ],
     );
-    return onSelect == null ? list : _ListKeys(child: list);
+    return onSelect == null
+        ? list
+        : ArrowKeyGroup(axis: Axis.vertical, child: list);
   }
 
   Widget _row(
@@ -148,47 +150,6 @@ class FacilityList extends StatelessWidget {
       button: true,
       selected: active,
       child: _AreaButton(onActivate: () => select(i), child: row),
-    );
-  }
-}
-
-/// Keyboard support for the linked list: Up / Down move between areas,
-/// Home / End jump to the first / last (Tab and Shift+Tab also work).
-class _ListKeys extends StatelessWidget {
-  const _ListKeys({required this.child});
-
-  final Widget child;
-
-  @override
-  Widget build(BuildContext context) {
-    return FocusTraversalGroup(
-      child: Focus(
-        canRequestFocus: false,
-        skipTraversal: true,
-        onKeyEvent: (node, event) {
-          if (event is! KeyDownEvent && event is! KeyRepeatEvent) {
-            return KeyEventResult.ignored;
-          }
-          final items = node.traversalDescendants.toList();
-          if (items.isEmpty) return KeyEventResult.ignored;
-          final key = event.logicalKey;
-          final current = items.indexWhere((n) => n.hasPrimaryFocus);
-          int? target;
-          if (key == LogicalKeyboardKey.arrowDown) {
-            target = current < 0 ? 0 : (current + 1).clamp(0, items.length - 1);
-          } else if (key == LogicalKeyboardKey.arrowUp) {
-            target = current < 0 ? 0 : (current - 1).clamp(0, items.length - 1);
-          } else if (key == LogicalKeyboardKey.home) {
-            target = 0;
-          } else if (key == LogicalKeyboardKey.end) {
-            target = items.length - 1;
-          }
-          if (target == null) return KeyEventResult.ignored;
-          items[target].requestFocus();
-          return KeyEventResult.handled;
-        },
-        child: child,
-      ),
     );
   }
 }

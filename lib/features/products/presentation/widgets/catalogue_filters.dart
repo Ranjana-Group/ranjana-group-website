@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_theme.dart';
+import '../../../../core/widgets/arrow_key_group.dart';
 import '../../domain/entities/product.dart';
 
 /// Search box for the catalogue.
@@ -108,47 +109,51 @@ class CategoryFilter extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Product categories',
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.stretch,
-        children: [
-          Text('CATEGORIES', style: text.labelSmall),
-          const SizedBox(height: AppSpacing.sm),
-          for (final (slug, name) in _options)
-            Semantics(
-              selected: slug == selected,
-              button: true,
-              child: InkWell(
-                onTap: () => onSelected(slug),
-                child: Container(
-                  constraints: const BoxConstraints(minHeight: 44),
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: AppSpacing.md,
-                    vertical: AppSpacing.sm,
-                  ),
-                  alignment: Alignment.centerLeft,
-                  decoration: BoxDecoration(
-                    color: slug == selected
-                        ? AppColors.accent.withValues(alpha: 0.08)
-                        : null,
-                    borderRadius: const BorderRadius.all(
-                      Radius.circular(AppSpacing.radiusSm),
+      // Up / Down / Home / End move between categories (Tab too).
+      child: ArrowKeyGroup(
+        axis: Axis.vertical,
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          children: [
+            Text('CATEGORIES', style: text.labelSmall),
+            const SizedBox(height: AppSpacing.sm),
+            for (final (slug, name) in _options)
+              Semantics(
+                selected: slug == selected,
+                button: true,
+                child: InkWell(
+                  onTap: () => onSelected(slug),
+                  child: Container(
+                    constraints: const BoxConstraints(minHeight: 44),
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: AppSpacing.md,
+                      vertical: AppSpacing.sm,
                     ),
-                  ),
-                  child: Text(
-                    name,
-                    style: text.bodyMedium?.copyWith(
+                    alignment: Alignment.centerLeft,
+                    decoration: BoxDecoration(
                       color: slug == selected
-                          ? AppColors.accentText
-                          : AppColors.primary,
-                      fontWeight: slug == selected
-                          ? FontWeight.w600
-                          : FontWeight.w400,
+                          ? AppColors.accent.withValues(alpha: 0.08)
+                          : null,
+                      borderRadius: const BorderRadius.all(
+                        Radius.circular(AppSpacing.radiusSm),
+                      ),
+                    ),
+                    child: Text(
+                      name,
+                      style: text.bodyMedium?.copyWith(
+                        color: slug == selected
+                            ? AppColors.accentText
+                            : AppColors.primary,
+                        fontWeight: slug == selected
+                            ? FontWeight.w600
+                            : FontWeight.w400,
+                      ),
                     ),
                   ),
                 ),
               ),
-            ),
-        ],
+          ],
+        ),
       ),
     );
   }
@@ -157,17 +162,21 @@ class CategoryFilter extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Product categories',
-      child: Wrap(
-        spacing: AppSpacing.xs,
-        runSpacing: AppSpacing.xs,
-        children: [
-          for (final (slug, name) in _options)
-            ChoiceChip(
-              label: Text(name),
-              selected: slug == selected,
-              onSelected: (_) => onSelected(slug),
-            ),
-        ],
+      // Left / Right / Home / End move between the chips (Tab also works).
+      child: ArrowKeyGroup(
+        axis: Axis.horizontal,
+        child: Wrap(
+          spacing: AppSpacing.xs,
+          runSpacing: AppSpacing.xs,
+          children: [
+            for (final (slug, name) in _options)
+              ChoiceChip(
+                label: Text(name),
+                selected: slug == selected,
+                onSelected: (_) => onSelected(slug),
+              ),
+          ],
+        ),
       ),
     );
   }

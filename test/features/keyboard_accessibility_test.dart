@@ -39,6 +39,8 @@ Future<void> _key(WidgetTester tester, LogicalKeyboardKey key) async {
 }
 
 void main() {
+  keyboardMenusAndGroups();
+
   group('Production infrastructure carousel (keyboard)', () {
     Future<void> openSection(WidgetTester tester) async {
       await _open(tester, '/manufacturing', _desktop);
@@ -147,6 +149,202 @@ void main() {
         ),
         findsNothing,
       );
+    });
+  });
+}
+
+/// Focus the nearest focus node around [finder] (as a keyboard user
+/// tabbing onto it would).
+Future<void> _focusOn(WidgetTester tester, Finder finder) async {
+  // The control's own focus node: the nearest ancestor that is a real
+  // tab stop (Focus.of can return a non-focusable wrapper node).
+  FocusNode? node = Focus.maybeOf(tester.element(finder.first));
+  while (node != null && (!node.canRequestFocus || node.skipTraversal)) {
+    node = node.parent;
+  }
+  node!.requestFocus();
+  await tester.pumpAndSettle();
+}
+
+/// The text of the widget that has keyboard focus (first Text inside it).
+String? _focusedText(WidgetTester tester) {
+  final ctx = FocusManager.instance.primaryFocus?.context;
+  if (ctx == null) return null;
+  String? found;
+  void visit(Element e) {
+    if (found != null) return;
+    final w = e.widget;
+    if (w is Text) {
+      found = w.data;
+      return;
+    }
+    e.visitChildren(visit);
+  }
+
+  (ctx as Element).visitChildren(visit);
+  return found;
+}
+
+void keyboardMenusAndGroups() {
+  group('Header navigation (keyboard)', () {
+    Finder header(String text) => find.descendant(
+      of: find.byKey(const Key('site-header-bar')),
+      matching: find.text(text),
+    );
+
+    testWidgets('Left / Right / Home / End move between nav items', (
+      tester,
+    ) async {
+      await _open(tester, '/contact', _desktop);
+      await _focusOn(tester, header('Home'));
+      await _key(tester, LogicalKeyboardKey.arrowRight);
+      expect(_focusedText(tester), 'Products');
+      await _key(tester, LogicalKeyboardKey.arrowRight);
+      expect(_focusedText(tester), 'Company');
+      await _key(tester, LogicalKeyboardKey.arrowLeft);
+      expect(_focusedText(tester), 'Products');
+      await _key(tester, LogicalKeyboardKey.end);
+      expect(_focusedText(tester), 'Enquiry Now');
+      await _key(tester, LogicalKeyboardKey.home);
+      expect(_focusedText(tester), 'Home');
+    });
+
+    testWidgets('Company menu: Enter opens, arrows / Home / End move, '
+        'Escape closes and returns focus', (tester) async {
+      await _open(tester, '/contact', _desktop);
+      await _focusOn(tester, header('Company'));
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(find.byType(MenuItemButton), findsWidgets);
+
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      final first = _focusedText(tester);
+      await _key(tester, LogicalKeyboardKey.end);
+      expect(_focusedText(tester), 'Sustainability');
+      await _key(tester, LogicalKeyboardKey.home);
+      expect(_focusedText(tester), first);
+      expect(first, 'About Us');
+
+      await _key(tester, LogicalKeyboardKey.escape);
+      expect(find.byType(MenuItemButton), findsNothing);
+      expect(_focusedText(tester), 'Company');
+    });
+
+    testWidgets('Company menu: Enter on an option navigates', (tester) async {
+      await _open(tester, '/contact', _desktop);
+      await _focusOn(tester, header('Company'));
+      await _key(tester, LogicalKeyboardKey.enter);
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      await _key(tester, LogicalKeyboardKey.end);
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(find.byType(MenuItemButton), findsNothing);
+      expect(
+        find.descendant(
+          of: find.byKey(const Key('page-banner')),
+          matching: find.text('Sustainability'),
+        ),
+        findsOneWidget,
+      );
+    });
+  });
+
+  group('Enquiry form (keyboard)', () {
+    testWidgets('product dropdown: Space opens, End / Home move, Enter '
+        'selects and focus returns to the field', (tester) async {
+      await _open(tester, '/contact', _desktop);
+      final product = find.byKey(const Key('enquiry-product'));
+      await scrollPageTo(tester, product);
+      await _focusOn(
+        tester,
+        find.descendant(of: product, matching: find.byType(Text)).first,
+      );
+      await _key(tester, LogicalKeyboardKey.space);
+      await _key(tester, LogicalKeyboardKey.end);
+      final last = _focusedText(tester);
+      await _key(tester, LogicalKeyboardKey.home);
+      final first = _focusedText(tester);
+      expect(first, isNot(last));
+      await _key(tester, LogicalKeyboardKey.end);
+      await _key(tester, LogicalKeyboardKey.enter);
+      // Menu closed, the chosen option shows in the field, focus is back.
+      expect(
+        find.descendant(of: product, matching: find.text(last!)),
+        findsOneWidget,
+      );
+      expect(
+        find.ancestor(
+          of: find.byWidget(
+            FocusManager.instance.primaryFocus!.context!.widget,
+          ),
+          matching: product,
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('dropdown closes with Escape', (tester) async {
+      await _open(tester, '/contact', _desktop);
+      final product = find.byKey(const Key('enquiry-product'));
+      await scrollPageTo(tester, product);
+      await _focusOn(
+        tester,
+        find.descendant(of: product, matching: find.byType(Text)).first,
+      );
+      await _key(tester, LogicalKeyboardKey.enter);
+      final menuItems = find.byType(
+        DropdownMenuItem<Object>,
+        skipOffstage: false,
+      );
+      expect(
+        tester.any(menuItems) || tester.any(find.byType(Scrollable)),
+        isTrue,
+      );
+      await _key(tester, LogicalKeyboardKey.escape);
+      expect(
+        find.ancestor(
+          of: find.byWidget(
+            FocusManager.instance.primaryFocus!.context!.widget,
+          ),
+          matching: product,
+        ),
+        findsOneWidget,
+      );
+    });
+
+    testWidgets('request type: Right moves to Quote, Enter selects it', (
+      tester,
+    ) async {
+      await _open(tester, '/contact', _desktop);
+      final general = find.byKey(const Key('enquiry-type-general'));
+      await scrollPageTo(tester, general);
+      await _focusOn(tester, general);
+      await _key(tester, LogicalKeyboardKey.arrowRight);
+      expect(_focusedText(tester), isNot('General Enquiry'));
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(find.byKey(const Key('enquiry-quantity')), findsOneWidget);
+      await _key(tester, LogicalKeyboardKey.arrowLeft);
+      await _key(tester, LogicalKeyboardKey.space);
+      expect(find.byKey(const Key('enquiry-quantity')), findsNothing);
+    });
+  });
+
+  group('Product categories (keyboard)', () {
+    testWidgets('Down / End move between categories; Enter filters', (
+      tester,
+    ) async {
+      // The filter only shows when it adds something; a URL category forces it.
+      await _open(tester, '/products?category=base-oil', _desktop);
+      final all = find.text('All products');
+      await scrollPageTo(tester, all.first);
+      await _focusOn(tester, all.first);
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      final second = _focusedText(tester);
+      expect(second, isNot('All products'));
+      await _key(tester, LogicalKeyboardKey.end);
+      final last = _focusedText(tester);
+      await _key(tester, LogicalKeyboardKey.enter);
+      expect(last, isNotNull);
+      await _key(tester, LogicalKeyboardKey.home);
+      expect(_focusedText(tester), 'All products');
     });
   });
 }

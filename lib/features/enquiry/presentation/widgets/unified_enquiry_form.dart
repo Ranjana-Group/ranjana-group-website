@@ -7,6 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/constants/company_info.dart';
 import '../../../../core/utils/form_focus.dart';
+import '../../../../core/widgets/arrow_key_group.dart';
 import '../../../../core/widgets/callout.dart';
 import '../../../../core/widgets/labeled_field.dart';
 import '../../data/enquiry_email_sender.dart';
@@ -427,31 +428,35 @@ class _TypeSelector extends StatelessWidget {
     return Semantics(
       container: true,
       label: 'Request type',
-      child: SizedBox(
-        width: double.infinity,
-        child: SegmentedButton<RequestType>(
-          key: const Key('enquiry-type'),
-          showSelectedIcon: false,
-          segments: [
-            for (final t in RequestType.values)
-              ButtonSegment(
-                value: t,
-                label: Text(t.label, key: Key('enquiry-type-${t.name}')),
-                icon: Icon(
-                  t == RequestType.quote
-                      ? Icons.request_quote_outlined
-                      : Icons.chat_bubble_outline,
-                  size: 18,
+      // Left / Right switch between the two segments (Tab also works).
+      child: ArrowKeyGroup(
+        axis: Axis.horizontal,
+        child: SizedBox(
+          width: double.infinity,
+          child: SegmentedButton<RequestType>(
+            key: const Key('enquiry-type'),
+            showSelectedIcon: false,
+            segments: [
+              for (final t in RequestType.values)
+                ButtonSegment(
+                  value: t,
+                  label: Text(t.label, key: Key('enquiry-type-${t.name}')),
+                  icon: Icon(
+                    t == RequestType.quote
+                        ? Icons.request_quote_outlined
+                        : Icons.chat_bubble_outline,
+                    size: 18,
+                  ),
                 ),
-              ),
-          ],
-          selected: {value},
-          onSelectionChanged: (s) => onChanged(s.first),
-          style: SegmentedButton.styleFrom(
-            selectedBackgroundColor: AppColors.primary,
-            selectedForegroundColor: AppColors.white,
-            foregroundColor: AppColors.textPrimary,
-            side: const BorderSide(color: AppColors.border),
+            ],
+            selected: {value},
+            onSelectionChanged: (s) => onChanged(s.first),
+            style: SegmentedButton.styleFrom(
+              selectedBackgroundColor: AppColors.primary,
+              selectedForegroundColor: AppColors.white,
+              foregroundColor: AppColors.textPrimary,
+              side: const BorderSide(color: AppColors.border),
+            ),
           ),
         ),
       ),

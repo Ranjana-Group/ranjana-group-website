@@ -180,9 +180,12 @@ void main() {
     });
   });
 
-  test('hosting config serves the generated files (no SPA catch-all)', () {
+  // Hosting is deployed by the GitHub workflow from the "deploy" folder
+  // (a copy of build/web) with every URL routed to the app (Dec 2026).
+  test('hosting config: deploy folder, clean URLs, routes to the app', () {
     final cfg = File('hosting/firebase/firebase.json').readAsStringSync();
+    expect(cfg, contains('"public": "deploy"'));
     expect(cfg, contains('"cleanUrls": true'));
-    expect(cfg, isNot(contains('"rewrites"')));
+    expect(cfg, contains('"destination": "/index.html"'));
   });
 }

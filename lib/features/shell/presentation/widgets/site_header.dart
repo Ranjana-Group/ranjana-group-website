@@ -7,6 +7,7 @@ import '../../../../app/theme/app_effects.dart';
 import '../../../../app/theme/app_motion.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/responsive/responsive.dart';
+import '../../../../core/widgets/arrow_key_group.dart';
 import '../../../../core/widgets/glass_surface.dart';
 import '../../../../core/widgets/social_media_links.dart';
 import '../../../enquiry/domain/enquiry_request.dart';
@@ -180,35 +181,39 @@ class _DesktopNavState extends State<_DesktopNav> {
       key: _stackKey,
       clipBehavior: Clip.none,
       children: [
-        Row(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            for (final entry in SiteNavigation.primary)
-              KeyedSubtree(
-                key: _keyFor(entry.label),
-                child: switch (entry) {
-                  NavLink() => _HeaderLink(
-                    label: entry.label,
-                    active: entry.isActive(widget.location),
-                    onPressed: () => context.go(entry.path),
-                  ),
-                  NavGroup() => _HeaderGroup(
-                    group: entry,
-                    location: widget.location,
-                  ),
-                },
-              ),
-            // Compact social icons only where there is room (>= 1440 px)
-            // and only verified links — never placeholders in the header.
-            if (context.breakpoint >= Breakpoint.desktop)
-              const SocialMediaLinks(
-                compact: true,
-                verifiedOnly: true,
-                padding: EdgeInsets.only(left: AppSpacing.xs),
-              ),
-            const SizedBox(width: AppSpacing.sm),
-            const _QuoteButton(),
-          ],
+        // Left / Right / Home / End move between the nav items (Tab too).
+        ArrowKeyGroup(
+          axis: Axis.horizontal,
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              for (final entry in SiteNavigation.primary)
+                KeyedSubtree(
+                  key: _keyFor(entry.label),
+                  child: switch (entry) {
+                    NavLink() => _HeaderLink(
+                      label: entry.label,
+                      active: entry.isActive(widget.location),
+                      onPressed: () => context.go(entry.path),
+                    ),
+                    NavGroup() => _HeaderGroup(
+                      group: entry,
+                      location: widget.location,
+                    ),
+                  },
+                ),
+              // Compact social icons only where there is room (>= 1440 px)
+              // and only verified links — never placeholders in the header.
+              if (context.breakpoint >= Breakpoint.desktop)
+                const SocialMediaLinks(
+                  compact: true,
+                  verifiedOnly: true,
+                  padding: EdgeInsets.only(left: AppSpacing.xs),
+                ),
+              const SizedBox(width: AppSpacing.sm),
+              const _QuoteButton(),
+            ],
+          ),
         ),
         if (indicator != null)
           AnimatedPositioned(
@@ -320,21 +325,30 @@ class _HeaderGroup extends StatelessWidget {
             ),
           ),
       ],
-      builder: (context, controller, _) => _HeaderLink(
-        label: group.label,
-        active: group.isActive(location),
-        onPressed: () =>
-            controller.isOpen ? controller.close() : controller.open(),
-        trailing: Padding(
-          padding: const EdgeInsets.only(left: 2),
-          child: AnimatedRotation(
-            turns: controller.isOpen ? 0.5 : 0,
-            duration: AppMotion.of(context, AppMotion.base),
-            curve: AppMotion.standard,
-            child: Icon(
-              Icons.expand_more,
-              size: 18,
-              semanticLabel: controller.isOpen ? 'collapse' : 'expand',
+      // MenuAnchor would move focus spatially on Left / Right; while the
+      // menu is closed, hand those keys to the nav's ArrowKeyGroup instead.
+      builder: (context, controller, _) => Focus(
+        canRequestFocus: false,
+        skipTraversal: true,
+        onKeyEvent: (_, event) => controller.isOpen
+            ? KeyEventResult.ignored
+            : ArrowKeyGroup.forward(context, event),
+        child: _HeaderLink(
+          label: group.label,
+          active: group.isActive(location),
+          onPressed: () =>
+              controller.isOpen ? controller.close() : controller.open(),
+          trailing: Padding(
+            padding: const EdgeInsets.only(left: 2),
+            child: AnimatedRotation(
+              turns: controller.isOpen ? 0.5 : 0,
+              duration: AppMotion.of(context, AppMotion.base),
+              curve: AppMotion.standard,
+              child: Icon(
+                Icons.expand_more,
+                size: 18,
+                semanticLabel: controller.isOpen ? 'collapse' : 'expand',
+              ),
             ),
           ),
         ),
