@@ -1,0 +1,72 @@
+
+name: Ranjana Website CI/CD
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: firebase-deployment-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  build-and-deploy:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build Flutter Web
+        run: flutter build web --release
+
+      - name: Authenticate to Google Cloud
+        uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.WIF_PROVIDER }}
+          service_account: ${{ vars.WIF_SERVICE_ACCOUNT }}
+
+      - name: Setup Google Cloud CLI
+        uses: google-github-actions/setup-gcloud@v2
+
+      - name: Install Firebase CLI
+        run: npm install -g firebase-tools
+
+      - name: Prepare Firebase deployment folder
+        run: |
+          rm -rf hosting/firebase/deploy
+          mkdir -p hosting/firebase/deploy
+          cp -R build/web/. hosting/firebase/deploy/
+
+      - name: Verify build
+        run: test -f hosting/firebase/deploy/index.html
+
+      - name: Generate preview channel ID
+        if: github.ref_name != 'main'
+        run: |
+          echo "CHANNEL_ID=pv-${GITHUB_SHA::7}" >> "$GITHUB_ENV"
+
+      - name: Deploy to Firebase Preview
+        if: github.ref_name != 'main'
+        working-directory: hosting/firebase
+        run: firebase hosting:channel:deploy "$CHANNEL_ID" --expires 7d --project ranjana-group-website --config firebase.json
+
+      - name: Deploy to Firebase Live
+        if: github.ref_name == 'main'
+        working-directory: hosting/firebase
+        run: firebase deploy --only hosting --project ranjana-group-website --config firebase.json

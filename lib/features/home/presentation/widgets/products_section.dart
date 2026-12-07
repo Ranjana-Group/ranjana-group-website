@@ -61,9 +61,11 @@ class ProductsSection extends ConsumerWidget {
           },
           const SizedBox(height: AppSpacing.xl),
           Center(
-            child: OutlinedButton(
+            child: OutlinedButton.icon(
               onPressed: () => context.go(AppRoutes.products.path),
-              child: const Text('View All Products'),
+              iconAlignment: IconAlignment.end,
+              icon: const Icon(Icons.arrow_forward),
+              label: const Text('View All Products'),
             ),
           ),
         ],
