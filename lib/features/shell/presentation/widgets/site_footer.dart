@@ -426,6 +426,7 @@ class _ContactRow extends StatefulWidget {
 
 class _ContactRowState extends State<_ContactRow> {
   bool _hovered = false;
+  bool _focused = false;
 
   @override
   Widget build(BuildContext context) {
@@ -435,7 +436,9 @@ class _ContactRowState extends State<_ContactRow> {
       widget.value,
       key: Key('footer-contact-${widget.label}'),
       style: text.bodySmall?.copyWith(
-        color: link && _hovered ? AppColors.accent : AppColors.white,
+        color: link && (_hovered || _focused)
+            ? AppColors.accent
+            : AppColors.white,
         fontWeight: link ? FontWeight.w600 : FontWeight.w400,
         height: 1.55,
       ),
@@ -447,13 +450,32 @@ class _ContactRowState extends State<_ContactRow> {
         link: true,
         label: '${widget.label}: ${widget.value}',
         excludeSemantics: true,
-        child: MouseRegion(
-          cursor: SystemMouseCursors.click,
-          onEnter: (_) => setState(() => _hovered = true),
-          onExit: (_) => setState(() => _hovered = false),
+        // Keyboard: a tab stop, Enter / Space open the link; focus shows
+        // the hover colour plus an outline.
+        child: FocusableActionDetector(
+          mouseCursor: SystemMouseCursors.click,
+          onShowHoverHighlight: (v) => setState(() => _hovered = v),
+          onShowFocusHighlight: (v) => setState(() => _focused = v),
+          actions: {
+            ActivateIntent: CallbackAction<ActivateIntent>(
+              onInvoke: (_) {
+                openExternalUrl(widget.url!);
+                return null;
+              },
+            ),
+          },
           child: GestureDetector(
             onTap: () => openExternalUrl(widget.url!),
-            child: valueText,
+            child: Container(
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(2),
+                border: Border.all(
+                  color: _focused ? AppColors.accent : Colors.transparent,
+                  width: 2,
+                ),
+              ),
+              child: valueText,
+            ),
           ),
         ),
       );

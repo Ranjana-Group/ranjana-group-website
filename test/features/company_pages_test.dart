@@ -135,14 +135,13 @@ void main() {
   group('Manufacturing page', () {
     group('infrastructure carousel and list stay in sync', () {
       bool selected(WidgetTester tester, int i) => tester
-          .widget<Semantics>(
-            find
-                .ancestor(
-                  of: find.byKey(Key('facility-area-$i')),
-                  matching: find.byType(Semantics),
-                )
-                .first,
+          .widgetList<Semantics>(
+            find.ancestor(
+              of: find.byKey(Key('facility-area-$i')),
+              matching: find.byType(Semantics),
+            ),
           )
+          .firstWhere((s) => s.properties.selected != null)
           .properties
           .selected!;
 

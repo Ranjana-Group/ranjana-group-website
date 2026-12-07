@@ -162,7 +162,11 @@ class _SiteShellState extends State<SiteShell> {
                       explicitChildNodes: true,
                       child: NotificationListener<ScrollUpdateNotification>(
                         onNotification: _onScroll,
-                        child: widget.child,
+                        // Page text is selectable and copyable (mouse or
+                        // keyboard: Shift+arrows, Ctrl+A, Ctrl+C) like a
+                        // normal web page. Header and floating buttons stay
+                        // outside so their clicks are not taken as selection.
+                        child: SelectionArea(child: widget.child),
                       ),
                     ),
                   ),

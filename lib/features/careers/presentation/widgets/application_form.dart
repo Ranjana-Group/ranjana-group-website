@@ -7,6 +7,7 @@ import '../../../../app/theme/app_theme.dart';
 import '../../../../core/constants/app_config.dart';
 import '../../../../core/constants/emailjs_config.dart';
 import '../../../../core/responsive/responsive.dart';
+import '../../../../core/utils/form_focus.dart';
 import '../../../../core/widgets/callout.dart';
 import '../../../../core/widgets/labeled_field.dart';
 import '../../data/job_openings.dart';
@@ -158,7 +159,8 @@ class _ApplicationFormState extends ConsumerState<ApplicationForm> {
   }
 
   void _submit() {
-    final fieldsOk = _formKey.currentState?.validate() ?? false;
+    final form = _formKey.currentState;
+    final fieldsOk = form != null && validateAndFocusFirstError(form);
     final resumeError = ApplicationValidators.resume(
       _resume,
       maxBytes: EmailJsConfig.maxResumeBytes,

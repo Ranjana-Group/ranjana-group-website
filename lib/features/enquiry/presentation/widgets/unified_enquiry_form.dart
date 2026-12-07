@@ -6,6 +6,7 @@ import '../../../../app/theme/app_colors.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/constants/company_info.dart';
+import '../../../../core/utils/form_focus.dart';
 import '../../../../core/widgets/callout.dart';
 import '../../../../core/widgets/labeled_field.dart';
 import '../../data/enquiry_email_sender.dart';
@@ -81,7 +82,8 @@ class _UnifiedEnquiryFormState extends ConsumerState<UnifiedEnquiryForm> {
   }
 
   void _submit() {
-    if (!(_formKey.currentState?.validate() ?? false)) {
+    final form = _formKey.currentState;
+    if (form == null || !validateAndFocusFirstError(form)) {
       setState(() => _autovalidate = AutovalidateMode.onUserInteraction);
       return;
     }

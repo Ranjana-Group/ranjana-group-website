@@ -265,6 +265,34 @@ void main() {
       expect(opener.urls, isEmpty);
     });
 
+    testWidgets(
+      'empty submit moves keyboard focus to the first invalid field',
+      (tester) async {
+        await _pumpForm(tester, opener: _Opener());
+        await _submit(tester);
+        await tester.pumpAndSettle();
+        final name = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const Key('enquiry-name')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(name.focusNode.hasFocus, isTrue);
+
+        // Fix the name: the next submit focuses the email field instead.
+        await _enter(tester, 'enquiry-name', 'Test Buyer');
+        await _submit(tester);
+        await tester.pumpAndSettle();
+        final email = tester.widget<EditableText>(
+          find.descendant(
+            of: find.byKey(const Key('enquiry-email')),
+            matching: find.byType(EditableText),
+          ),
+        );
+        expect(email.focusNode.hasFocus, isTrue);
+      },
+    );
+
     testWidgets('invalid email and mobile get specific messages', (
       tester,
     ) async {

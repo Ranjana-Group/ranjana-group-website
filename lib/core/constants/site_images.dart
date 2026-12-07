@@ -234,7 +234,7 @@ abstract final class SiteImages {
       isSample: false,
     ),
     SiteImage(
-      'assets/images/about/infra-laboratory-dec26.webp',
+      'assets/images/about/infra-laboratory-dec26b.webp',
       alt: 'Laboratory bench with oil samples and testing glassware',
       isSample: false,
     ),
