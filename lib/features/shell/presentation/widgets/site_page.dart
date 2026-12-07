@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../../../../core/widgets/page_keyboard_scroll.dart';
 import 'site_footer.dart';
 import 'site_shell.dart';
 
@@ -18,19 +19,24 @@ class SitePage extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final header = HeaderScope.maybeOf(context);
-    return CustomScrollView(
-      slivers: [
-        if (header != null && !header.extendBehindHeader)
-          SliverToBoxAdapter(
-            child: ValueListenableBuilder<double>(
-              valueListenable: header.height,
-              builder: (_, h, _) =>
-                  SizedBox(key: const Key('header-spacer'), height: h),
+    // Registered so Up / Down / Page / Space / Home / End scroll the page
+    // even when nothing inside it has focus.
+    return PageScrollController(
+      builder: (context, controller) => CustomScrollView(
+        controller: controller,
+        slivers: [
+          if (header != null && !header.extendBehindHeader)
+            SliverToBoxAdapter(
+              child: ValueListenableBuilder<double>(
+                valueListenable: header.height,
+                builder: (_, h, _) =>
+                    SizedBox(key: const Key('header-spacer'), height: h),
+              ),
             ),
-          ),
-        SliverList.list(children: sections),
-        const SliverToBoxAdapter(child: SiteFooter()),
-      ],
+          SliverList.list(children: sections),
+          const SliverToBoxAdapter(child: SiteFooter()),
+        ],
+      ),
     );
   }
 }

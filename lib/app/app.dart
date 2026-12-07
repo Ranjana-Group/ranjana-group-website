@@ -4,6 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../core/constants/company_info.dart';
 import '../core/responsive/breakpoints.dart';
 import '../core/widgets/menu_home_end_keys.dart';
+import '../core/widgets/page_keyboard_scroll.dart';
 import 'router/app_router.dart';
 import 'theme/app_theme.dart';
 
@@ -25,8 +26,8 @@ class RanjanaApp extends ConsumerWidget {
         final bp = Breakpoint.fromWidth(MediaQuery.sizeOf(context).width);
         return Theme(
           data: AppTheme.forBreakpoint(bp),
-          // Home / End inside open menus (the rest is native).
-          child: MenuHomeEndKeys(child: child!),
+          // Browser-style page scrolling keys; Home / End in open menus.
+          child: PageKeyboardScroll(child: MenuHomeEndKeys(child: child!)),
         );
       },
     );

@@ -40,6 +40,7 @@ Future<void> _key(WidgetTester tester, LogicalKeyboardKey key) async {
 
 void main() {
   keyboardMenusAndGroups();
+  keyboardPageScrolling();
 
   group('Production infrastructure carousel (keyboard)', () {
     Future<void> openSection(WidgetTester tester) async {
@@ -345,6 +346,104 @@ void keyboardMenusAndGroups() {
       expect(last, isNotNull);
       await _key(tester, LogicalKeyboardKey.home);
       expect(_focusedText(tester), 'All products');
+    });
+  });
+}
+
+/// The current page's scroll offset.
+double _pageOffset(WidgetTester tester) => tester
+    .state<ScrollableState>(
+      find
+          .descendant(
+            of: find.byType(CustomScrollView),
+            matching: find.byType(Scrollable),
+          )
+          .first,
+    )
+    .position
+    .pixels;
+
+void keyboardPageScrolling() {
+  group('Page scrolling (keyboard)', () {
+    testWidgets('with nothing focused: Down / Up / Page Down / Page Up / '
+        'Space / Home / End scroll the page', (tester) async {
+      await _open(tester, '/about', _desktop);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      expect(_pageOffset(tester), 0);
+
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      final afterDown = _pageOffset(tester);
+      expect(afterDown, greaterThan(0));
+      await _key(tester, LogicalKeyboardKey.arrowUp);
+      expect(_pageOffset(tester), lessThan(afterDown));
+
+      await _key(tester, LogicalKeyboardKey.pageDown);
+      final afterPage = _pageOffset(tester);
+      expect(afterPage, greaterThan(500));
+      await _key(tester, LogicalKeyboardKey.pageUp);
+      expect(_pageOffset(tester), lessThan(afterPage));
+
+      await _key(tester, LogicalKeyboardKey.space);
+      expect(_pageOffset(tester), greaterThan(500));
+
+      await _key(tester, LogicalKeyboardKey.end);
+      final end = _pageOffset(tester);
+      expect(end, greaterThan(afterPage));
+      await _key(tester, LogicalKeyboardKey.home);
+      expect(_pageOffset(tester), 0);
+    });
+
+    testWidgets('after clicking page text, arrows still scroll', (
+      tester,
+    ) async {
+      await _open(tester, '/about', _desktop);
+      await tester.tap(
+        find.byType(SelectableRegion).first,
+        warnIfMissed: false,
+      );
+      await tester.pumpAndSettle();
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      expect(_pageOffset(tester), greaterThan(0));
+    });
+
+    testWidgets('typing in a text field: arrows do not scroll the page', (
+      tester,
+    ) async {
+      await _open(tester, '/contact', _desktop);
+      final field = find.byType(EditableText).first;
+      await scrollPageTo(tester, field);
+      await tester.tap(field);
+      await tester.pumpAndSettle();
+      final before = _pageOffset(tester);
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      await _key(tester, LogicalKeyboardKey.end);
+      expect(_pageOffset(tester), before);
+    });
+
+    testWidgets('open dropdown: keys move the option, page stays', (
+      tester,
+    ) async {
+      await _open(tester, '/contact', _desktop);
+      final product = find.byKey(const Key('enquiry-product'));
+      await scrollPageTo(tester, product);
+      await _focusOn(
+        tester,
+        find.descendant(of: product, matching: find.byType(Text)).first,
+      );
+      await _key(tester, LogicalKeyboardKey.space);
+      final before = _pageOffset(tester);
+      final first = _focusedText(tester);
+      await _key(tester, LogicalKeyboardKey.end);
+      expect(_focusedText(tester), isNot(first));
+      expect(_pageOffset(tester), before);
+      // Closed again: arrows scroll the page once more.
+      await _key(tester, LogicalKeyboardKey.escape);
+      FocusManager.instance.primaryFocus?.unfocus();
+      await tester.pumpAndSettle();
+      await _key(tester, LogicalKeyboardKey.arrowDown);
+      expect(_pageOffset(tester), greaterThan(before));
     });
   });
 }
