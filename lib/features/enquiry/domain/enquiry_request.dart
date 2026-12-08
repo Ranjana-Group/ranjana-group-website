@@ -13,7 +13,7 @@ enum RequestType {
 /// "Product of Interest" options. [slug] links to the product catalogue
 /// (used to preselect from product pages and links).
 enum ProductInterest {
-  rrbo('Recycled Re-Refined Base Oil (RRBO)', 'base-oil'),
+  rrbo('Re-Refined Base Oil (RRBO)', 'base-oil'),
   lubricants('Lubricants', 'lubricants'),
   grease('Grease', 'grease'),
   other('Other', null);

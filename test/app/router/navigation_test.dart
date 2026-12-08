@@ -42,7 +42,7 @@ void main() {
         expect(_pageTitle(heading), findsOneWidget);
         expect(
           _seo(tester).meta.documentTitle,
-          '${route.title} | Ranjana Group of Industries Private Limited',
+          '${route.metaTitle} | Ranjana Group of Industries',
         );
         expect(_seo(tester).meta.description, route.description);
       });
@@ -64,7 +64,7 @@ void main() {
       );
       expect(
         _seo(tester).meta.documentTitle,
-        startsWith('Ranjana Group of Industries Private Limited — '),
+        startsWith('Ranjana Group of Industries | '),
       );
     });
 
@@ -77,7 +77,8 @@ void main() {
       expect(find.text('Lubricant Oil'), findsWidgets);
       expect(
         _seo(tester).meta.documentTitle,
-        'Lubricant Oil | Ranjana Group of Industries Private Limited',
+        'Industrial & Automotive Lubricant Oil Manufacturer | '
+        'Ranjana Group of Industries',
       );
     });
 
@@ -94,7 +95,7 @@ void main() {
       );
       expect(
         _seo(tester).meta.documentTitle,
-        'Demo Article: Sample Company Update | Ranjana Group of Industries Private Limited',
+        'Demo Article: Sample Company Update | Ranjana Group of Industries',
       );
     });
 

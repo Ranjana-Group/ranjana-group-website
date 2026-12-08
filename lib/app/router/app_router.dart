@@ -113,7 +113,7 @@ GoRoute _route(AppRoute route, Widget Function(GoRouterState) build) {
           : FadeTransition(opacity: animation, child: child),
       child: SeoPage(
         meta: PageMeta(
-          title: route.title,
+          title: route.metaTitle,
           description: route.description,
           path: state.uri.path,
           isHome: route == AppRoutes.home,

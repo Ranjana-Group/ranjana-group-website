@@ -3,6 +3,8 @@ import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:ranjana_group/app/router/app_routes.dart';
 
+import '../../tool/seo/page_content.dart';
+import '../../tool/seo/page_content_source.dart';
 import '../../tool/seo/static_pages.dart';
 
 const _template = '''
@@ -24,7 +26,9 @@ const _site = 'https://www.example.com';
 
 void main() {
   late List<StaticPage> pages;
-  setUpAll(() async => pages = await buildStaticPages());
+  setUpAll(
+    () async => pages = await buildStaticPages(content: buildPageContent()),
+  );
 
   StaticPage page(String path) => pages.singleWhere((p) => p.path == path);
 
@@ -58,17 +62,16 @@ void main() {
     });
 
     test('titles match the app (shared rule)', () {
-      expect(
-        page('/').documentTitle,
-        'Ranjana Group of Industries Private Limited — ${AppRoutes.home.title}',
-      );
+      expect(page('/').documentTitle, AppRoutes.home.seoTitle);
       expect(
         page('/about').documentTitle,
-        'About Us | Ranjana Group of Industries Private Limited',
+        'About Us – Used Oil Re-Refining Company in Nagpur | '
+        'Ranjana Group of Industries',
       );
       expect(
         page('/products/base-oil').documentTitle,
-        'Re-Refined Base Oil (RRBO) | Ranjana Group of Industries Private Limited',
+        'Re-Refined Base Oil (RRBO) Manufacturer – L, M, H Grades | '
+        'Ranjana Group of Industries',
       );
     });
   });
@@ -79,7 +82,8 @@ void main() {
       expect(
         html,
         contains(
-          '<title>About Us | Ranjana Group of Industries Private Limited</title>',
+          '<title>About Us – Used Oil Re-Refining Company in Nagpur | '
+          'Ranjana Group of Industries</title>',
         ),
       );
       expect(
@@ -126,18 +130,84 @@ void main() {
       },
     );
 
-    test('home page has Organization JSON-LD with verified facts only', () {
+    test('home page: Organization + LocalBusiness and WebSite JSON-LD', () {
       final html = renderPage(_template, page('/'), siteUrl: _site);
+      expect(html, contains('"@type":["Organization","LocalBusiness"]'));
+      expect(html, contains('"telephone":"+919373307882"'));
+      expect(html, contains('"email":"info@ranjanaindustries.com"'));
+      expect(html, contains('"postalCode":"441122"'));
+      expect(html, contains('"logo":"$_site/icons/Icon-512.png"'));
+      expect(html, contains('"@type":"WebSite"'));
+      // Nothing that is not published on the site.
+      for (final made in ['aggregateRating', 'review', '"offers"', 'price']) {
+        expect(html, isNot(contains(made)), reason: made);
+      }
+      expect(html, contains('"sameAs":[]'), reason: 'no unverified profiles');
+    });
+
+    test('inner pages: BreadcrumbList; product pages: Product', () {
+      final about = renderPage(_template, page('/about'), siteUrl: _site);
+      expect(about, contains('"@type":"BreadcrumbList"'));
+      expect(about, isNot(contains('"@type":"Product"')));
+      final product = renderPage(
+        _template,
+        page('/products/base-oil'),
+        siteUrl: _site,
+      );
+      expect(product, contains('"@type":"Product"'));
+      expect(product, contains('"name":"Re-Refined Base Oil (RRBO)"'));
       expect(
-        html,
+        product,
         contains(
-          '{"@context":"https://schema.org","@type":"Organization",'
-          '"name":"Ranjana Group of Industries Private Limited","url":"$_site/"}',
+          '"image":"$_site/assets/assets/images/products/base-oil.webp"',
         ),
       );
-      expect(html, isNot(contains('telephone')));
-      expect(html, isNot(contains('"logo"')));
+      expect(product, contains('"item":"$_site/products"'));
+      expect(product, isNot(contains('"offers"')));
+      // No structured data without the production origin.
       expect(renderPage(_template, page('/about')), isNot(contains('ld+json')));
+    });
+
+    test('social sharing: large image card with og:image', () {
+      final html = renderPage(_template, page('/'), siteUrl: _site);
+      expect(html, contains('content="summary_large_image"'));
+      expect(
+        html,
+        contains('<meta property="og:image" content="$_site/og-image.jpg">'),
+      );
+      expect(html, contains('<meta property="og:image:width" content="1200">'));
+      expect(File('web/og-image.jpg').existsSync(), isTrue);
+    });
+
+    test('crawlable page text from the app content', () {
+      final about = renderPage(_template, page('/about'));
+      expect(
+        about,
+        contains('<h2>Building value through responsible recycling.</h2>'),
+      );
+      expect(about, contains('<h3>Used Oil Re-Refining</h3>'));
+      final home = renderPage(_template, page('/'));
+      expect(home, isNot(contains('*')), reason: 'emphasis markers removed');
+      expect(home, contains('Re-Refined Base Oil (RRBO)'));
+      final contact = renderPage(_template, page('/contact'));
+      expect(contact, contains('+91 9373307882'));
+      expect(contact, contains('MIDC Butibori'));
+      final product = renderPage(_template, page('/products/grease'));
+      expect(product, contains('<h2>Applications</h2>'));
+      expect(product, contains('Bearings, Gears'));
+      // Placeholder values the pages hide are not published either.
+      final manufacturing = renderPage(_template, page('/manufacturing'));
+      expect(manufacturing, isNot(contains('Processing capacity')));
+    });
+
+    test('content JSON round-trips', () {
+      final content = buildPageContent();
+      final again = decodePageContent(encodePageContent(content));
+      expect(again.keys, content.keys);
+      expect(
+        again['/about']!.first.paragraphs,
+        content['/about']!.first.paragraphs,
+      );
     });
 
     test('text is HTML-escaped', () {
@@ -177,15 +247,28 @@ void main() {
       expect(xml, isNot(contains('/404')));
       expect(xml, isNot(contains('<loc>$_site/products/:slug</loc>')));
       expect(xml, isNot(contains('lastmod')), reason: 'no invented dates');
+      expect(
+        renderSitemap(pages, _site, lastmod: '2026-12-08'),
+        contains('<loc>$_site/</loc><lastmod>2026-12-08</lastmod>'),
+      );
     });
   });
 
   // Hosting is deployed by the GitHub workflow from the "deploy" folder
-  // (a copy of build/web) with every URL routed to the app (Dec 2026).
-  test('hosting config: deploy folder, clean URLs, routes to the app', () {
+  // (a copy of build/web). Every public route has its own static file
+  // (cleanUrls), so there is no catch-all rewrite: unknown URLs get
+  // 404.html with a real 404 status instead of the home page (Dec 2026).
+  test('hosting config: deploy folder, clean URLs, real 404s', () {
     final cfg = File('hosting/firebase/firebase.json').readAsStringSync();
     expect(cfg, contains('"public": "deploy"'));
     expect(cfg, contains('"cleanUrls": true'));
-    expect(cfg, contains('"destination": "/index.html"'));
+    expect(cfg, isNot(contains('"rewrites"')));
+  });
+
+  test('every routable page has a static file (no catch-all needed)', () {
+    final files = pages.map((p) => p.fileName).toSet();
+    for (final r in AppRoutes.all.where((r) => !r.isDynamic)) {
+      expect(files, contains(page(r.path).fileName), reason: r.path);
+    }
   });
 }

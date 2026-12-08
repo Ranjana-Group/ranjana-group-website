@@ -22,8 +22,8 @@ class PageMeta {
   final String path;
   final bool isHome;
 
-  /// Document title: "About Us | Ranjana Group of Industries Private Limited", or "Ranjana Group of Industries Private Limited — tagline"
-  /// on the home page.
+  /// Document title: "About Us | Ranjana Group of Industries", or the home
+  /// page's own title.
   String get documentTitle => seo.documentTitle(title, isHome: isHome);
 
   /// Absolute canonical URL, or null while no production domain is configured.

@@ -2,12 +2,12 @@
 /// generator (tool/seo), so titles and canonical URLs are always identical.
 library;
 
-import '../constants/company_info.dart';
+import 'seo_copy.dart';
 
-/// "About Us | Ranjana Group of Industries Private Limited", or "Ranjana Group of Industries Private Limited — <title>" on the home page.
-String documentTitle(String title, {required bool isHome}) => isHome
-    ? '${CompanyInfo.brandName} — $title'
-    : '$title | ${CompanyInfo.brandName}';
+/// "About Us | Ranjana Group of Industries"; the home page [title] is used
+/// as is (it already leads with the brand, see AppRoutes.home.seoTitle).
+String documentTitle(String title, {required bool isHome}) =>
+    isHome ? title : '$title | $seoBrand';
 
 /// Absolute URL for [path] on [origin] (no trailing slash on origin).
 String absoluteUrl(String origin, String path) =>

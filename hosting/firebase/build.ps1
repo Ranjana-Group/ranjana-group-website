@@ -31,8 +31,15 @@ try {
   $ErrorActionPreference = 'Stop'
   if ($LASTEXITCODE -ne 0) { throw "flutter build failed ($LASTEXITCODE)" }
 
+  # Page text from the app's own content classes (needs Flutter).
+  $ErrorActionPreference = 'Continue'
+  & flutter test tool/seo/export_page_content_test.dart 2>&1 | ForEach-Object { "$_" }
+  $ErrorActionPreference = 'Stop'
+  if ($LASTEXITCODE -ne 0) { throw "page content export failed ($LASTEXITCODE)" }
+
   # Phase 7: static, crawlable HTML per route (+ robots.txt, sitemap.xml).
-  $seoArgs = @('run', 'tool/seo/generate_static_pages.dart', 'build/web')
+  $lastmod = (& git log -1 --format=%cs)
+  $seoArgs = @('run', 'tool/seo/generate_static_pages.dart', 'build/web', '--content=build/seo_content.json', "--lastmod=$lastmod")
   if ($env:SITE_URL) { $seoArgs += "--site-url=$($env:SITE_URL)" }
   $ErrorActionPreference = 'Continue'
   & dart @seoArgs 2>&1 | ForEach-Object { "$_" }

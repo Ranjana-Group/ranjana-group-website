@@ -152,7 +152,7 @@ void main() {
   group('request model', () {
     test('product options and catalogue slugs', () {
       expect(ProductInterest.values.map((p) => p.label), [
-        'Recycled Re-Refined Base Oil (RRBO)',
+        'Re-Refined Base Oil (RRBO)',
         'Lubricants',
         'Grease',
         'Other',

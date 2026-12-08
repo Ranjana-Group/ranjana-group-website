@@ -8,6 +8,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/errors/failure.dart';
 import '../../../../core/responsive/responsive.dart';
 import '../../../../core/seo/page_meta.dart';
+import '../../../../core/seo/seo_copy.dart';
 import '../../../../core/seo/seo_page.dart';
 import '../../../../core/utils/link_launcher.dart';
 import '../../../../core/widgets/breadcrumbs.dart';
@@ -104,8 +105,10 @@ class _ProductView extends ConsumerWidget {
 
     return SeoPage(
       meta: PageMeta(
-        title: product.name,
-        description: product.shortDescription,
+        // Search copy shared with the static pages (core/seo/seo_copy).
+        title: productSeo[product.slug]?.title ?? product.name,
+        description:
+            productSeo[product.slug]?.description ?? product.shortDescription,
         path: AppRoutes.productPath(product.slug),
       ),
       child: SitePage(

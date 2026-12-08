@@ -4,22 +4,20 @@ import 'package:ranjana_group/core/seo/page_meta.dart';
 void main() {
   test('inner page title has brand suffix', () {
     const m = PageMeta(title: 'About Us', description: 'd', path: '/about');
-    expect(
-      m.documentTitle,
-      'About Us | Ranjana Group of Industries Private Limited',
-    );
+    expect(m.documentTitle, 'About Us | Ranjana Group of Industries');
   });
 
-  test('home title leads with brand', () {
+  test('home title is used as is (it already leads with the brand)', () {
     const m = PageMeta(
-      title: 'Refined Products. Responsible Manufacturing.',
+      title:
+          'Ranjana Group of Industries | RRBO, Base Oil & Lubricants Manufacturer',
       description: 'd',
       path: '/',
       isHome: true,
     );
     expect(
       m.documentTitle,
-      'Ranjana Group of Industries Private Limited — Refined Products. Responsible Manufacturing.',
+      'Ranjana Group of Industries | RRBO, Base Oil & Lubricants Manufacturer',
     );
   });
 
