@@ -65,6 +65,7 @@ abstract final class SiteImages {
     '$_dir/storage-tanks.webp',
     alt: 'Large white industrial storage tanks',
   );
+
   /// Partner With Us banner: same photo as [storageTanks], shown without
   /// the SAMPLE IMAGE tag (requested Dec 2026).
   static const partnerBanner = SiteImage(
@@ -160,8 +161,8 @@ abstract final class SiteImages {
   /// Homepage carousel banners (finished artwork with built-in text). Phones
   /// load the 1280 px version; wider screens the full 2400 px artwork.
   static const carouselBanner1 = SiteImage(
-    'assets/images/hero-banner-dec26c-mobile.webp',
-    wideAsset: 'assets/images/hero-banner-dec26c.webp',
+    'assets/images/hero-banner-dec26d-mobile.webp',
+    wideAsset: 'assets/images/hero-banner-dec26d.webp',
     alt:
         "India's leading manufacturer of Re-Refined Base Oil (RRBO), "
         'high-performance lubricants and grease: oil samples and grease in '

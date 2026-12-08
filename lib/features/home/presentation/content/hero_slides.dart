@@ -11,8 +11,8 @@ abstract final class HeroSlides {
   static const _explore = SlideAction('Explore Products', '/products');
   static const _quote = SlideAction('Request a Quote', '/contact');
 
-  /// Pixel size of the banner artwork (2400 × 1340).
-  static const _bannerSize = Size(2400, 1340);
+  /// Pixel size of the banner artwork (2400 × 1029).
+  static const _bannerSize = Size(2400, 1029);
 
   static const slides = <HeroSlide>[
     HeroSlide(

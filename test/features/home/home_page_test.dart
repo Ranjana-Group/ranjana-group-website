@@ -245,7 +245,7 @@ void main() {
           // starts exactly at the header's bottom edge.
           expect(banner.left, closeTo(0, 0.5));
           expect(banner.width, closeTo(size.width, 0.5));
-          expect(banner.width / banner.height, closeTo(2400 / 1340, 0.01));
+          expect(banner.width / banner.height, closeTo(2400 / 1029, 0.01));
           expect(banner.top, closeTo(headerBottom, 0.5));
           expect(banner.bottom, closeTo(heroRect.bottom, 0.5));
         });
