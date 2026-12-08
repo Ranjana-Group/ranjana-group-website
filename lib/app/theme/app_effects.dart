@@ -114,12 +114,12 @@ abstract final class AppEffects {
   );
 
   // ---- Cards -------------------------------------------------------------------
-  /// Card hairline: 0.5 px, low-contrast navy (rgba(15, 35, 60, 0.10)).
+  /// Card hairline: 0.5 px, low-contrast navy (rgba(15, 35, 60, 0.16)).
   static const double cardBorderWidth = 0.5;
-  static const cardBorderColor = Color(0x1A0F233C);
+  static const cardBorderColor = Color(0x290F233C);
 
   /// Hovered / focused card border: a touch more defined.
-  static const cardBorderColorHover = Color(0x330F233C);
+  static const cardBorderColorHover = Color(0x470F233C);
 
   /// Card hairline on navy surfaces.
   static final cardBorderColorOnDark = AppColors.white.withValues(alpha: 0.14);
