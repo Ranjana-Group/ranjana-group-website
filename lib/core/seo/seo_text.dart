@@ -4,10 +4,10 @@ library;
 
 import 'seo_copy.dart';
 
-/// "About Us | Ranjana Group of Industries"; the home page [title] is used
-/// as is (it already leads with the brand, see AppRoutes.home.seoTitle).
+/// "About Us | Ranjana Group of Industries". A title that already names the
+/// brand (home, and the curated SEO titles) is used as is.
 String documentTitle(String title, {required bool isHome}) =>
-    isHome ? title : '$title | $seoBrand';
+    isHome || title.contains('Ranjana Group') ? title : '$title | $seoBrand';
 
 /// Absolute URL for [path] on [origin] (no trailing slash on origin).
 String absoluteUrl(String origin, String path) =>

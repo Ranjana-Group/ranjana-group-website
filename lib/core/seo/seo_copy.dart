@@ -19,24 +19,18 @@ typedef SeoCopy = ({String title, String description});
 /// Product page copy by catalogue slug.
 const productSeo = <String, SeoCopy>{
   'base-oil': (
-    title: 'Re-Refined Base Oil (RRBO) Manufacturer – L, M, H Grades',
+    title: 'Re-Refined Base Oil (RRBO) Manufacturer | Ranjana Group',
     description:
-        'Re-Refined Base Oil (RRBO) in Light, Medium and Heavy grades from '
-        'our MIDC Butibori, Nagpur refinery, for lubricant blenders, grease '
-        'manufacturers and specialty fluids.',
+        'Discover re-refined base oil (RRBO) in Light, Medium and Heavy grades from Ranjana Group\'s MIDC Butibori, Nagpur facility. Contact us for bulk enquiries.',
   ),
   'lubricants': (
-    title: 'Industrial & Automotive Lubricant Oil Manufacturer',
+    title: 'Industrial & Automotive Lubricant Oil | Ranjana Group',
     description:
-        'Automotive, industrial and specialty lubricant oils made from '
-        'Re-Refined Base Oil at our Nagpur facility, for manufacturing '
-        'plants and industrial equipment. Bulk B2B supply across India.',
+        'Explore automotive, industrial and specialty lubricant oils from Ranjana Group of Industries in Nagpur. Enquire about B2B and bulk supply.',
   ),
   'grease': (
-    title: 'Industrial Grease Manufacturer & Supplier',
+    title: 'Industrial Grease Manufacturer & Supplier | Ranjana Group',
     description:
-        'Lubricating greases for bearings, gears and heavy-duty industrial '
-        'machinery, manufactured in-house in Nagpur, Maharashtra. Bulk '
-        'enquiries from B2B buyers across India.',
+        'Explore lubricating grease for bearings, gears and heavy-duty industrial machinery from Ranjana Group of Industries, Nagpur, Maharashtra.',
   ),
 };

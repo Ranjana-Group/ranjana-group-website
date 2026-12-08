@@ -4,6 +4,7 @@ import 'package:ranjana_group/app/router/app_routes.dart';
 import 'package:ranjana_group/core/constants/company_info.dart';
 import 'package:ranjana_group/core/constants/site_images.dart';
 import 'package:ranjana_group/core/seo/seo_page.dart';
+import 'package:ranjana_group/core/seo/seo_text.dart';
 import 'package:ranjana_group/core/widgets/page_header.dart';
 import 'package:ranjana_group/features/enquiry/domain/enquiry_request.dart';
 import 'package:ranjana_group/features/shell/presentation/widgets/brand_wordmark.dart';
@@ -42,7 +43,7 @@ void main() {
         expect(_pageTitle(heading), findsOneWidget);
         expect(
           _seo(tester).meta.documentTitle,
-          '${route.metaTitle} | Ranjana Group of Industries',
+          documentTitle(route.metaTitle, isHome: false),
         );
         expect(_seo(tester).meta.description, route.description);
       });
@@ -77,8 +78,7 @@ void main() {
       expect(find.text('Lubricant Oil'), findsWidgets);
       expect(
         _seo(tester).meta.documentTitle,
-        'Industrial & Automotive Lubricant Oil Manufacturer | '
-        'Ranjana Group of Industries',
+        'Industrial & Automotive Lubricant Oil | Ranjana Group',
       );
     });
 

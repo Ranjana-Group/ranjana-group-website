@@ -46,32 +46,27 @@ abstract final class AppRoutes {
     label: 'Home',
     title: 'Refined Products. Responsible Manufacturing.',
     seoTitle:
-        'Ranjana Group of Industries | RRBO, Base Oil & Lubricants Manufacturer',
+        'Ranjana Group of Industries | RRBO, Base Oil, Lubricants & Grease',
     description:
-        'Used oil re-refining at MIDC Butibori, Nagpur: Re-Refined Base Oil '
-        '(RRBO), lubricants and grease for B2B buyers across India.',
+        'Explore re-refined base oil (RRBO), lubricant oil and industrial grease from Ranjana Group of Industries, based in MIDC Butibori, Nagpur. Enquire for B2B supply across India.',
   );
 
   static const about = AppRoute(
     path: '/about',
     label: 'About Us',
     title: 'About Us',
-    seoTitle: 'About Us – Used Oil Re-Refining Company in Nagpur',
+    seoTitle: 'About Ranjana Group of Industries | Refined Oil Products',
     description:
-        'Established in 2020 at MIDC Butibori, Nagpur, Ranjana Group of '
-        'Industries re-refines used oil into RRBO and manufactures lubricants '
-        'and grease.',
+        'Learn about Ranjana Group of Industries, its business, vision and expertise in used oil re-refining and refined oil products.',
   );
 
   static const products = AppRoute(
     path: '/products',
     label: 'Products',
     title: 'Products',
-    seoTitle: 'RRBO, Lubricant Oil & Grease Products',
+    seoTitle: 'Oil Products | RRBO, Lubricant Oil & Grease | Ranjana Group',
     description:
-        'Re-Refined Base Oil (RRBO) in L, M and H grades, automotive and '
-        'industrial lubricant oils, and lubricating grease. Bulk B2B supply '
-        'across India.',
+        'Explore Ranjana Group\'s product range, including re-refined base oil (RRBO), lubricant oil and industrial grease for B2B buyers.',
   );
 
   static const productDetails = AppRoute(
@@ -88,50 +83,45 @@ abstract final class AppRoutes {
     path: '/manufacturing',
     label: 'Manufacturing',
     title: 'Manufacturing & Infrastructure',
-    seoTitle: 'Used Oil Refinery in MIDC Butibori, Nagpur',
+    seoTitle: 'Oil Refining & Manufacturing Infrastructure | Ranjana Group',
     description:
-        'Our MIDC Butibori, Nagpur refinery: used oil collection, dehydration, '
-        'distillation, filtration and blending of RRBO, lubricants and grease.',
+        'Learn about Ranjana Group of Industries\' refining and manufacturing infrastructure at MIDC Butibori, Nagpur.',
   );
 
   static const quality = AppRoute(
     path: '/quality',
     label: 'Quality',
     title: 'Quality & Certifications',
-    seoTitle: 'Quality Control & Laboratory Testing',
+    seoTitle: 'Quality Assurance & Testing | Ranjana Group of Industries',
     description:
-        'In-house laboratory testing of incoming used oil, in-process batches '
-        'and finished RRBO, lubricants and grease, with COA release before '
-        'dispatch.',
+        'Read about quality assurance, laboratory testing and quality control practices at Ranjana Group of Industries.',
   );
 
   static const sustainability = AppRoute(
     path: '/sustainability',
     label: 'Sustainability',
     title: 'Sustainability',
-    seoTitle: 'Sustainability – Used Oil Recycling & Re-Refining',
+    seoTitle: 'Sustainability & Used Oil Re-Refining | Ranjana Group',
     description:
-        'Re-refining returns used oil to productive use: resource recovery and '
-        'waste reduction, following CPCB and MPCB guidelines in Maharashtra.',
+        'Learn how used oil re-refining supports resource recovery, waste reduction and responsible oil management at Ranjana Group.',
   );
 
   static const industries = AppRoute(
     path: '/industries',
     label: 'Industries',
     title: 'Industries We Serve',
-    seoTitle: 'Industries We Serve – Industrial Oil Products',
+    seoTitle: 'Industries We Serve | Ranjana Group of Industries',
     description:
-        'RRBO for lubricant blenders and grease manufacturers, plus lubricants '
-        'and grease for industrial and automotive buyers across India.',
+        'Explore industrial sectors and applications served by Ranjana Group\'s re-refined base oil, lubricant oil and grease products.',
   );
 
   static const news = AppRoute(
     path: '/news',
     label: 'News',
     title: 'News & Insights',
+    seoTitle: 'News & Industry Insights | Ranjana Group of Industries',
     description:
-        'News, company updates and industry insights from Ranjana Group of Industries Private Limited, '
-        'a used oil re-refining and refined oil products company.',
+        'Read company updates and useful insights about used oil re-refining, base oil, industrial lubricants and grease.',
   );
 
   static const newsArticle = AppRoute(
@@ -148,10 +138,9 @@ abstract final class AppRoutes {
     path: '/contact',
     label: 'Contact',
     title: 'Contact Us',
-    seoTitle: 'Contact Us – Bulk RRBO, Lubricant & Grease Enquiries',
+    seoTitle: 'Contact Ranjana Group | Bulk Oil Product Enquiries',
     description:
-        'Request a quote for RRBO, lubricants or grease. Ranjana Group of '
-        'Industries, Plot B-95/96, MIDC Butibori, Nagpur. Call +91 9373307882.',
+        'Contact Ranjana Group of Industries in MIDC Butibori, Nagpur for RRBO, lubricant oil and grease enquiries, quotations and B2B supply.',
   );
 
   static const partner = AppRoute(

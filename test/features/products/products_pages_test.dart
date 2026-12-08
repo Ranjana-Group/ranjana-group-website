@@ -262,8 +262,7 @@ void main() {
       await _open(tester, '/products/base-oil', size: _desktop);
       expect(
         _seo(tester).meta.documentTitle,
-        'Re-Refined Base Oil (RRBO) Manufacturer – L, M, H Grades | '
-        'Ranjana Group of Industries',
+        'Re-Refined Base Oil (RRBO) Manufacturer | Ranjana Group',
       );
       expect(_seo(tester).meta.noIndex, isFalse);
       // Details are supplied: no "grades pending" placeholder.

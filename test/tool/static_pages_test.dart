@@ -65,13 +65,11 @@ void main() {
       expect(page('/').documentTitle, AppRoutes.home.seoTitle);
       expect(
         page('/about').documentTitle,
-        'About Us – Used Oil Re-Refining Company in Nagpur | '
-        'Ranjana Group of Industries',
+        'About Ranjana Group of Industries | Refined Oil Products',
       );
       expect(
         page('/products/base-oil').documentTitle,
-        'Re-Refined Base Oil (RRBO) Manufacturer – L, M, H Grades | '
-        'Ranjana Group of Industries',
+        'Re-Refined Base Oil (RRBO) Manufacturer | Ranjana Group',
       );
     });
   });
@@ -82,8 +80,8 @@ void main() {
       expect(
         html,
         contains(
-          '<title>About Us – Used Oil Re-Refining Company in Nagpur | '
-          'Ranjana Group of Industries</title>',
+          '<title>About Ranjana Group of Industries | Refined Oil Products'
+          '</title>',
         ),
       );
       expect(
