@@ -113,6 +113,31 @@ abstract final class AppEffects {
     ],
   );
 
+  // ---- Cards -------------------------------------------------------------------
+  /// Card hairline: 0.5 px, low-contrast navy (rgba(15, 35, 60, 0.10)).
+  static const double cardBorderWidth = 0.5;
+  static const cardBorderColor = Color(0x1A0F233C);
+
+  /// Hovered / focused card border: a touch more defined.
+  static const cardBorderColorHover = Color(0x330F233C);
+
+  /// Card hairline on navy surfaces.
+  static final cardBorderColorOnDark = AppColors.white.withValues(alpha: 0.14);
+
+  static const cardBorder = Border.fromBorderSide(
+    BorderSide(color: cardBorderColor, width: cardBorderWidth),
+  );
+  static const cardBorderHover = Border.fromBorderSide(
+    BorderSide(color: cardBorderColorHover, width: cardBorderWidth),
+  );
+  static const cardSide = BorderSide(
+    color: cardBorderColor,
+    width: cardBorderWidth,
+  );
+
+  /// Hover transition for cards (shadow + border only, no movement).
+  static const cardHoverDuration = Duration(milliseconds: 200);
+
   // ---- Shadows ---------------------------------------------------------------
   /// Resting card: barely-there lift that separates it from the page.
   static const cardShadow = [
@@ -122,7 +147,7 @@ abstract final class AppEffects {
 
   /// Hovered / focused card.
   static const cardShadowRaised = [
-    BoxShadow(color: Color(0x1A071D3A), blurRadius: 24, offset: Offset(0, 8)),
+    BoxShadow(color: Color(0x14071D3A), blurRadius: 18, offset: Offset(0, 6)),
   ];
 
   /// Hovered primary button: soft navy shadow (no coloured glow).

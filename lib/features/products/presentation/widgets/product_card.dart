@@ -96,9 +96,9 @@ class _ProductCardState extends ConsumerState<ProductCard> {
           decoration: BoxDecoration(
             color: AppColors.white,
             borderRadius: radius,
-            border: Border.all(
-              color: _raised ? AppColors.inputBorder : AppColors.border,
-            ),
+            border: _raised
+                ? AppEffects.cardBorderHover
+                : AppEffects.cardBorder,
             boxShadow: _raised
                 ? AppEffects.cardShadowRaised
                 : AppEffects.cardShadow,

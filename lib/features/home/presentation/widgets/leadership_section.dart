@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_effects.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/responsive/responsive.dart';
 import '../../../../core/widgets/section_heading.dart';
@@ -81,19 +82,11 @@ class _LeaderCard extends StatelessWidget {
       explicitChildNodes: true,
       child: Container(
         padding: const EdgeInsets.all(AppSpacing.lg),
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppColors.white,
-          borderRadius: const BorderRadius.all(
-            Radius.circular(AppSpacing.radiusMd),
-          ),
-          border: Border.all(color: AppColors.border),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColors.shadow,
-              blurRadius: 16,
-              offset: Offset(0, 6),
-            ),
-          ],
+          borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusMd)),
+          border: AppEffects.cardBorder,
+          boxShadow: AppEffects.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,

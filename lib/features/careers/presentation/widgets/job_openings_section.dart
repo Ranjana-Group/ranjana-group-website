@@ -4,6 +4,7 @@ import 'package:go_router/go_router.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_effects.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../app/theme/app_theme.dart';
 import '../../../../core/responsive/responsive.dart';
@@ -245,19 +246,11 @@ class JobCard extends StatelessWidget {
         padding: EdgeInsets.all(
           AppSpacing.cardPadding.resolve(context.breakpoint),
         ),
-        decoration: BoxDecoration(
+        decoration: const BoxDecoration(
           color: AppColors.white,
-          border: Border.all(color: AppColors.border),
-          borderRadius: const BorderRadius.all(
-            Radius.circular(AppSpacing.radiusMd),
-          ),
-          boxShadow: const [
-            BoxShadow(
-              color: AppColors.shadow,
-              blurRadius: 16,
-              offset: Offset(0, 4),
-            ),
-          ],
+          border: AppEffects.cardBorder,
+          borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusMd)),
+          boxShadow: AppEffects.cardShadow,
         ),
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -381,12 +374,10 @@ class _EmptyState extends StatelessWidget {
     return Container(
       width: double.infinity,
       padding: const EdgeInsets.all(AppSpacing.xl),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.white,
-        border: Border.all(color: AppColors.border),
-        borderRadius: const BorderRadius.all(
-          Radius.circular(AppSpacing.radiusMd),
-        ),
+        border: AppEffects.cardBorder,
+        borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusMd)),
       ),
       child: Column(
         children: [

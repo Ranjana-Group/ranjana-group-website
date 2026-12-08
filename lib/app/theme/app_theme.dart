@@ -258,7 +258,7 @@ abstract final class AppTheme {
         elevation: 0,
         margin: EdgeInsets.zero,
         shape: RoundedRectangleBorder(
-          side: BorderSide(color: AppColors.border),
+          side: AppEffects.cardSide,
           borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusLg)),
         ),
       ),

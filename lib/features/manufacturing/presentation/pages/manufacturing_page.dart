@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../../../app/router/app_routes.dart';
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_effects.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
 import '../../../../core/constants/site_images.dart';
@@ -153,12 +154,10 @@ class _PlantAddress extends StatelessWidget {
         horizontal: AppSpacing.md,
         vertical: AppSpacing.sm,
       ),
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.white,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(AppSpacing.radiusMd),
-        ),
-        border: Border.all(color: AppColors.border),
+        borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusMd)),
+        border: AppEffects.cardBorder,
       ),
       child: Row(
         children: [

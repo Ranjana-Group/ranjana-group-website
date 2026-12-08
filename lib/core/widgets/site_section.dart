@@ -31,19 +31,25 @@ enum SectionTone {
 
   /// Standard card surface on this tone: flat translucent white on navy;
   /// white with a hairline border and a soft shadow on light tones.
-  BoxDecoration cardDecoration({double radius = AppSpacing.radiusLg}) =>
-      BoxDecoration(
-        color: isDark
-            ? AppColors.white.withValues(alpha: 0.06)
-            : AppColors.white,
-        borderRadius: BorderRadius.all(Radius.circular(radius)),
-        border: Border.all(
-          color: isDark
-              ? AppColors.white.withValues(alpha: 0.12)
-              : AppColors.border,
-        ),
-        boxShadow: isDark ? null : AppEffects.cardShadow,
-      );
+  /// [hovered] deepens the border and shadow slightly (desktop hover).
+  BoxDecoration cardDecoration({
+    double radius = AppSpacing.radiusLg,
+    bool hovered = false,
+  }) => BoxDecoration(
+    color: isDark ? AppColors.white.withValues(alpha: 0.06) : AppColors.white,
+    borderRadius: BorderRadius.all(Radius.circular(radius)),
+    border: isDark
+        ? Border.all(
+            color: hovered
+                ? AppColors.white.withValues(alpha: 0.24)
+                : AppEffects.cardBorderColorOnDark,
+            width: AppEffects.cardBorderWidth,
+          )
+        : (hovered ? AppEffects.cardBorderHover : AppEffects.cardBorder),
+    boxShadow: isDark
+        ? null
+        : (hovered ? AppEffects.cardShadowRaised : AppEffects.cardShadow),
+  );
 
   static SectionTone of(BuildContext context) =>
       context.dependOnInheritedWidgetOfExactType<SectionToneScope>()?.tone ??

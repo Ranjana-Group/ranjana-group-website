@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../../../app/theme/app_colors.dart';
+import '../../../../app/theme/app_effects.dart';
 import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
 import '../../../../core/responsive/responsive.dart';
@@ -37,19 +38,13 @@ class LegalDocumentView extends StatelessWidget {
               child: Container(
                 key: const Key('legal-document'),
                 padding: EdgeInsets.all(pad),
-                decoration: BoxDecoration(
+                decoration: const BoxDecoration(
                   color: AppColors.white,
-                  borderRadius: const BorderRadius.all(
+                  borderRadius: BorderRadius.all(
                     Radius.circular(AppSpacing.radiusLg),
                   ),
-                  border: Border.all(color: AppColors.border),
-                  boxShadow: const [
-                    BoxShadow(
-                      color: AppColors.shadow,
-                      blurRadius: 24,
-                      offset: Offset(0, 8),
-                    ),
-                  ],
+                  border: AppEffects.cardBorder,
+                  boxShadow: AppEffects.cardShadow,
                 ),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,7 +166,7 @@ class _Contents extends StatelessWidget {
       decoration: const BoxDecoration(
         color: AppColors.surfaceMuted,
         borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusMd)),
-        border: Border.fromBorderSide(BorderSide(color: AppColors.border)),
+        border: AppEffects.cardBorder,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,

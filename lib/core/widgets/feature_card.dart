@@ -3,13 +3,14 @@ import 'package:flutter/material.dart';
 import '../../app/theme/app_colors.dart';
 import '../../app/theme/app_spacing.dart';
 import '../responsive/responsive.dart';
+import 'card_surface.dart';
 import 'site_section.dart';
 
 /// Content for a [FeatureCard]: icon, title, body.
 typedef FeatureItem = ({IconData icon, String title, String body});
 
-/// Icon + title + body card (16 px corners, hairline border, soft shadow on
-/// light tones; flat translucent on navy).
+/// Icon + title + body card on a [CardSurface] (16 px corners, 0.5 px
+/// hairline, soft shadow on light tones; flat translucent on navy).
 class FeatureCard extends StatelessWidget {
   const FeatureCard({
     super.key,
@@ -36,8 +37,7 @@ class FeatureCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final dark = tone.isDark;
 
-    return DecoratedBox(
-      decoration: tone.cardDecoration(),
+    return CardSurface(
       child: Padding(
         padding: EdgeInsets.all(
           AppSpacing.cardPadding.resolve(context.breakpoint),

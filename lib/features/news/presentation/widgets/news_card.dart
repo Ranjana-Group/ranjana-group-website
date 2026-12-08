@@ -7,6 +7,7 @@ import '../../../../app/theme/app_spacing.dart';
 import '../../../../core/constants/company_info.dart';
 import '../../../../core/constants/site_images.dart';
 import '../../../../core/responsive/responsive.dart';
+import '../../../../core/widgets/card_surface.dart';
 import '../../../../core/widgets/site_image_view.dart';
 import '../../domain/news.dart';
 import '../news_providers.dart';
@@ -22,54 +23,57 @@ class NewsCard extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     final path = AppRoutes.newsArticlePath(article.slug);
 
-    return Card(
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: () => context.go(path),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.stretch,
-          children: [
-            NewsImage(article: article, aspectRatio: 16 / 9),
-            Padding(
-              padding: EdgeInsets.all(
-                AppSpacing.cardPadding.resolve(context.breakpoint),
-              ),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  NewsMetaLine(article: article),
-                  const SizedBox(height: AppSpacing.xs),
-                  Semantics(
-                    container: true,
-                    header: true,
-                    child: Text(article.title, style: text.titleLarge),
-                  ),
-                  const SizedBox(height: AppSpacing.xs),
-                  Text(article.summary, style: text.bodyMedium),
-                  const SizedBox(height: AppSpacing.md),
-                  Row(
-                    children: [
-                      Flexible(
-                        child: Text(
-                          'Read article',
-                          semanticsLabel: 'Read article: ${article.title}',
-                          style: text.labelLarge?.copyWith(
-                            color: AppColors.accentText,
+    return CardSurface(
+      clip: true,
+      child: Material(
+        type: MaterialType.transparency,
+        child: InkWell(
+          onTap: () => context.go(path),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.stretch,
+            children: [
+              NewsImage(article: article, aspectRatio: 16 / 9),
+              Padding(
+                padding: EdgeInsets.all(
+                  AppSpacing.cardPadding.resolve(context.breakpoint),
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    NewsMetaLine(article: article),
+                    const SizedBox(height: AppSpacing.xs),
+                    Semantics(
+                      container: true,
+                      header: true,
+                      child: Text(article.title, style: text.titleLarge),
+                    ),
+                    const SizedBox(height: AppSpacing.xs),
+                    Text(article.summary, style: text.bodyMedium),
+                    const SizedBox(height: AppSpacing.md),
+                    Row(
+                      children: [
+                        Flexible(
+                          child: Text(
+                            'Read article',
+                            semanticsLabel: 'Read article: ${article.title}',
+                            style: text.labelLarge?.copyWith(
+                              color: AppColors.accentText,
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(width: AppSpacing.xs),
-                      const Icon(
-                        Icons.arrow_forward,
-                        size: 18,
-                        color: AppColors.accentText,
-                      ),
-                    ],
-                  ),
-                ],
+                        const SizedBox(width: AppSpacing.xs),
+                        const Icon(
+                          Icons.arrow_forward,
+                          size: 18,
+                          color: AppColors.accentText,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );

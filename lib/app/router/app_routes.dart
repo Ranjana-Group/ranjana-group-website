@@ -48,7 +48,7 @@ abstract final class AppRoutes {
     seoTitle:
         'Ranjana Group of Industries | RRBO, Base Oil, Lubricants & Grease',
     description:
-        'Explore re-refined base oil (RRBO), lubricant oil and industrial grease from Ranjana Group of Industries, based in MIDC Butibori, Nagpur. Enquire for B2B supply across India.',
+        'Re-refined base oil (RRBO), lubricant oil and industrial grease from Ranjana Group of Industries, MIDC Butibori, Nagpur. B2B supply across India.',
   );
 
   static const about = AppRoute(

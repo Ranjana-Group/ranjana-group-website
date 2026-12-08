@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../app/theme/app_colors.dart';
+import '../../app/theme/app_effects.dart';
 import '../../app/theme/app_spacing.dart';
 import '../responsive/responsive.dart';
 import 'feature_card.dart';
@@ -74,19 +75,11 @@ class _Card extends StatelessWidget {
     final text = Theme.of(context).textTheme;
     return Container(
       clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
+      decoration: const BoxDecoration(
         color: AppColors.white,
-        borderRadius: const BorderRadius.all(
-          Radius.circular(AppSpacing.radiusLg),
-        ),
-        border: Border.all(color: AppColors.border),
-        boxShadow: const [
-          BoxShadow(
-            color: AppColors.shadow,
-            blurRadius: 20,
-            offset: Offset(0, 8),
-          ),
-        ],
+        borderRadius: BorderRadius.all(Radius.circular(AppSpacing.radiusLg)),
+        border: AppEffects.cardBorder,
+        boxShadow: AppEffects.cardShadow,
       ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
