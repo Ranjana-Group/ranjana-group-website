@@ -106,9 +106,9 @@ export const products: Product[] = [
 /** Search-result titles and descriptions per product. */
 export const productSeo: Record<string, { title: string; description: string }> = {
   "base-oil": {
-    title: "Re-Refined Base Oil (RRBO) – Light, Medium & Heavy Grades | Ranjana Group",
+    title: "RRBO Base Oil – Light, Medium & Heavy Grades | Ranjana Group",
     description:
-      "Explore Light, Medium and Heavy grade re-refined base oil (RRBO) from Ranjana Group of Industries, MIDC Butibori, Nagpur. Contact us for product details and bulk enquiries.",
+      "Light, Medium and Heavy grade RRBO from Ranjana Group, Butibori, Nagpur. Contact us for product details and bulk supply enquiries.",
   },
   lubricants: {
     title: "Industrial & Automotive Lubricant Oil | Ranjana Group",
