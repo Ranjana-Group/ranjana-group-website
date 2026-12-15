@@ -1,67 +1,34 @@
-# Ranjana Group — Corporate Website (Flutter Web)
+# Ranjana Group website (Next.js)
 
-B2B corporate and product-catalogue website for Ranjana Group (used oil
-re-refining and refined oil products).
-
-## Toolchain
-
-- Flutter 3.41.5 (stable), Dart 3.11.3
-- Riverpod (DI/state), GoRouter (routing), Dio (future API), url_launcher, `web`
-
-## Commands
+Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4. Every page is prerendered; there is no backend.
 
 ```bash
-flutter pub get
-flutter analyze
-flutter test
-flutter run -d chrome
-flutter build web --release
+npm install
+npm run dev        # development, http://localhost:3000
+npm run build      # production build
+npm run start      # serve the production build
+npm run typecheck
+npm run lint
+npm run test:e2e   # browser tests; run `npm run build` first (needs Google Chrome)
 ```
 
-## Project structure
+The browser tests block EmailJS, so they never send real email. Forms used by hand on a local server DO send real email.
 
-```
-lib/
-  app/        app root, theme (design tokens), router (Phase 2)
-  core/       constants, responsive utilities, errors, network, utils, shared widgets
-  features/   feature-first modules (data / domain / presentation where needed)
-test/         mirrors lib/; test/helpers/responsive_harness.dart = layout checks
-              at 320–1920px, portrait/landscape, 1x/2x text scale
-```
+## Where things are
 
-## Content rules (mandatory)
+| To change | Edit |
+|---|---|
+| Page text | `src/data/content.ts` |
+| Products | `src/data/products.ts` |
+| News | `src/data/news.ts` |
+| Job openings | `publishedJobOpenings` in `src/data/careers.ts` |
+| Legal pages | `src/data/legal.ts` |
+| Company facts, phone, email, social links | `src/config/site.ts` |
+| Page titles and descriptions, menus | `src/config/routes.ts` |
+| Keywords, share images, related links, last-change dates | `src/config/seo.config.ts` |
+| Photos | `public/images`, registered in `src/data/images.ts` (use a new file name when replacing one) |
+| Colours, type, spacing | `src/app/globals.css` |
 
-- **No invented company facts.** All business data lives in
-  `lib/core/constants/company_info.dart`. Unknown values are `null` and render
-  as `PLACEHOLDER — BUSINESS DATA REQUIRED`.
-- Sample products and news are labelled **DEMO DATA** in the UI.
-- Certifications are only shown once verified documents are supplied.
-- The enquiry form uses a mock submission and tells the user explicitly that
-  nothing was sent, until a real backend is connected.
+Settings are listed in `.env.example`; copy it to `.env.local`. Never commit `.env` files.
 
-## Design tokens
-
-- Colours: `lib/app/theme/app_colors.dart` (contrast verified by tests).
-  Raw gold `#C99A3B` is for fills/accents only, never text on light
-  backgrounds — use `AppColors.goldText`.
-- Typography: Poppins (headings and body), bundled in `assets/fonts`
-  (SIL OFL), responsive sizes per breakpoint.
-- Brand icons (social media, WhatsApp): Font Awesome Free, CC BY 4.0 — see
-  `THIRD_PARTY_NOTICES.md`.
-- Breakpoints: xs <375, mobile <600, tablet <1024, laptop <1440,
-  desktop <1920, xl ≥1920.
-
-## Social media & WhatsApp configuration
-
-- WhatsApp number: `CompanyInfo.whatsappNumber` (international format,
-  e.g. `+91 …`); default chat message: `lib/core/constants/whatsapp_config.dart`.
-- Social profile URLs: `lib/core/constants/social_links.dart`.
-- Until verified values are entered, production builds hide the floating
-  WhatsApp button and all social icons; preview builds
-  (`--dart-define=PREVIEW_UNVERIFIED=true`) show disabled, labelled
-  placeholders.
-
-## Hosting
-
-Firebase Hosting configuration is isolated in `hosting/firebase/` (see its README). Build with `./hosting/firebase/build.ps1`. Nothing is deployed automatically.
-
+See `SEO_STRATEGY.md` for how search optimization works, `MIGRATION_REPORT.md` for migration status and `DEPLOYMENT.md` for going live.
