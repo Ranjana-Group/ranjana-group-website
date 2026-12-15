@@ -33,9 +33,8 @@ class HeroCarouselSection extends ConsumerWidget {
     if (header == null) return carousel(0);
     return ValueListenableBuilder<double>(
       valueListenable: header.height,
-      builder: (_, h, _) => header.extendBehindHeader
-          ? carousel(h)
-          : carousel(0, above: h),
+      builder: (_, h, _) =>
+          header.extendBehindHeader ? carousel(h) : carousel(0, above: h),
     );
   }
 }

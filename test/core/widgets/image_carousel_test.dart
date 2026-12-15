@@ -20,9 +20,8 @@ String _shown(WidgetTester tester) =>
     (tester.widgetList<Semantics>(find.byType(Semantics)))
         .map((s) => s.properties.label)
         .firstWhere(
-          (l) => SiteImages.productionInfrastructureGallery.any(
-            (i) => i.alt == l,
-          ),
+          (l) =>
+              SiteImages.productionInfrastructureGallery.any((i) => i.alt == l),
           orElse: () => '',
         )!;
 
