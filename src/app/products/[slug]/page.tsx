@@ -49,6 +49,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const category = distinctCategoryLabel(product);
   const tds = product.documents.find((d) => d.type.code === "TDS");
   const related = relatedProducts(product);
+  const hasApplicationOrPackaging = product.applications.length > 0 || product.packaging.length > 0;
 
   return (
     <>
@@ -156,12 +157,14 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
           <SpecificationsTable rows={product.specifications} />
         </div>
       </Section>
-      <Section label="Applications and packaging">
-        <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2">
-          <ListBlock title="Applications" icon={listIcons.applications} items={product.applications} />
-          <ListBlock title="Packaging options" icon={listIcons.packaging} items={product.packaging} />
-        </div>
-      </Section>
+      {hasApplicationOrPackaging ? (
+        <Section label="Applications and packaging">
+          <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2">
+            <ListBlock title="Applications" icon={listIcons.applications} items={product.applications} />
+            <ListBlock title="Packaging options" icon={listIcons.packaging} items={product.packaging} />
+          </div>
+        </Section>
+      ) : null}
       <Section tone="grey" label="Documents">
         <SectionHeading eyebrow="Downloads" title="TDS & SDS documents" />
         <div className="mt-6">
@@ -180,7 +183,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
       <CtaBand
         label="Product enquiry"
         title={`Interested in ${product.name}?`}
-        body="Tell us the grade, quantity, packaging and delivery location you need, and our team will respond with a quotation."
+        body="Tell us the grade, quantity and delivery location you need, and our team will respond to your enquiry."
         primary={{ label: "Request a Quote", href: contactPath(product.slug) }}
         secondary={{ label: "View All Products", href: routes.products.path }}
       />
