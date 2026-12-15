@@ -4,18 +4,11 @@ import 'product_data_source.dart';
 /// RANJANA GROUP PRODUCT CATALOGUE
 ///
 /// Product categories SUPPLIED BY RANJANA GROUP: Base Oil, Lubricants,
-/// Grease. Each category is currently one catalogue entry (its page is
-/// `/products/<slug>`); individual grades/products can be added later.
+/// Grease. The Light, Medium and Heavy RRBO grades are confirmed. Base Oil
+/// technical specifications, applications, packaging and TDS/SDS documents
+/// remain pending until verified information is supplied.
 ///
-/// Everything beyond the names is NOT YET SUPPLIED and is flagged
-/// `contentPending: true`, so the UI marks it as a placeholder:
-/// * descriptions are neutral "to be supplied" text,
-/// * grades, specifications, applications and packaging are empty,
-/// * TDS/SDS documents have no file ("Document pending"),
-/// * images are SAMPLE stock photos (see assets/images/sample/CREDITS.md).
-///
-/// Do not add technical values, grades or claims unless supplied and
-/// verified by Ranjana Group of Industries Private Limited.
+/// Do not add technical values or unverified product claims.
 /// ===========================================================================
 class CatalogueProductDataSource implements ProductDataSource {
   const CatalogueProductDataSource();
@@ -43,16 +36,18 @@ class CatalogueProductDataSource implements ProductDataSource {
     required String image,
     required String description,
     required List<String> applications,
+    List<String> grades = const [],
+    bool contentPending = false,
   }) => {
     'slug': slug,
     'name': name,
     'category': slug,
     'featured': true,
-    'contentPending': false,
+    'contentPending': contentPending,
     'shortDescription': description,
     'fullDescription': description,
     'image': image,
-    'grades': <String>[],
+    'grades': grades,
     'applications': applications,
     'packaging': <String>[],
     'specifications': <Map<String, dynamic>>[],
@@ -65,13 +60,11 @@ class CatalogueProductDataSource implements ProductDataSource {
       name: 'Re-Refined Base Oil (RRBO)',
       image: 'assets/images/products/base-oil.webp',
       description:
-          'Sustainable, high-purity base stocks in L, M, and H grades meeting '
-          'strict specification standards for B2B formulators.',
-      applications: [
-        'Lubricant blenders',
-        'Grease manufacturers',
-        'Specialty fluids',
-      ],
+          'Ranjana Group of Industries offers Re-Refined Base Oil (RRBO) '
+          'in Light, Medium and Heavy grades. Located at MIDC Butibori, '
+          'Nagpur, Maharashtra, the company welcomes business enquiries '
+          'for product details and bulk supply requirements.',
+      grades: const ['Light', 'Medium', 'Heavy'],
     ),
     _category(
       slug: 'lubricants',
@@ -85,6 +78,7 @@ class CatalogueProductDataSource implements ProductDataSource {
         'Manufacturing plants',
         'Industrial equipment',
       ],
+      contentPending: true,
     ),
     _category(
       slug: 'grease',
@@ -94,6 +88,7 @@ class CatalogueProductDataSource implements ProductDataSource {
           'High-consistency lubricating greases formulated to prevent friction, '
           'corrosion, and wear in demanding mechanical systems.',
       applications: ['Bearings', 'Gears', 'Heavy-duty industrial machinery'],
+      contentPending: true,
     ),
   ];
 }
