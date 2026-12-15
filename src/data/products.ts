@@ -1,7 +1,7 @@
 /**
- * Product catalogue (ported from catalogue_data_source.dart and seo_copy.dart).
- * One product per category; grades, packaging, specifications and documents
- * are pending verified data and render their "pending" states.
+ * Product catalogue. RRBO Light, Medium and Heavy grades are confirmed.
+ * Technical specifications, applications, packaging and product documents
+ * remain pending verified information from Ranjana Group.
  */
 import type { StaticImageData } from "next/image";
 
@@ -57,6 +57,7 @@ const product = (p: {
   image: { src: StaticImageData; alt: string };
   description: string;
   applications: string[];
+  grades?: string[];
 }): Product => ({
   slug: p.slug,
   name: p.name,
@@ -65,7 +66,7 @@ const product = (p: {
   fullDescription: p.description,
   image: p.image.src,
   imageAlt: p.image.alt,
-  grades: [],
+  grades: p.grades ?? [],
   applications: p.applications,
   packaging: [],
   specifications: [],
@@ -80,8 +81,9 @@ export const products: Product[] = [
     name: "Re-Refined Base Oil (RRBO)",
     image: images.baseOil,
     description:
-      "Sustainable, high-purity base stocks in L, M, and H grades meeting strict specification standards for B2B formulators.",
-    applications: ["Lubricant blenders", "Grease manufacturers", "Specialty fluids"],
+      "Ranjana Group of Industries offers Re-Refined Base Oil (RRBO) in Light, Medium and Heavy grades. Located at MIDC Butibori, Nagpur, Maharashtra, the company welcomes business enquiries for product details and bulk supply requirements.",
+    grades: ["Light", "Medium", "Heavy"],
+    applications: [],
   }),
   product({
     slug: "lubricants",
@@ -101,12 +103,12 @@ export const products: Product[] = [
   }),
 ];
 
-/** Search-result titles and descriptions per product (seo_copy.dart). */
+/** Search-result titles and descriptions per product. */
 export const productSeo: Record<string, { title: string; description: string }> = {
   "base-oil": {
-    title: "Re-Refined Base Oil (RRBO) Manufacturer | Ranjana Group",
+    title: "Re-Refined Base Oil (RRBO) – Light, Medium & Heavy Grades | Ranjana Group",
     description:
-      "Discover re-refined base oil (RRBO) in Light, Medium and Heavy grades from Ranjana Group's MIDC Butibori, Nagpur facility. Contact us for bulk enquiries.",
+      "Explore Light, Medium and Heavy grade re-refined base oil (RRBO) from Ranjana Group of Industries, MIDC Butibori, Nagpur. Contact us for product details and bulk enquiries.",
   },
   lubricants: {
     title: "Industrial & Automotive Lubricant Oil | Ranjana Group",
