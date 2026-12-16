@@ -1,5 +1,5 @@
 import { ArrowRight, Images, Trophy } from "lucide-react";
-import Image, { getImageProps } from "next/image";
+import Image from "next/image";
 import Link from "next/link";
 
 import { ArrowLink } from "@/components/common/ArrowLink";
@@ -25,26 +25,22 @@ import { WhoWeAreGallery } from "./WhoWeAreGallery";
 
 /**
  * Homepage banner: finished artwork (text is part of the image), shown
- * full width at its own aspect ratio below the solid header. Phones get the
- * 1280 px version, wider screens the 2400 px one (art direction).
+ * full width at its own aspect ratio below the solid header.
  */
 export function HeroBanner() {
-  const common = { alt: homeBanner.alt, sizes: "100vw", preload: true, fetchPriority: "high" as const };
-  const { props: wide } = getImageProps({ ...common, src: homeBanner.wide });
-  const {
-    props: { srcSet: mobileSrcSet, ...mobile },
-  } = getImageProps({ ...common, src: homeBanner.mobile });
   return (
     <section aria-label="Ranjana Group of Industries Private Limited highlights" className="bg-primary">
       <h1 className="sr-only">
         Ranjana Group of Industries Private Limited: re-refined base oil (RRBO), lubricant oil and grease manufacturer
       </h1>
-      <picture>
-        <source media="(min-width: 600px)" srcSet={wide.srcSet} sizes="100vw" />
-        <source media="(max-width: 599px)" srcSet={mobileSrcSet} sizes="100vw" />
-        {/* eslint-disable-next-line jsx-a11y/alt-text -- alt comes from getImageProps */}
-        <img {...mobile} className="block h-auto w-full" style={{ aspectRatio: `${homeBanner.wide.width} / ${homeBanner.wide.height}` }} />
-      </picture>
+      <Image
+        src={homeBanner.src}
+        alt={homeBanner.alt}
+        sizes="100vw"
+        preload
+        fetchPriority="high"
+        className="block h-auto w-full"
+      />
     </section>
   );
 }

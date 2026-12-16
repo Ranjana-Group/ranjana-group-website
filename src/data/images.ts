@@ -22,8 +22,7 @@ import whoWeAre3 from "../../public/images/about/who-we-are-3-dec26.webp";
 import whoWeAre4 from "../../public/images/about/who-we-are-4-dec26.webp";
 import heroLaboratory from "../../public/images/hero-laboratory.webp";
 import heroPlant from "../../public/images/hero-plant.webp";
-import bannerWide from "../../public/images/hero-banner-dec26d.webp";
-import bannerMobile from "../../public/images/hero-banner-dec26d-mobile.webp";
+import heroBanner from "../../public/images/hero-banner-dec26e.webp";
 import aboutBanner from "../../public/images/about/about-banner.webp";
 import qualityBanner from "../../public/images/about/quality-banner.webp";
 import refineryOverview from "../../public/images/about/refinery-overview-dec26.webp";
@@ -100,10 +99,9 @@ export const images = {
   logo: img(logo, "Ranjana Group of Industries Private Limited logo"),
 } as const;
 
-/** Homepage banner (finished artwork with built-in text), 2400×1029 / mobile 1280 px. */
+/** Homepage banner (finished artwork with built-in text), 1600×685. */
 export const homeBanner = {
-  wide: bannerWide,
-  mobile: bannerMobile,
+  src: heroBanner,
   alt: "India's leading manufacturer of Re-Refined Base Oil (RRBO), high-performance lubricants and grease: oil samples and grease in a re-refining plant",
 };
 
