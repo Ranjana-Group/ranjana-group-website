@@ -2,19 +2,24 @@ import { defineConfig } from "@playwright/test";
 
 const PORT = 3100;
 
-/** Runs against the production build (`npm run build` first) in installed Chrome. */
+/**
+ * Runs in installed Chrome against the built site (`npm run build` first) on
+ * the Firebase emulator, or against a deployed copy when BASE_URL is set.
+ */
+const deployed = process.env.BASE_URL;
+
 export default defineConfig({
   testDir: "./e2e",
   fullyParallel: true,
   workers: 4,
   reporter: "list",
   use: {
-    baseURL: `http://localhost:${PORT}`,
+    baseURL: deployed ?? `http://localhost:${PORT}`,
     channel: "chrome",
     viewport: { width: 1440, height: 900 },
   },
-  webServer: {
-    command: `npm run start -- -p ${PORT}`,
+  webServer: deployed ? undefined : {
+    command: "npm run start",
     url: `http://localhost:${PORT}`,
     reuseExistingServer: false,
   },

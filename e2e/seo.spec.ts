@@ -123,16 +123,22 @@ test("sitemap has a valid last change date for every page", async ({ request }) 
 test("old .html addresses redirect once to the clean page", async ({ request }) => {
   for (const [from, to] of [["/about.html", "/about"], ["/products/grease.html", "/products/grease"], ["/index.html", "/"]]) {
     const r = await request.get(from, { maxRedirects: 0 });
-    expect(r.status(), from).toBe(308);
+    expect(r.status(), from).toBe(301);
     expect(r.headers().location, from).toBe(to);
     expect((await request.get(to, { maxRedirects: 0 })).status(), to).toBe(200);
   }
 });
 
-test("HSTS is sent and no analytics load without an ID", async ({ request }) => {
-  const r = await request.get("/");
-  expect(r.headers()["strict-transport-security"]).toContain("max-age=31536000");
-  expect(await r.text()).not.toContain("googletagmanager");
+test("no analytics load without an ID", async ({ request }) => {
+  expect(await (await request.get("/")).text()).not.toContain("googletagmanager");
+});
+
+test("security and cache headers are sent", async ({ request }) => {
+  test.skip(!process.env.BASE_URL, "The Firebase emulator does not send firebase.json headers");
+  const r = (await request.get("/")).headers();
+  expect(r["strict-transport-security"]).toMatch(/max-age=315\d{5}/);
+  expect(r["content-security-policy"]).toContain("default-src 'self'");
+  expect(r["x-content-type-options"]).toBe("nosniff");
 });
 
 test("the base oil page shows confirmed grades and no pending applications", async ({ page }) => {

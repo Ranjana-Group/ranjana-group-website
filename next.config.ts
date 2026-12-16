@@ -1,48 +1,20 @@
 import type { NextConfig } from "next";
 
 /**
- * Static corporate site: every page is prerendered at build time.
- * Cache Components is intentionally off: there is no request-time data,
- * and unknown product / article slugs must return a real 404
- * (`dynamicParams = false`), which Cache Components does not support.
+ * Static export for Firebase Hosting: `npm run build` writes plain files to
+ * out/. Redirects, security headers and caching are in firebase.json, because
+ * a static export has no Next.js server. Unknown slugs return a real 404.
  */
-const securityHeaders = [
-  // Same value the live Firebase site sends.
-  { key: "Strict-Transport-Security", value: "max-age=31536000" },
-  { key: "X-Content-Type-Options", value: "nosniff" },
-  { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
-  { key: "X-Frame-Options", value: "SAMEORIGIN" },
-  {
-    key: "Permissions-Policy",
-    value: "camera=(), microphone=(), geolocation=(), interest-cohort=()",
-  },
-];
-
 const nextConfig: NextConfig = {
+  output: "export",
   reactStrictMode: true,
-  poweredByHeader: false,
   images: {
+    // Resized copies are made at build time by scripts/postbuild.mjs.
+    loader: "custom",
+    loaderFile: "./src/lib/image-loader.ts",
+    deviceSizes: [640, 828, 1200, 1600, 2400],
+    imageSizes: [128, 256, 384],
     qualities: [50, 75],
-    formats: ["image/avif", "image/webp"],
-    // A year: image URLs change whenever a photo is replaced (new file name).
-    minimumCacheTTL: 31536000,
-  },
-  async headers() {
-    return [{ source: "/:path*", headers: securityHeaders }];
-  },
-  async redirects() {
-    return [
-      // Canonical host is the bare domain (matches the live Firebase site).
-      {
-        source: "/:path*",
-        has: [{ type: "host", value: "www.ranjanaindustries.com" }],
-        destination: "https://ranjanaindustries.com/:path*",
-        permanent: true,
-      },
-      // Firebase served clean URLs: keep old .html variants working.
-      { source: "/index.html", destination: "/", permanent: true },
-      { source: "/:path*.html", destination: "/:path*", permanent: true },
-    ];
   },
   turbopack: {
     rules: {

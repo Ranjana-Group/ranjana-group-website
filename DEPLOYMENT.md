@@ -1,29 +1,39 @@
-# Deployment (Vercel)
+# Deployment (Firebase Hosting)
 
-Nothing here has been done yet. The live site is still the Flutter build on Firebase, and no DNS or hosting setting was changed.
+The site is a static export: `npm run build` writes everything to `out/`, and `firebase.json` holds the redirects, security headers and caching.
 
-## 1. Preview
+| Firebase project | Address | Use |
+| --- | --- | --- |
+| `ranjana-group-website` | `ranjanaindustries.com` | Live site. Still the old Flutter version |
+| `ranjana-group` | `ranjana-group.web.app` | Testing and previews |
 
-1. Push to GitHub. The old Flutter source and its Firebase workflow are no longer in this repository, so a push does not update the live Firebase site. They remain in the Git history (commit `fa5748b`).
-2. In Vercel, import the GitHub repository and leave **Root Directory** empty. Vercel detects Next.js; keep the default build settings.
-3. Add the variables from `.env.example`. Leave `NEXT_PUBLIC_PREVIEW` empty in production.
-4. Open the preview address and check the pages and forms.
+## Preview
 
-The EmailJS account may restrict allowed domains. If it does, add the preview and production domains there.
+```bash
+npm run build
+firebase hosting:channel:deploy nextjs-preview --expires 30d --project ranjana-group
+```
 
-## 2. Before going live
+The command prints a temporary address. Firebase keeps preview addresses out of search engines. To run the browser tests against it, set `BASE_URL` to that address and run `npm run test:e2e`.
 
-- Update the Privacy Policy and Terms (`src/data/legal.ts`): they name `ranjana-group.web.app` and Google Firebase hosting.
-- Send one real enquiry and one real quote from the preview and confirm both arrive.
-- Decide whether the demo news articles and the Industries placeholders should go live.
+## Going live
 
-## 3. Going live
+This replaces the Flutter site. No DNS change is needed, because the domain already points to this Firebase project.
 
-1. In Vercel, add `ranjanaindustries.com` and `www.ranjanaindustries.com`. Keep the bare domain as primary.
-2. Write down the current DNS records, then change them to the values Vercel shows.
-3. Check https, the www redirect, `/sitemap.xml` and `/robots.txt`.
-4. Resubmit the sitemap in Google Search Console.
+1. Send one real enquiry and one real quote from the preview and confirm both arrive. If EmailJS restricts domains, allow the preview address.
+2. Decide whether the demo news articles and Industries placeholders should go live.
+3. Deploy with an account that has the Firebase Hosting Admin role on `ranjana-group-website`:
+
+   ```bash
+   npm run build
+   firebase deploy --only hosting --project ranjana-group-website
+   ```
+
+4. Check the home page, a product page, `/sitemap.xml`, `/robots.txt` and the `www` redirect. The `www` redirect is set in the Firebase console, not in `firebase.json`.
+5. Follow `SEO_DEPLOYMENT_CHECKLIST.md`.
+
+There is no automatic deployment. The old GitHub workflow was removed with the Flutter source and remains in the Git history (commit `fa5748b`).
 
 ## Rollback
 
-Restore the previous DNS records. Keep the Firebase site running until the new site has proved stable.
+In the Firebase console, open Hosting for `ranjana-group-website`, find the previous release and choose **Rollback**.
