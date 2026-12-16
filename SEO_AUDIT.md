@@ -24,7 +24,9 @@ Date: 15 December 2026. Tested on the local production build. The site is not de
 | Mobile layout | Pass | No sideways scrolling at 375, 768 and 1440 px |
 | Core Web Vitals, lab | **Mostly pass** | Banner is slower than target on three mobile pages, see below |
 
-All 86 browser tests pass, as do the type check, lint and build.
+All 88 browser tests pass, as do the type check, lint and build.
+
+**Update, 16 December 2026:** the RRBO page now lists confirmed Light, Medium and Heavy grades, with a new title and description. Its applications are hidden until confirmed. Browser tests were run again after this change; Lighthouse was not.
 
 ## Lighthouse
 

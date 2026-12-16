@@ -134,3 +134,11 @@ test("HSTS is sent and no analytics load without an ID", async ({ request }) => 
   expect(r.headers()["strict-transport-security"]).toContain("max-age=31536000");
   expect(await r.text()).not.toContain("googletagmanager");
 });
+
+test("the base oil page shows confirmed grades and no pending applications", async ({ page }) => {
+  await page.goto("/products/base-oil");
+  for (const g of ["Light", "Medium", "Heavy"]) await expect(page.getByRole("listitem").getByText(g, { exact: true })).toBeVisible();
+  await expect(page.getByRole("region", { name: "Applications and packaging" })).toHaveCount(0);
+  await page.goto("/products");
+  await expect(page.getByRole("list", { name: "Available grades: Light, Medium, Heavy" })).toBeVisible();
+});

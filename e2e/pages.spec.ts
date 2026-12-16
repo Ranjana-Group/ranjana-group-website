@@ -40,7 +40,7 @@ for (const path of [...paths, ...demoNews]) {
 }
 
 test("titles and descriptions match docs/seo-metadata.json", async ({ request }) => {
-  const raw = JSON.parse(readFileSync(join(__dirname, "../../docs/seo-metadata.json"), "utf8"));
+  const raw = JSON.parse(readFileSync(join(__dirname, "../docs/seo-metadata.json"), "utf8"));
   const found: { path: string; title: string; description: string }[] = [];
   const walk = (o: unknown, key = "") => {
     if (!o || typeof o !== "object") return;

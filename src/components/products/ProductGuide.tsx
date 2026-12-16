@@ -2,6 +2,7 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 
 import { productPath, routes } from "@/config/routes";
+import { cn } from "@/lib/cn";
 
 const A = ({ href, children }: { href: string; children: ReactNode }) => (
   <Link href={href} className="text-link">
@@ -57,8 +58,8 @@ const guides: Record<string, { title: string; body: ReactNode }[]> = {
           required and your delivery location. Our team can discuss product
           availability and the information needed for your requirement. You
           can also read about our{" "}
-          <A href={routes.manufacturing.path}>manufacturing operations</A> or
-          <A href={productPath("lubricants")}> related lubricant products</A>.
+          <A href={routes.manufacturing.path}>manufacturing operations</A> or{" "}
+          <A href={productPath("lubricants")}>related lubricant products</A>.
         </>
       ),
     },
@@ -137,9 +138,10 @@ const guides: Record<string, { title: string; body: ReactNode }[]> = {
 };
 
 export function ProductGuide({ slug }: { slug: string }) {
+  const items = guides[slug] ?? [];
   return (
-    <div className="mt-6 grid grid-cols-1 gap-8 laptop:grid-cols-3">
-      {(guides[slug] ?? []).map((g) => (
+    <div className={cn("mt-6 grid grid-cols-1 gap-8", items.length === 4 ? "tablet:grid-cols-2" : "laptop:grid-cols-3")}>
+      {items.map((g) => (
         <div key={g.title}>
           <h3 className="h4">{g.title}</h3>
           <p className="mt-2 text-body">{g.body}</p>

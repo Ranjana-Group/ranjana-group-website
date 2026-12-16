@@ -60,6 +60,7 @@ const BASE_OIL = productPath("base-oil");
 const LUBRICANTS = productPath("lubricants");
 const GREASE = productPath("grease");
 const UPDATED = "2026-12-15";
+const RRBO_UPDATED = "2026-12-16";
 
 export const seoPages: SeoPage[] = [
   page("home", {
@@ -67,7 +68,7 @@ export const seoPages: SeoPage[] = [
     secondaryKeywords: ["RRBO, lubricant and grease manufacturer India", "base oil manufacturer Nagpur"],
     intent: "navigational",
     schema: "WebPage",
-    lastModified: UPDATED,
+    lastModified: RRBO_UPDATED,
     related: [],
   }),
   page("about", {
@@ -85,16 +86,16 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "CollectionPage",
     ogPhoto: "sample/storage-tanks.webp",
-    lastModified: UPDATED,
+    lastModified: RRBO_UPDATED,
     related: [routes.manufacturing.path, routes.quality.path, routes.contact.path],
   }),
   product("base-oil", "Re-Refined Base Oil (RRBO)", {
-    primaryKeyword: "re-refined base oil (RRBO) manufacturer",
-    secondaryKeywords: ["RRBO supplier India", "base oil for lubricant blenders", "Light, Medium and Heavy base oil"],
+    primaryKeyword: "RRBO base oil",
+    secondaryKeywords: ["re-refined base oil manufacturer", "RRBO supplier India", "Light, Medium and Heavy grade RRBO"],
     intent: "commercial",
     schema: "ItemPage",
     ogPhoto: "products/base-oil.webp",
-    lastModified: UPDATED,
+    lastModified: RRBO_UPDATED,
     related: [routes.sustainability.path, routes.manufacturing.path, routes.quality.path],
   }),
   product("lubricants", "Lubricant Oil", {
@@ -213,7 +214,7 @@ export const seoPage = (path: string): SeoPage => {
 
 /** Descriptive anchor text and one sentence per contextual link target. */
 export const linkBlurbs: Record<string, { label: string; blurb: string }> = {
-  [BASE_OIL]: { label: "Re-refined base oil (RRBO)", blurb: "Light, Medium and Heavy grades for blenders and grease makers." },
+  [BASE_OIL]: { label: "Re-refined base oil (RRBO)", blurb: "Available in Light, Medium and Heavy grades." },
   [LUBRICANTS]: { label: "Lubricant oil", blurb: "Automotive, industrial and specialty lubricants." },
   [GREASE]: { label: "Industrial grease", blurb: "For bearings, gears and heavy-duty machinery." },
   [routes.about.path]: { label: "About the company", blurb: "Who established Ranjana Group in 2020 and what we do." },
