@@ -8,13 +8,16 @@ import { distinctCategoryLabel, type Product } from "@/data/products";
 
 /**
  * Product card (ProductCard): photo, name, description, up to three
- * applications, "Request an Enquiry" (opens the dialog with the product
+ * applications (or the confirmed grades while applications are pending), "Request an Enquiry" (opens the dialog with the product
  * preselected) and a details arrow. Hover lifts the border and shadow and
  * zooms the photo slightly.
  */
 export function ProductCard({ product }: { product: Product }) {
   const href = productPath(product.slug);
   const category = distinctCategoryLabel(product);
+  const showGrades = product.applications.length === 0 && product.grades.length > 0;
+  const listTitle = showGrades ? "Available grades" : "Applications";
+  const items = showGrades ? product.grades : product.applications;
   return (
     <article className="card card-hover group flex h-full flex-col overflow-hidden">
       <Link href={href} className="flex flex-1 flex-col" aria-label={`${product.name} — view details`}>
@@ -37,17 +40,17 @@ export function ProductCard({ product }: { product: Product }) {
           <h3 className="h3 line-clamp-2 font-bold text-primary">{product.name}</h3>
           <p className="mt-2 line-clamp-3 leading-[1.5] text-body">{product.shortDescription}</p>
           <hr className="mt-4 border-line" />
-          <p aria-hidden className="mt-3 text-xs font-bold tracking-[0.08em] text-accent-text">
-            APPLICATIONS
+          <p aria-hidden className="mt-3 text-xs font-bold tracking-[0.08em] text-accent-text uppercase">
+            {listTitle}
           </p>
           <ul
             className="mt-1 space-y-0.5 text-[13px] leading-[1.6] text-ink"
-            aria-label={`Applications: ${product.applications.length ? product.applications.join(", ") : "To be confirmed"}`}
+            aria-label={`${listTitle}: ${items.length ? items.join(", ") : "To be confirmed"}`}
           >
-            {product.applications.length === 0 ? (
+            {items.length === 0 ? (
               <li>To be confirmed</li>
             ) : (
-              product.applications.slice(0, 3).map((a) => (
+              items.slice(0, 3).map((a) => (
                 <li key={a} className="flex items-center gap-1.5">
                   <CircleCheck aria-hidden size={14} className="shrink-0 fill-accent text-white" />
                   <span className="truncate">{a}</span>

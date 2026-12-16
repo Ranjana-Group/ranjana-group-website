@@ -24,7 +24,7 @@ export default function ProductsPage() {
         image={images.storageTanks}
         eyebrow="Product Catalogue"
         title="Refined Oil Products"
-        intro="Re-refined base oil (RRBO), lubricant oil and grease for lubricant blenders, manufacturers and industrial users across India."
+        intro="Re-refined base oil (RRBO), lubricant oil and grease from MIDC Butibori, Nagpur, for business buyers across India."
       />
       <Section scale={0.75} label="Product catalogue">
         <h2 className="sr-only">Product range</h2>
@@ -42,7 +42,7 @@ export default function ProductsPage() {
             <Link href={productPath("base-oil")} className="text-link">
               re-refined base oil (RRBO)
             </Link>
-            , supplied in Light, Medium and Heavy grades to lubricant blenders and grease manufacturers.
+            , available in Light, Medium and Heavy grades.
           </p>
           <p>
             We also make finished products from it. Choose{" "}

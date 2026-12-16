@@ -8,7 +8,7 @@ No ranking is promised. This work makes pages easy to crawl, understand and choo
 
 The site sells to businesses:
 
-- lubricant blenders and grease manufacturers that buy base oil
+- companies that buy base oil in bulk
 - plants and distributors that buy lubricants and grease
 - workshops and companies with used oil to sell
 
@@ -47,7 +47,7 @@ Method: searching the main terms, seeing what kind of page appears, and comparin
 | Sitemap, robots.txt | `src/app/sitemap.ts`, `src/app/robots.ts` |
 | Tests | `e2e/seo.spec.ts`, `e2e/pages.spec.ts` |
 
-Titles and descriptions for 12 pages were approved by the business in `../docs/seo-metadata.json`. A test fails if the site differs from that file, so change both together.
+Titles and descriptions for 12 pages were approved by the business in `docs/seo-metadata.json`. A test fails if the site differs from that file, so change both together.
 
 ## Canonical addresses
 

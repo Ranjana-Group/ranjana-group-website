@@ -4,8 +4,8 @@ Nothing here has been done yet. The live site is still the Flutter build on Fire
 
 ## 1. Preview
 
-1. Commit `nextjs/` and push. A push to `main` also runs the existing Flutter workflow (`.github/workflows/firebase-deploy.yml`), which redeploys the Flutter site. Use a branch to avoid that.
-2. In Vercel, import the GitHub repository and set **Root Directory** to `nextjs`. Vercel detects Next.js; keep the default build settings.
+1. Push to GitHub. The old Flutter source and its Firebase workflow are no longer in this repository, so a push does not update the live Firebase site. They remain in the Git history (commit `fa5748b`).
+2. In Vercel, import the GitHub repository and leave **Root Directory** empty. Vercel detects Next.js; keep the default build settings.
 3. Add the variables from `.env.example`. Leave `NEXT_PUBLIC_PREVIEW` empty in production.
 4. Open the preview address and check the pages and forms.
 

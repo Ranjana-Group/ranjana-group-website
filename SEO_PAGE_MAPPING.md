@@ -9,7 +9,7 @@ Intent describes why someone searches: **commercial** (choosing a supplier), **i
 | [`/`](#home) | Ranjana Group of Industries | navigational |
 | [`/about`](#about) | about Ranjana Group of Industries | informational |
 | [`/products`](#products) | refined oil products | commercial |
-| [`/products/base-oil`](#productsbase-oil) | re-refined base oil (RRBO) manufacturer | commercial |
+| [`/products/base-oil`](#productsbase-oil) | RRBO base oil | commercial |
 | [`/products/lubricants`](#productslubricants) | industrial lubricant oil manufacturer | commercial |
 | [`/products/grease`](#productsgrease) | industrial grease manufacturer | commercial |
 | [`/manufacturing`](#manufacturing) | used oil re-refining plant Nagpur | informational |
@@ -66,11 +66,11 @@ Not included: the three demo news articles and the 404 page, which are `noindex`
 
 ## /products/base-oil
 
-- **Title:** Re-Refined Base Oil (RRBO) Manufacturer | Ranjana Group
-- **Description:** Discover re-refined base oil (RRBO) in Light, Medium and Heavy grades from Ranjana Group's MIDC Butibori, Nagpur facility. Contact us for bulk enquiries.
+- **Title:** RRBO Base Oil – Light, Medium & Heavy Grades | Ranjana Group
+- **Description:** Light, Medium and Heavy grade RRBO from Ranjana Group, Butibori, Nagpur. Contact us for product details and bulk supply enquiries.
 - **H1:** Re-Refined Base Oil (RRBO)
-- **Primary keyword:** re-refined base oil (RRBO) manufacturer
-- **Supporting topics:** RRBO supplier India; base oil for lubricant blenders; Light, Medium and Heavy base oil
+- **Primary keyword:** RRBO base oil
+- **Supporting topics:** re-refined base oil manufacturer; RRBO supplier India; Light, Medium and Heavy grade RRBO
 - **Page type:** ItemPage
 - **Share image:** `/og/product-base-oil.jpg`
 - **Related links:** `/sustainability`, `/manufacturing`, `/quality`
