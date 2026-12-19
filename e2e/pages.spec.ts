@@ -88,10 +88,14 @@ test("unknown addresses return 404", async ({ request }) => {
   }
 });
 
-test("www redirects to the non-www domain", async ({ request }) => {
-  const r = await request.get("/about", { headers: { host: "www.ranjanaindustries.com" }, maxRedirects: 0 });
-  expect(r.status()).toBe(308);
-  expect(r.headers().location).toBe("https://ranjanaindustries.com/about");
+test("every resized image the pages ask for exists", async ({ request }) => {
+  const urls = new Set<string>();
+  for (const p of [...paths, ...demoNews]) {
+    const html = await (await request.get(p)).text();
+    for (const m of html.matchAll(/\/_img\/[^\s"&,]+/g)) urls.add(m[0]);
+  }
+  expect(urls.size).toBeGreaterThan(50);
+  for (const u of urls) expect.soft((await request.get(u)).status(), u).toBe(200);
 });
 
 test("every internal link works", async ({ page, request }) => {

@@ -16,6 +16,9 @@ import { pageMetadata } from "@/lib/seo";
 export const dynamicParams = false;
 
 export function generateStaticParams() {
+  // A static export needs at least one page per route. "_none" renders the
+  // 404 and is deleted by scripts/postbuild.mjs.
+  if (jobOpenings.length === 0) return [{ slug: "_none" }];
   return jobOpenings.map((j) => ({ slug: j.slug }));
 }
 

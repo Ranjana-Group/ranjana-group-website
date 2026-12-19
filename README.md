@@ -5,8 +5,8 @@ Next.js 16 (App Router), React 19, TypeScript (strict), Tailwind CSS 4. Every pa
 ```bash
 npm install
 npm run dev        # development, http://localhost:3000
-npm run build      # production build
-npm run start      # serve the production build
+npm run build      # production build, written to out/
+npm run start      # serve out/ on http://localhost:3100 (needs the Firebase CLI)
 npm run typecheck
 npm run lint
 npm run test:e2e   # browser tests; run `npm run build` first (needs Google Chrome)

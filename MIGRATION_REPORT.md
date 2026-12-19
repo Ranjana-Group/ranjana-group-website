@@ -54,7 +54,7 @@ Home, About, Contact, Career, Manufacturing and Base Oil were also compared by e
 - Real email delivery through the new site.
 - Safari, Firefox and physical phones.
 - Screen readers. Lighthouse results are in `SEO_AUDIT.md`.
-- Vercel hosting.
+- The live Firebase project. Only a preview was deployed.
 - Job detail pages, because no openings are published.
 
 ## Small differences from the Flutter site
@@ -76,4 +76,4 @@ Home, About, Contact, Career, Manufacturing and Base Oil were also compared by e
 
 ## Next steps
 
-Follow `DEPLOYMENT.md`: preview on Vercel, send real test enquiries, update the legal pages, then switch the domain.
+Follow `DEPLOYMENT.md`: send real test enquiries from the Firebase preview, then deploy to the live project.
