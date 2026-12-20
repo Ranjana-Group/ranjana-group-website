@@ -49,6 +49,9 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
   const category = distinctCategoryLabel(product);
   const tds = product.documents.find((d) => d.type.code === "TDS");
   const related = relatedProducts(product);
+  // Hidden until real data is added in data/products.ts; they then reappear.
+  const hasSpecifications = product.specifications.length > 0;
+  const availableDocuments = product.documents.filter((d) => d.url);
   const hasApplicationOrPackaging = product.applications.length > 0 || product.packaging.length > 0;
 
   return (
@@ -119,18 +122,11 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                   <EnquiryButton type="quote" productSlug={product.slug} className="btn btn-primary">
                     Request a Quote
                   </EnquiryButton>
-                  {tds ? (
-                    tds.url ? (
-                      <a href={tds.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
-                        <Download aria-hidden size={18} />
-                        Download TDS
-                      </a>
-                    ) : (
-                      <button type="button" disabled className="btn btn-outline">
-                        <Download aria-hidden size={18} />
-                        TDS pending
-                      </button>
-                    )
+                  {tds?.url ? (
+                    <a href={tds.url} target="_blank" rel="noopener noreferrer" className="btn btn-outline">
+                      <Download aria-hidden size={18} />
+                      Download TDS
+                    </a>
                   ) : null}
                 </div>
               </div>
@@ -142,35 +138,35 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
         <SectionHeading eyebrow="Overview" title="Product guide" />
         <ProductGuide slug={product.slug} />
       </Section>
-      <Section tone="grey" label="Technical specifications">
-        <SectionHeading
-          eyebrow="Technical Data"
-          title="Technical specifications"
-          intro={
-            product.specifications.length === 0
-              ? undefined
-              : `"${SPEC_PENDING}" marks values awaiting verified data sheets.`
-          }
-          trailing={product.isDemo ? <PlaceholderNotice demo /> : undefined}
-        />
-        <div className="mt-6">
-          <SpecificationsTable rows={product.specifications} />
-        </div>
-      </Section>
+      {hasSpecifications ? (
+        <Section tone="grey" label="Technical specifications">
+          <SectionHeading
+            eyebrow="Technical Data"
+            title="Technical specifications"
+            intro={`"${SPEC_PENDING}" marks values awaiting verified data sheets.`}
+            trailing={product.isDemo ? <PlaceholderNotice demo /> : undefined}
+          />
+          <div className="mt-6">
+            <SpecificationsTable rows={product.specifications} />
+          </div>
+        </Section>
+      ) : null}
       {hasApplicationOrPackaging ? (
-        <Section label="Applications and packaging">
+        <Section tone={hasSpecifications ? undefined : "grey"} label="Applications and packaging">
           <div className="grid grid-cols-1 gap-8 tablet:grid-cols-2">
             <ListBlock title="Applications" icon={listIcons.applications} items={product.applications} />
             <ListBlock title="Packaging options" icon={listIcons.packaging} items={product.packaging} />
           </div>
         </Section>
       ) : null}
-      <Section tone="grey" label="Documents">
-        <SectionHeading eyebrow="Downloads" title="TDS & SDS documents" />
-        <div className="mt-6">
-          <ProductDocuments documents={product.documents} />
-        </div>
-      </Section>
+      {availableDocuments.length > 0 ? (
+        <Section tone="grey" label="Documents">
+          <SectionHeading eyebrow="Downloads" title="TDS & SDS documents" />
+          <div className="mt-6">
+            <ProductDocuments documents={availableDocuments} />
+          </div>
+        </Section>
+      ) : null}
       {related.length > 0 ? (
         <Section label="Related products">
           <SectionHeading eyebrow="Explore More" title="Related products" />

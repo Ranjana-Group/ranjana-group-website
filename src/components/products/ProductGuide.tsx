@@ -15,7 +15,7 @@ const A = ({ href, children }: { href: string; children: ReactNode }) => (
  * Heavy. Grade-specific properties, applications, packaging and documents
  * are not stated until Ranjana Group supplies verified product information.
  */
-const guides: Record<string, { title: string; body: ReactNode }[]> = {
+const guides: Record<string, { title: string; body: ReactNode; hidden?: boolean }[]> = {
   "base-oil": [
     {
       title: "What is re-refined base oil?",
@@ -41,6 +41,7 @@ const guides: Record<string, { title: string; body: ReactNode }[]> = {
     },
     {
       title: "Technical information and documents",
+      hidden: true,
       body: (
         <>
           Detailed technical specifications and TDS/SDS documents are not
@@ -138,7 +139,7 @@ const guides: Record<string, { title: string; body: ReactNode }[]> = {
 };
 
 export function ProductGuide({ slug }: { slug: string }) {
-  const items = guides[slug] ?? [];
+  const items = (guides[slug] ?? []).filter((g) => !g.hidden);
   return (
     <div className={cn("mt-6 grid grid-cols-1 gap-8", items.length === 4 ? "tablet:grid-cols-2" : "laptop:grid-cols-3")}>
       {items.map((g) => (
