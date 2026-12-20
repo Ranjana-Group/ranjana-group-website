@@ -91,7 +91,7 @@ export const products: Product[] = [
     image: images.lubricants,
     description:
       "Dependable automotive, industrial, and specialty lubricants engineered to maximize machinery lifespan and efficiency.",
-    applications: ["Automotive", "Manufacturing plants", "Industrial equipment"],
+    applications: ["Automotive", "Industrial", "Speciality"],
   }),
   product({
     slug: "grease",
@@ -99,7 +99,7 @@ export const products: Product[] = [
     image: images.grease,
     description:
       "High-consistency lubricating greases formulated to prevent friction, corrosion, and wear in demanding mechanical systems.",
-    applications: ["Bearings", "Gears", "Heavy-duty industrial machinery"],
+    applications: ["Automotive", "Industrial", "Speciality"],
   }),
 ];
 
