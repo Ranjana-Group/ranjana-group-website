@@ -60,9 +60,10 @@ const BASE_OIL = productPath("base-oil");
 const LUBRICANTS = productPath("lubricants");
 const GREASE = productPath("grease");
 const UPDATED = "2026-12-15";
-const RRBO_UPDATED = "2026-12-16";
 /** Product page sections and applications updated (commits 12e567f, 5d8b679). */
 const PRODUCTS_UPDATED = "2026-12-20";
+/** Copy made consistent with the product applications; Nagpur mentions. */
+const COPY_UPDATED = "2026-12-25";
 
 export const seoPages: SeoPage[] = [
   page("home", {
@@ -70,7 +71,7 @@ export const seoPages: SeoPage[] = [
     secondaryKeywords: ["RRBO, lubricant and grease manufacturer India", "base oil manufacturer Nagpur"],
     intent: "navigational",
     schema: "WebPage",
-    lastModified: RRBO_UPDATED,
+    lastModified: COPY_UPDATED,
     related: [],
   }),
   page("about", {
@@ -88,7 +89,7 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "CollectionPage",
     ogPhoto: "sample/storage-tanks.webp",
-    lastModified: RRBO_UPDATED,
+    lastModified: COPY_UPDATED,
     related: [routes.manufacturing.path, routes.quality.path, routes.contact.path],
   }),
   product("base-oil", "Re-Refined Base Oil (RRBO)", {
@@ -106,16 +107,16 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "ItemPage",
     ogPhoto: "products/lubricant-oil.webp",
-    lastModified: PRODUCTS_UPDATED,
+    lastModified: COPY_UPDATED,
     related: [routes.quality.path, routes.manufacturing.path, routes.partner.path],
   }),
   product("grease", "Grease", {
     primaryKeyword: "industrial grease manufacturer",
-    secondaryKeywords: ["lubricating grease supplier India", "bearing grease", "heavy-duty machinery grease"],
+    secondaryKeywords: ["industrial grease supplier India", "automotive grease", "specialty grease"],
     intent: "commercial",
     schema: "ItemPage",
     ogPhoto: "products/grease.webp",
-    lastModified: PRODUCTS_UPDATED,
+    lastModified: COPY_UPDATED,
     related: [routes.quality.path, routes.manufacturing.path, routes.partner.path],
   }),
   page("manufacturing", {
@@ -133,7 +134,7 @@ export const seoPages: SeoPage[] = [
     intent: "informational",
     schema: "WebPage",
     ogPhoto: "about/quality-banner.webp",
-    lastModified: UPDATED,
+    lastModified: COPY_UPDATED,
     related: [BASE_OIL, LUBRICANTS, GREASE, routes.manufacturing.path],
   }),
   page("sustainability", {
@@ -142,7 +143,7 @@ export const seoPages: SeoPage[] = [
     intent: "informational",
     schema: "WebPage",
     ogPhoto: "about/sustainability-banner-lab-dec26.webp",
-    lastModified: UPDATED,
+    lastModified: COPY_UPDATED,
     related: [BASE_OIL, routes.manufacturing.path, routes.partner.path],
   }),
   page("industries", {
@@ -178,7 +179,7 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "WebPage",
     ogPhoto: "about/infra-dispatch-dec26b.webp",
-    lastModified: UPDATED,
+    lastModified: COPY_UPDATED,
     related: [routes.sustainability.path, routes.manufacturing.path, routes.about.path],
   }),
   page("career", {
@@ -187,7 +188,7 @@ export const seoPages: SeoPage[] = [
     intent: "navigational",
     schema: "WebPage",
     ogPhoto: "about/infra-refinery-dec26.webp",
-    lastModified: UPDATED,
+    lastModified: COPY_UPDATED,
     related: [routes.about.path, routes.manufacturing.path, routes.quality.path],
   }),
   page("privacy", {
@@ -218,7 +219,7 @@ export const seoPage = (path: string): SeoPage => {
 export const linkBlurbs: Record<string, { label: string; blurb: string }> = {
   [BASE_OIL]: { label: "Re-refined base oil (RRBO)", blurb: "Available in Light, Medium and Heavy grades." },
   [LUBRICANTS]: { label: "Lubricant oil", blurb: "Automotive, industrial and specialty lubricants." },
-  [GREASE]: { label: "Industrial grease", blurb: "For bearings, gears and heavy-duty machinery." },
+  [GREASE]: { label: "Industrial grease", blurb: "Automotive, industrial and specialty greases." },
   [routes.about.path]: { label: "About the company", blurb: "Who established Ranjana Group in 2020 and what we do." },
   [routes.manufacturing.path]: { label: "How we process used oil", blurb: "The stages, equipment and storage at our Butibori plant." },
   [routes.quality.path]: { label: "Quality testing", blurb: "How each batch is sampled, tested and released." },

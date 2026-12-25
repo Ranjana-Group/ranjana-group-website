@@ -79,7 +79,7 @@ Not included: the three demo news articles and the 404 page, which are `noindex`
 
 - **Title:** Industrial & Automotive Lubricant Oil | Ranjana Group
 - **Description:** Explore automotive, industrial and specialty lubricant oils from Ranjana Group of Industries in Nagpur. Enquire about B2B and bulk supply.
-- **H1:** Lubricant Oil
+- **H1:** Industrial & Automotive Lubricant Oil
 - **Primary keyword:** industrial lubricant oil manufacturer
 - **Supporting topics:** automotive lubricant oil; lubricant oil supplier India; specialty lubricants
 - **Page type:** ItemPage
@@ -89,10 +89,10 @@ Not included: the three demo news articles and the 404 page, which are `noindex`
 ## /products/grease
 
 - **Title:** Industrial Grease Manufacturer & Supplier | Ranjana Group
-- **Description:** Explore lubricating grease for bearings, gears and heavy-duty industrial machinery from Ranjana Group of Industries, Nagpur, Maharashtra.
-- **H1:** Grease
+- **Description:** Automotive, industrial and specialty grease from Ranjana Group of Industries, made at MIDC Butibori, Nagpur. Enquire about B2B and bulk supply.
+- **H1:** Industrial & Automotive Grease
 - **Primary keyword:** industrial grease manufacturer
-- **Supporting topics:** lubricating grease supplier India; bearing grease; heavy-duty machinery grease
+- **Supporting topics:** industrial grease supplier India; automotive grease; specialty grease
 - **Page type:** ItemPage
 - **Share image:** `/og/product-grease.jpg`
 - **Related links:** `/quality`, `/manufacturing`, `/partner-with-us`
