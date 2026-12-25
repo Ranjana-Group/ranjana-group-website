@@ -260,7 +260,7 @@ export const qualityContent = {
     "How refined oil product quality is assured, tested and controlled — from incoming material to dispatch.",
   qaTitle: "Quality assurance",
   qaBody:
-    "Our in-house laboratory plays an important role in our manufacturing process. Through product testing and quality checks, we focus on maintaining consistency and delivering dependable RRBO, lubricants and grease for industrial applications.",
+    "Our in-house laboratory at MIDC Butibori, Nagpur plays an important role in our manufacturing process. Through product testing and quality checks, we focus on maintaining consistency and delivering dependable RRBO, lubricants and grease for industrial applications.",
   labTitle: "Laboratory Testing",
   labIntro:
     "Dedicated in-house analytical facilities verifying quality and compliance at every stage of production.",
@@ -294,7 +294,7 @@ export const qualityContent = {
 };
 
 export const sustainabilityContent = {
-  intro: "Re-refining returns used oil to productive use instead of treating it as waste.",
+  intro: "Re-refining at our MIDC Butibori, Nagpur plant returns used oil to productive use instead of treating it as waste.",
   introTitle: "Transforming Used Oil into Sustainable Value",
   introBody:
     "We bridge environmental responsibility with industrial performance by converting used oil into specification-grade Re-Refined Base Oils (RRBO)—helping manufacturers lower their carbon footprint without compromising on quality.",
@@ -341,7 +341,7 @@ export const industriesContent = {
 
 export const partnerContent = {
   intro:
-    "Build a reliable, sustainable supply chain with Ranjana Group of Industries Private Limited. We collaborate with partners who share our commitment to quality, circularity, and industrial excellence.",
+    "Build a reliable, sustainable supply chain with Ranjana Group of Industries Private Limited in MIDC Butibori, Nagpur. We collaborate with partners who share our commitment to quality, circularity, and industrial excellence.",
   models: [
     {
       icon: Store,
@@ -363,7 +363,7 @@ export const partnerContent = {
 
 export const careerContent = {
   intro:
-    "Explore opportunities at Ranjana Group of Industries Private Limited and help us turn used oil into dependable base oil, lubricants and grease through responsible recycling and manufacturing.",
+    "Explore opportunities at Ranjana Group of Industries Private Limited in MIDC Butibori, Nagpur, and help us turn used oil into dependable base oil, lubricants and grease through responsible recycling and manufacturing.",
   areas: [
     { icon: Cog, title: "Manufacturing & Operations", body: "Plant operations, maintenance and production roles." },
     { icon: FlaskConical, title: "Quality & Laboratory", body: "Testing and quality control of refined oil products." },

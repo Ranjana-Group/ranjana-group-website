@@ -98,7 +98,7 @@ export default async function ProductPage({ params }: PageProps<"/products/[slug
                   {product.isDemo ? <PlaceholderNotice demo /> : null}
                   {product.isContentPending ? <PlaceholderNotice /> : null}
                 </div>
-                <h1 className="h1 mt-3 text-ink">{product.name}</h1>
+                <h1 className="h1 mt-3 text-ink">{product.heading ?? product.name}</h1>
                 <p className="lead mt-4 text-body">{product.shortDescription}</p>
                 {product.grades.length > 0 || product.isContentPending ? (
                   <div className="mt-6">

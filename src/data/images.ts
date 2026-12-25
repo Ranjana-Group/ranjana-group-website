@@ -102,7 +102,7 @@ export const images = {
 /** Homepage banner (finished artwork with built-in text), 1600×685. */
 export const homeBanner = {
   src: heroBanner,
-  alt: "India's leading manufacturer of Re-Refined Base Oil (RRBO), high-performance lubricants and grease: oil samples and grease in a re-refining plant",
+  alt: "Ranjana Group of Industries: Re-Refined Base Oil (RRBO), lubricants and grease, with oil samples and grease in a re-refining plant",
 };
 
 /** Who We Are gallery order: top-left, bottom-left, top-right, bottom-right. */

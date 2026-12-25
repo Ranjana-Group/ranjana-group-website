@@ -107,8 +107,8 @@ const guides: Record<string, { title: string; body: ReactNode; hidden?: boolean 
       body: (
         <>
           Grease is lubricating oil held in a thickener, so it stays where it
-          is applied. That suits bearings and gears that are hard to reach or
-          cannot be lubricated often, and it helps keep dust and moisture out.
+          is applied. That suits moving parts that are hard to reach or cannot
+          be lubricated often, and it helps keep dust and moisture out.
           Where oil has to circulate or carry heat away, use{" "}
           <A href={productPath("lubricants")}>lubricant oil</A>.
         </>

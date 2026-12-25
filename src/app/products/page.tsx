@@ -53,7 +53,7 @@ export default function ProductsPage() {
             <Link href={productPath("grease")} className="text-link">
               grease
             </Link>{" "}
-            for bearings, gears and other points where the lubricant has to stay in place.
+            where the lubricant has to stay in place.
           </p>
         </div>
       </Section>

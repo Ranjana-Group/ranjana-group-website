@@ -24,6 +24,8 @@ export type SpecRow = {
 export type Product = {
   slug: string;
   name: string;
+  /** Page heading, when it should say more than the name. */
+  heading?: string;
   categorySlug: string;
   shortDescription: string;
   fullDescription: string;
@@ -54,6 +56,7 @@ const pendingDocuments = (): ProductDocument[] => [
 const product = (p: {
   slug: string;
   name: string;
+  heading?: string;
   image: { src: StaticImageData; alt: string };
   description: string;
   applications: string[];
@@ -61,6 +64,7 @@ const product = (p: {
 }): Product => ({
   slug: p.slug,
   name: p.name,
+  heading: p.heading,
   categorySlug: p.slug,
   shortDescription: p.description,
   fullDescription: p.description,
@@ -88,17 +92,19 @@ export const products: Product[] = [
   product({
     slug: "lubricants",
     name: "Lubricant Oil",
+    heading: "Industrial & Automotive Lubricant Oil",
     image: images.lubricants,
     description:
-      "Dependable automotive, industrial, and specialty lubricants engineered to maximize machinery lifespan and efficiency.",
+      "Automotive, industrial and specialty lubricant oils, manufactured at MIDC Butibori, Nagpur, from our own Light, Medium and Heavy re-refined base oil.",
     applications: ["Automotive", "Industrial", "Speciality"],
   }),
   product({
     slug: "grease",
     name: "Grease",
+    heading: "Industrial & Automotive Grease",
     image: images.grease,
     description:
-      "High-consistency lubricating greases formulated to prevent friction, corrosion, and wear in demanding mechanical systems.",
+      "Automotive, industrial and specialty greases, manufactured at MIDC Butibori, Nagpur, from our own Light, Medium and Heavy re-refined base oil.",
     applications: ["Automotive", "Industrial", "Speciality"],
   }),
 ];
@@ -118,7 +124,7 @@ export const productSeo: Record<string, { title: string; description: string }> 
   grease: {
     title: "Industrial Grease Manufacturer & Supplier | Ranjana Group",
     description:
-      "Explore lubricating grease for bearings, gears and heavy-duty industrial machinery from Ranjana Group of Industries, Nagpur, Maharashtra.",
+      "Automotive, industrial and specialty grease from Ranjana Group of Industries, made at MIDC Butibori, Nagpur. Enquire about B2B and bulk supply.",
   },
 };
 
