@@ -3,8 +3,8 @@
  * targets, page schema, share image, last content change and contextual
  * links. Titles and descriptions come from routes.ts and productSeo.
  *
- * Keywords are for content planning only and are never output as a keywords
- * meta tag. One primary keyword per page avoids cannibalization.
+ * Keywords guide the page copy and are also output as a keywords meta tag
+ * (Google ignores it; some other tools read it). One primary keyword per page avoids cannibalization.
  * Reasoning and research: SEO_STRATEGY.md, SEO_PAGE_MAPPING.md.
  */
 import { productSeo } from "@/data/products";
@@ -61,6 +61,8 @@ const LUBRICANTS = productPath("lubricants");
 const GREASE = productPath("grease");
 const UPDATED = "2026-12-15";
 const RRBO_UPDATED = "2026-12-16";
+/** Product page sections and applications updated (commits 12e567f, 5d8b679). */
+const PRODUCTS_UPDATED = "2026-12-20";
 
 export const seoPages: SeoPage[] = [
   page("home", {
@@ -95,7 +97,7 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "ItemPage",
     ogPhoto: "products/base-oil.webp",
-    lastModified: RRBO_UPDATED,
+    lastModified: PRODUCTS_UPDATED,
     related: [routes.sustainability.path, routes.manufacturing.path, routes.quality.path],
   }),
   product("lubricants", "Lubricant Oil", {
@@ -104,7 +106,7 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "ItemPage",
     ogPhoto: "products/lubricant-oil.webp",
-    lastModified: UPDATED,
+    lastModified: PRODUCTS_UPDATED,
     related: [routes.quality.path, routes.manufacturing.path, routes.partner.path],
   }),
   product("grease", "Grease", {
@@ -113,7 +115,7 @@ export const seoPages: SeoPage[] = [
     intent: "commercial",
     schema: "ItemPage",
     ogPhoto: "products/grease.webp",
-    lastModified: UPDATED,
+    lastModified: PRODUCTS_UPDATED,
     related: [routes.quality.path, routes.manufacturing.path, routes.partner.path],
   }),
   page("manufacturing", {

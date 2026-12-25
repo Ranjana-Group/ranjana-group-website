@@ -26,7 +26,7 @@ export default function QualityPage() {
       <PageBanner
         image={images.qualityBanner}
         eyebrow="Quality"
-        title={routes.quality.title}
+        title="Quality Assurance & Laboratory Testing"
         intro={qualityContent.intro}
       />
       <Section label="Quality assurance">

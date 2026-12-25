@@ -23,6 +23,7 @@ export function pageMetadata({
   noIndex = false,
   ogImage = null,
   ogAlt = SEO_BRAND,
+  keywords,
 }: {
   title: string;
   description: string;
@@ -30,12 +31,14 @@ export function pageMetadata({
   noIndex?: boolean;
   ogImage?: string | null;
   ogAlt?: string;
+  keywords?: string[];
 }): Metadata {
   const full = documentTitle(title);
   const image = { url: ogImagePath(ogImage), width: 1200, height: 630, alt: ogAlt };
   return {
     title: { absolute: full },
     description,
+    ...(keywords?.length ? { keywords } : {}),
     alternates: { canonical: path },
     robots: robotsFor(noIndex),
     openGraph: {
@@ -60,5 +63,6 @@ export function seoMetadata(path: string): Metadata {
     path: p.path,
     ogImage: p.ogImage,
     ogAlt: p.ogImage ? `${p.name} | ${SEO_BRAND}` : SEO_BRAND,
+    keywords: [p.primaryKeyword, ...p.secondaryKeywords],
   });
 }

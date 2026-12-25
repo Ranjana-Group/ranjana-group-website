@@ -25,7 +25,7 @@ export default function ContactPage() {
       <PageBanner
         image={images.productionLine}
         eyebrow="Get in touch"
-        title={routes.contact.title}
+        title="Contact Ranjana Group of Industries"
         intro="Request a quotation or send a bulk purchase enquiry. We welcome buyers from across India."
       />
       <Section scale={0.75} label="Enquiry form and contact details">

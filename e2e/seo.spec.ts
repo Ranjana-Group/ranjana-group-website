@@ -33,7 +33,7 @@ test("titles and descriptions are unique, sized and repeated in social tags", as
     expect.soft(meta(html, "og:type"), p).toBe("website");
     expect.soft(meta(html, "og:site_name"), p).toBe("Ranjana Group of Industries");
     expect.soft(meta(html, "twitter:card"), p).toBe("summary_large_image");
-    expect.soft(html, p).not.toContain('name="keywords"');
+    expect.soft(meta(html, "keywords"), `${p} keywords`).not.toBe("");
   }
   expect(titles.size).toBe(paths.length);
   expect(descriptions.size).toBe(paths.length);

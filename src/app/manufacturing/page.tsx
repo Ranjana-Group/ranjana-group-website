@@ -43,7 +43,7 @@ export default function ManufacturingPage() {
       <PageBanner
         image={images.plantHero}
         eyebrow="Operations"
-        title={routes.manufacturing.title}
+        title="Used Oil Re-Refining Plant in MIDC Butibori, Nagpur"
         intro={c.bannerIntro}
       />
       <Section label="Refinery overview">

@@ -27,7 +27,7 @@ export default function AboutPage() {
       <PageBanner
         image={images.aboutBanner}
         eyebrow="Company"
-        title={routes.about.title}
+        title="About Ranjana Group of Industries"
         intro={aboutContent.intro}
       />
       <Section label="Company overview">

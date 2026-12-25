@@ -29,7 +29,7 @@ Method: searching the main terms, seeing what kind of page appears, and comparin
 ## Rules
 
 1. One primary keyword per page. Two pages must not target the same one.
-2. Keywords are for planning. They are never output as a `keywords` meta tag.
+2. Keywords guide the copy. They are also output as a `keywords` meta tag, which Google ignores.
 3. Write for the buyer first. Do not repeat keywords to raise a count.
 4. Name only locations the company has: Butibori, Nagpur, Maharashtra, and supply across India. No pages for cities without a presence.
 5. Publish no figure, certificate, approval, price or review until the business has verified it.

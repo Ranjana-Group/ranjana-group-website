@@ -23,7 +23,7 @@ export default function ProductsPage() {
       <PageBanner
         image={images.storageTanks}
         eyebrow="Product Catalogue"
-        title="Refined Oil Products"
+        title="RRBO, Lubricant Oil & Grease Products"
         intro="Re-refined base oil (RRBO), lubricant oil and grease from MIDC Butibori, Nagpur, for business buyers across India."
       />
       <Section scale={0.75} label="Product catalogue">

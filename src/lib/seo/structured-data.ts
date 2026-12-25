@@ -21,7 +21,7 @@ function organization() {
     "@id": ORG_ID,
     name: company.brandName,
     legalName: company.legalEntityName,
-    alternateName: SEO_BRAND,
+    alternateName: [SEO_BRAND, "Ranjana Industries"],
     url: `${SITE_URL}/`,
     logo: `${SITE_URL}/icons/Icon-512.png`,
     image: `${SITE_URL}/og-image.jpg`,

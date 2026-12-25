@@ -23,7 +23,7 @@ export default function SustainabilityPage() {
       <PageBanner
         image={images.sustainability}
         eyebrow="Responsibility"
-        title={routes.sustainability.title}
+        title="Used Oil Re-Refining & Sustainability"
         intro={c.intro}
       />
       <Section label="Used oil re-refining">
